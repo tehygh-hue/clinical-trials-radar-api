@@ -1,0 +1,3093 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07169188",
+     "briefTitle": "A Clinical Study Investigating the Efficacy of an Experimental Toothpaste Containing Stannous Fluoride in Improving Gingival Health",
+     "officialTitle": "A 12-Week Randomized, Controlled, Single-Blind, Clinical Study Investigating the Efficacy of an Experimental Toothpaste Containing Stannous Fluoride in Improving Gingival Health"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-09-09"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-09-04",
+     "studyFirstPostDateStruct": {
+      "date": "2025-09-11"
+     },
+     "lastUpdateSubmitDate": "2026-01-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-21"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "HALEON",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Dental Plaque",
+      "Gingivitis"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 154,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Test Fluoride Toothpaste"
+      },
+      {
+       "type": "DRUG",
+       "name": "Colgate Cavity Protection Toothpaste"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07235748",
+     "briefTitle": "Drug-drug Interaction Study of Vorasidenib With Bupropion, Repaglinide, Flurbiprofen, Omeprazole, Midazolam, and Rosuvastatin in Healthy Adult Participants",
+     "officialTitle": "A Phase 1, Open-label, Single-sequence, 2-period Study to Evaluate the Effect of Multiple Doses of Vorasidenib on the Pharmacokinetics of a Single Dose of Sensitive Index Substrates of Cytochrome P450 2B6, 2C8, 2C9, 2C19, 3A4, and Breast Cancer Resistance Protein in Healthy Adult Participants"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-07"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-11-14",
+     "studyFirstPostDateStruct": {
+      "date": "2025-11-19"
+     },
+     "lastUpdateSubmitDate": "2026-02-13",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-17"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Institut de Recherches Internationales Servier (I.R.I.S.)",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adult Participants"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 28,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Vorasidenib"
+      },
+      {
+       "type": "DRUG",
+       "name": "Bupropion"
+      },
+      {
+       "type": "DRUG",
+       "name": "Flurbiprofen"
+      },
+      {
+       "type": "DRUG",
+       "name": "Omeprazole"
+      },
+      {
+       "type": "DRUG",
+       "name": "Midazolam"
+      },
+      {
+       "type": "DRUG",
+       "name": "Repaglinide"
+      },
+      {
+       "type": "DRUG",
+       "name": "Rosuvastatin"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02131805",
+     "briefTitle": "Electronic Skin Surface Brachytherapy for Cutaneous Basal Cell and Squamous Cell Carcinoma",
+     "officialTitle": "A Multicenter Pilot Study of Electronic Skin Surface Brachytherapy for Cutaneous Basal Cell and Squamous Cell Carcinoma"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2014-05"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2014-05-05",
+     "studyFirstPostDateStruct": {
+      "date": "2014-05-06"
+     },
+     "lastUpdateSubmitDate": "2025-12-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-30"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Memorial Sloan Kettering Cancer Center",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Lynn Cancer Institute"
+      }
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Cutaneous Basal Cell",
+      "Squamous Cell Carcinoma"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 36,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "RADIATION",
+       "name": "Electronic Skin Surface Brachytherapy"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Quality of life assessment"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {}
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06114680",
+     "briefTitle": "Evaluation of the CochSyn Test Prototype to Measure Cochlear Synaptopathy",
+     "officialTitle": "Evaluation of the CochSyn Test Prototype to Measure Cochlear Synaptopathy",
+     "acronym": "EarDiTech"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-04",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Delay in recruitment and funding exhausted",
+     "startDateStruct": {
+      "date": "2023-11-13"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-09-29",
+     "studyFirstPostDateStruct": {
+      "date": "2023-11-02"
+     },
+     "lastUpdateSubmitDate": "2026-02-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University Ghent",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "University Hospital, Ghent"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Hearing Loss, Sensorineural",
+      "Cochlear Synaptopathy",
+      "Cochlear Hearing Loss"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 179,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "CochSyn test prototype"
+      },
+      {
+       "type": "DEVICE",
+       "name": "Universal Smart Box (USB)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06477354",
+     "briefTitle": "ACEMg Hearing Preservation, Tinnitus and Hyperacusis Relief",
+     "officialTitle": "ACEMg (Soundbites) Hearing Preservation, Tinnitus and Hyperacusis Relief Otology Intervention Study",
+     "acronym": "OTISRWD"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-11-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-06-05",
+     "studyFirstPostDateStruct": {
+      "date": "2024-06-27"
+     },
+     "lastUpdateSubmitDate": "2025-12-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-31"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Keep Hearing, Inc.",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Sensorineural Hearing Loss",
+      "Tinnitus",
+      "SNHL",
+      "Inner Ear Hearing Loss"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 64,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "ACEMg"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06433245",
+     "briefTitle": "Outcome Following Use of Different Concentrations of NaOCl as Wound Lavage and Hemostatic Agent in Partial Pulpotomy",
+     "officialTitle": "Outcome Following Use of Different Concentrations of Sodium Hypochlorite as Wound Lavage and Hemostatic Agent in Partial Pulpotomy: A Randomised Control Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-05-23"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-05-22",
+     "studyFirstPostDateStruct": {
+      "date": "2024-05-29"
+     },
+     "lastUpdateSubmitDate": "2026-02-22",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Postgraduate Institute of Dental Sciences Rohtak",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Irreversible Pulpitis",
+      "Extremely Deep Caries",
+      "Partial Pulpotomy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 128,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "effect of 3% and 5% sodium hypochlorite on outcome of partial pulpotomy in teeth with clinical signs indicative of irreversible pulpitis."
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06043830",
+     "briefTitle": "Managing Opioid Related Sleep Apnea With Acetazolamide",
+     "officialTitle": "Managing Opioid Related Sleep Apnea With Acetazolamide",
+     "acronym": "MORPHO"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-10-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-09-12",
+     "studyFirstPostDateStruct": {
+      "date": "2023-09-21"
+     },
+     "lastUpdateSubmitDate": "2026-03-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-03-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "University of California, San Diego",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Heart, Lung, and Blood Institute (NHLBI)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Sleep-Disordered Breathing",
+      "Obstructive Sleep Apnea",
+      "Central Sleep Apnea",
+      "Chronic Pain",
+      "Opioid Use"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 39,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Acetazolamide"
+      },
+      {
+       "type": "OTHER",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05743946",
+     "briefTitle": "Trikafta for Patients With Non-cystic Fibrosis Bronchiectasis",
+     "officialTitle": "Evaluating Trikafta for the Treatment of Patients With Non-cystic Fibrosis Bronchiectasis (NCFBE)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-04-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-02-15",
+     "studyFirstPostDateStruct": {
+      "date": "2023-02-24"
+     },
+     "lastUpdateSubmitDate": "2026-02-05",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-09"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Emory University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "The Marcus Foundation"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Non-cystic Fibrosis Bronchiectasis"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ],
+     "enrollmentInfo": {
+      "count": 32,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Trikafta"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05532319",
+     "briefTitle": "HAIC Sequential TAE Combined With Lenvatinib and Tislelizumab in Unresectable HCC",
+     "officialTitle": "Phase II Trial of Hepatic Arterial inFusion Chemotherapy Sequential transaRterial Embolization cOmbined With leNvatinib and Tislelizumab in Unresectable Hepatocellular Carcinoma (FRONT Trial)",
+     "acronym": "FRONT-1"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-11-10"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-09-04",
+     "studyFirstPostDateStruct": {
+      "date": "2022-09-08"
+     },
+     "lastUpdateSubmitDate": "2025-12-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-30"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Guangxi Medical University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Liver Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 64,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "HAIC sequential TAE combined with lenvatinib and tislelizumab"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07436546",
+     "briefTitle": "Prospective Evaluation of Efficacy of Tumescent Steroid Infiltration in Mandibular Third Molar Surgery: a Split Mouth Randomized Study",
+     "officialTitle": "Prospective Evaluation of Efficacy of Tumescent Steroid Infiltration in Mandibular Third Molar Surgery: a Split Mouth Randomized Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-03-23"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-02-22",
+     "studyFirstPostDateStruct": {
+      "date": "2026-02-27"
+     },
+     "lastUpdateSubmitDate": "2026-02-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Postgraduate Institute of Dental Sciences Rohtak",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Impacted Third Molar",
+      "Impacted Third Molar Tooth",
+      "Third Molar Extraction",
+      "Third Molar Extraction Surgery"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 25,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Tumescent Infiltration (dexamethasone, bupivacaine, adrenaline, hyaluronidase, saline)"
+      },
+      {
+       "type": "DRUG",
+       "name": "2% lignocaine with adr (1:2,00,000)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06766149",
+     "briefTitle": "CogniFit Computerized Cognitive Training in Primary School Students in Hong Kong",
+     "officialTitle": "The Effects of Computerized Cognitive Training on Executive Function in Children in Hong Kong"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-12-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-01-03",
+     "studyFirstPostDateStruct": {
+      "date": "2025-01-09"
+     },
+     "lastUpdateSubmitDate": "2026-04-27",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-04-29"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "The University of Hong Kong",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Edge Development Centre"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Executive Function (Cognition)"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 176,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "CogniFit Computerized Cognitive Training"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Cogmed Computerized Cognitive Training"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03995108",
+     "briefTitle": "Efficacy and Safety Study of Mavorixafor in Participants With Warts, Hypogammaglobulinemia, Infections, and Myelokathexis (WHIM) Syndrome",
+     "officialTitle": "A Phase 3, Randomized, Double-Blind, Placebo-Controlled, Multicenter Study of Mavorixafor in Patients With WHIM Syndrome With Open-Label Extension"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-10-24"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-06-19",
+     "studyFirstPostDateStruct": {
+      "date": "2019-06-21"
+     },
+     "dispFirstSubmitDate": "2023-10-03",
+     "dispFirstPostDateStruct": {
+      "date": "2023-10-06"
+     },
+     "lastUpdateSubmitDate": "2026-07-01",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "X4 Pharmaceuticals",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "WHIM Syndrome"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 31,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Mavorixafor"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07097259",
+     "briefTitle": "A Study to Assess the Bioequivalence of Follitropin Alfa Solution in Pen and Follitropin Alfa Powder in Vial in Healthy Downregulated Male Participants",
+     "officialTitle": "A Phase 1, Open Label, Randomized, 2-sequence, 2-period, Cross-over, Single Center Study to Assess the Bioequivalence of Follitropin Alfa Solution for Injection in Prefilled Pen (Test) and Follitropin Alfa Powder and Diluent for Solution for Injection in Vial (Reference) in Healthy Downregulated Male Participants"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-07-21"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-07-15",
+     "studyFirstPostDateStruct": {
+      "date": "2025-07-31"
+     },
+     "lastUpdateSubmitDate": "2026-02-22",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "EMD Serono Research & Development Institute, Inc.",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Merck KGaA, Darmstadt, Germany"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Hypogonadism"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 55,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Test: Follitropin alfa"
+      },
+      {
+       "type": "DRUG",
+       "name": "Reference: Follitropin alfa"
+      },
+      {
+       "type": "DRUG",
+       "name": "Zoladex"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07539493",
+     "briefTitle": "Tele-rehabilitation Versus Center-based Rehabilitation in Heart Failure Patients",
+     "officialTitle": "Tele-rehabilitation Versus Center-based Rehabilitation in Patients With Heart Failure: a Pilot RCT",
+     "acronym": "HereRehab-HF"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-07-31"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-04-05",
+     "studyFirstPostDateStruct": {
+      "date": "2026-04-20"
+     },
+     "lastUpdateSubmitDate": "2026-04-16",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-04-20"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Azienda Ospedaliero Universitaria di Sassari",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Heart Failure",
+      "Cardiac Rehabilitation"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 30,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Home-Based Cardiac Rehabilitation"
+      },
+      {
+       "type": "OTHER",
+       "name": "Hospital-Based Cardiac Rehabilitation"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06038539",
+     "briefTitle": "Efficacy and Safety of the Proposed Biosimilar Pertuzumab (PERT-IJS) Versus EU-Perjeta® Along With Trastuzumab and Chemotherapy (Carboplatin and Docetaxel) as Neoadjuvant Treatment in Chemotherapy naïve Patients With Early Stage or Locally Advanced HR Negative and HER2 Positive Breast Cancer",
+     "officialTitle": "A Multicenter, Double-blind, Randomized, Parallel-group, Phase 3 Study to Compare the Efficacy and Safety of the Proposed Biosimilar PERT-IJS and EU-Perjeta® Along With Trastuzumab and Chemotherapy (Carboplatin and Docetaxel) as Neoadjuvant Treatment in Patients With Hormone Receptor Negative (HR-ve) Human Epidermal Growth Factor Receptor 2 (HER2)-Positive Early Stage or Locally Advanced Breast Cancer"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "US FDA is streamlining the Biosimilar development. Thus, Biocon decided to terminate the study.",
+     "startDateStruct": {
+      "date": "2025-01-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-08-23",
+     "studyFirstPostDateStruct": {
+      "date": "2023-09-15"
+     },
+     "lastUpdateSubmitDate": "2026-03-11",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-03-13"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Biocon Biologics UK Ltd",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "HR Negative HER2 Positive Early Breast Cancer or Locally Advanced Breast Cancer Patients"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 55,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "PERT-IJS plus trastuzumab, carboplatin and docetaxel"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Perjeta plus trastuzumab, carboplatin and docetaxel"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05568160",
+     "briefTitle": "Evaluation of the Superiority of VAsopressin Versus NOradrenaline in the Management of Patients at Risk of Kidney Failure Undergoing Cardiac Surgery With Extracorporeal Circulation",
+     "officialTitle": "Prospective Randomized Double-blind Study Evaluating the Superiority of VAsopressin Versus NOradrenaline in the Management of Patients at Risk of Kidney Failure Undergoing Cardiac Surgery With Extracorporeal Circulation",
+     "acronym": "NOVACC"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-01-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-03-19",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-10-03",
+     "studyFirstPostDateStruct": {
+      "date": "2022-10-05"
+     },
+     "lastUpdateSubmitDate": "2026-11-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Centre Hospitalier Universitaire Dijon",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Scheduled Cardiac Surgery With Extracorporeal Circulation",
+      "Vasoplegic Syndrome"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 471,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Vasopressin"
+      },
+      {
+       "type": "DRUG",
+       "name": "Norepinephrine"
+      },
+      {
+       "type": "OTHER",
+       "name": "Collection of clinical data"
+      },
+      {
+       "type": "OTHER",
+       "name": "Quality of Life Questionnaire EQ-5D"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06181253",
+     "briefTitle": "The Impact of Prehabilitation",
+     "officialTitle": "The Impact of Prehabilitation Measures on Postoperative Outcomes",
+     "acronym": "Prehab"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Low recruitment yield, high participant burden, and concerns about the interventions so the study was stopped",
+     "startDateStruct": {
+      "date": "2024-05-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-12-05",
+     "studyFirstPostDateStruct": {
+      "date": "2023-12-26"
+     },
+     "lastUpdateSubmitDate": "2026-03-27",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-04-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Boston Medical Center",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Post Operative Complications"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 3,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Preoperative education"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Moderate aerobic exercise"
+      },
+      {
+       "type": "OTHER",
+       "name": "Text messages"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Pedometer"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04648254",
+     "briefTitle": "Oral Axl/Mer/CSF1R Selective Tyrosine Kinase Inhibitor in Patients With Advanced Solid Tumor",
+     "officialTitle": "A Phase 1, Multicenter, Open-label, Dose- Escalation, Safety, Pharmacodynamic, Pharmacokinetic Study of Q702 With a Cohort Expansion at the RP2D in Patients With Advanced Solid Tumors"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-11-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-11-19",
+     "studyFirstPostDateStruct": {
+      "date": "2020-12-01"
+     },
+     "lastUpdateSubmitDate": "2025-12-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-30"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Qurient Co., Ltd.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Solid Tumor",
+      "Advanced Cancer",
+      "Metastatic Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 51,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Q702"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06802068",
+     "briefTitle": "Change in Omega 3 Index in Healthy Adults With OmeGo or a Standard Omega-3 Oil Supplement",
+     "officialTitle": "A Randomized Controlled Clinical Trial Assessing the Impact of 14-week Natural Salmon Oil Supplementation (CARDIO®) on the Omega-3 Index Response and Cardiometabolic and Inflammatory Biomarkers in Healthy, Non-Pregnant Adults"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-02-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-01-05",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-01-27",
+     "studyFirstPostDateStruct": {
+      "date": "2025-01-30"
+     },
+     "lastUpdateSubmitDate": "2026-02-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Hofseth Biocare ASA",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Supplementation in Healthy Adults to Assess Impact on Omega 3 Index and Cardiometabolic Health"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 96,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "whole salmon oil"
+      },
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Cod liver oil"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05877235",
+     "briefTitle": "Serum Concentration of Endogenous Estrogens and Sirtuin-1 After Administration of Atorvastatin and Quercetin:",
+     "officialTitle": "Serum Concentration of Endogenous Estrogens and Sirtuin-1 in Postmenopausal Women With Atherosclerotic Coronary Heart Disease After Administration of Atorvastatin and Supplementation With Quercetin: a Randomized Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-10-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-06-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-05-17",
+     "studyFirstPostDateStruct": {
+      "date": "2023-05-26"
+     },
+     "lastUpdateSubmitDate": "2026-11-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-07"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "InCor Heart Institute",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Coronary Artery Disease",
+      "Menopause"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 60,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Quercetin"
+      },
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Placebo"
+      },
+      {
+       "type": "DRUG",
+       "name": "Atorvastatin, 80mg"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04963205",
+     "briefTitle": "Sleeping Position Study in COPD Patients",
+     "officialTitle": "Sleep Position and Sleep Quality in Chronic Obstructive Pulmonary Disease- a Prospective, Open Label, Randomized, Cross-over Clinical Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-01-17"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-04-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-06-08",
+     "studyFirstPostDateStruct": {
+      "date": "2021-07-15"
+     },
+     "lastUpdateSubmitDate": "2026-05-11",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-05-14"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Lowie Vanfleteren",
+      "class": "OTHER_GOV"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "COPD",
+      "Sleep"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 24,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "Adjustable bed backrest"
+      },
+      {
+       "type": "OTHER",
+       "name": "Standard bed"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07165561",
+     "briefTitle": "Evaluation of an App for Young People With Suicidal Thoughts",
+     "officialTitle": "Evaluation of an App for Young People With Suicidal Thoughts"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-09-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-08-22",
+     "studyFirstPostDateStruct": {
+      "date": "2025-09-10"
+     },
+     "lastUpdateSubmitDate": "2026-04-21",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-04-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University Ghent",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Suicidal Behavior",
+      "Suicidal Ideation",
+      "Coping Behavior"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 32,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Smartphone App"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06967168",
+     "briefTitle": "HeEL Pain Pathways Feasibility Study",
+     "officialTitle": "Feasibility of Developing Personalised Treatment Pathways for Relief of Plantar Heel Pain Using a Sequential Multiple Assignment Randomised Trial (SMART) Study Design",
+     "acronym": "HELPP"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-09-27"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-24",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-24",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-01-31",
+     "studyFirstPostDateStruct": {
+      "date": "2025-05-13"
+     },
+     "lastUpdateSubmitDate": "2026-10-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Cardiff and Vale University Health Board",
+      "class": "OTHER_GOV"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Plantar Fasciitis"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 32,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Virtual consultation"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Self-help video"
+      },
+      {
+       "type": "DEVICE",
+       "name": "Orthotics"
+      },
+      {
+       "type": "DEVICE",
+       "name": "Shockwave therapy"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07074314",
+     "briefTitle": "The Effect of Laughter Yoga and Premenstrual Symptoms",
+     "officialTitle": "The Effect of Laughter Yoga on Quality of Life and Premenstrual Symptoms in Young People With Premenstrual Syndrome: A Randomized Controlled Experimental Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-12-25"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-25",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-07-10",
+     "studyFirstPostDateStruct": {
+      "date": "2025-07-20"
+     },
+     "lastUpdateSubmitDate": "2026-01-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Kırklareli University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Premenstrual Syndrome",
+      "Quality of Life"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 75,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Laughter yoga"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07655947",
+     "briefTitle": "Theory of Planned Behavior-Based Digital Addiction and Screen Time Management Training for Teachers",
+     "officialTitle": "The Impact of a Planned Behavior Theory-Based Digital Addiction and Screen Time Management Training on Teachers' Internet Addiction, Sleep Quality, and Psychological Well-being"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-25",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-03-19",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-06-11",
+     "studyFirstPostDateStruct": {
+      "date": "2026-06-18"
+     },
+     "lastUpdateSubmitDate": "2026-06-18",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Aydin Adnan Menderes University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Digital Addiction and Screen Time Management Among Teachers"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 80,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Digital Addiction and Screen Time Management Training Based on the Theory of Planned Behavior"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Control group"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06639295",
+     "briefTitle": "A Study to Evaluate 611 in Patients With Chronic Rhinosinusitis With Nasal Polyps",
+     "officialTitle": "A Multicenter, Randomized, Double-blind, Placebo-controlled, Phase III Clinical Study to Evaluate the Efficacy and Safety of 611 in Patients With Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-11-22"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-25",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-08-21",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-10-09",
+     "studyFirstPostDateStruct": {
+      "date": "2024-10-15"
+     },
+     "lastUpdateSubmitDate": "2026-11-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-25"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Sunshine Guojian Pharmaceutical (Shanghai) Co., Ltd.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Sinusitis",
+      "Nasal Polyps"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 243,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "611"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07166250",
+     "briefTitle": "Comparison of the Effects of Quadratus Lumborum Block and Retrolaminar Block on Postoperative Pain in Lumbar Disc Herniation Surgery",
+     "officialTitle": "Comparison of the Effects of Quadratus Lumborum Block and Retrolaminar Block on Postoperative Pain in Lumbar Disc Herniation Surgery"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-10-04"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-26",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-04-20",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-09-03",
+     "studyFirstPostDateStruct": {
+      "date": "2025-09-10"
+     },
+     "lastUpdateSubmitDate": "2026-11-18",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-19"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Kocaeli University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Lumbar Disc Herniation",
+      "Postoperative Pain"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 82,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "Quadratus Lumborum Block"
+      },
+      {
+       "type": "PROCEDURE",
+       "name": "Retrolaminar Block"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06972485",
+     "briefTitle": "Comparison of Hemodynamic Effects of Hypobaric and Hyperbaric Bupivacaine in Spinal Anesthesia in Geriatric Patients",
+     "officialTitle": "Comparison of Hemodynamic Effects of Hypobaric and Hyperbaric Bupivacaine in Spinal Anesthesia During Hip Surgery in Geriatric Patients"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-05-15"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-27",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-04-30",
+     "studyFirstPostDateStruct": {
+      "date": "2025-05-15"
+     },
+     "lastUpdateSubmitDate": "2025-12-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-05"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Eskisehir Osmangazi University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Geriatric Patient",
+      "Spinal Anesthesia",
+      "Hip Surgery"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 70,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "spinal anesthesia"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07982871",
+     "briefTitle": "Culturally Adapted Schema Focused Couseling for Premarital Anxiety and Quality of Life in Unmarried Women",
+     "officialTitle": "Cultural Adaptation and Efficacy of Schema-Focused Counseling for the Management of Premarital Anxiety in Pakistani Women"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-09-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-28",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-28",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-11-23",
+     "studyFirstPostDateStruct": {
+      "date": "2026-12-09"
+     },
+     "lastUpdateSubmitDate": "2026-12-01",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-09"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Islamia University of Bahawalpur",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Premarital Anxiety"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 35,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Culturally Adapted Schema Focused Counseling for Premarital Anxiety"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Culturally Adapted Schema Focused Counseling for Premarital Anxiety"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03598842",
+     "briefTitle": "Tuberculosis - Learning the Impact of Nutrition",
+     "officialTitle": "Tuberculosis- Learning the Impact of Nutrition",
+     "acronym": "TB-LION"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-07-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-29",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2018-07-16",
+     "studyFirstPostDateStruct": {
+      "date": "2018-07-26"
+     },
+     "lastUpdateSubmitDate": "2026-01-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-12"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Boston Medical Center",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Rutgers, The State University of New Jersey"
+      },
+      {
+       "name": "Jawaharlal Institute of Postgraduate Medical Education & Research"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Tuberculosis",
+      "Malnutrition",
+      "Helminth Infection"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 786,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Nutritional Supplementation Meal"
+      },
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Multivitamin"
+      },
+      {
+       "type": "DRUG",
+       "name": "Anti-parasitic medications"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06781554",
+     "briefTitle": "Evaluation of the Performance and Safety of a Type I Collagen-Based Medical Device (MD-Small Joints Collagen Medical Device) i the Treatment of RHIZOARTROSIS",
+     "officialTitle": "Evaluation of the Performance and Safety of a Type I Collagen-Based Medical Device (MD-Small Joints Collagen Medical Device) i the Treatment of RHIZOARTROSIS. \"SMAGENART PILOT STUDY\"",
+     "acronym": "SMAGENART"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-11-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-03-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-11-20",
+     "studyFirstPostDateStruct": {
+      "date": "2025-01-17"
+     },
+     "lastUpdateSubmitDate": "2026-11-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Guna S.p.a",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Trapeziometacarpal Osteoarthritis",
+      "Rhizarthrosis",
+      "MEDICAL DEVICE",
+      "Infiltrate"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 42,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "MD-Small Joints Collagen Medical Device"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07679867",
+     "briefTitle": "Video-based Training About Infant Urine Collection",
+     "officialTitle": "The Effectiveness of Video-based Training on Nursing Students' Knowledge and Clinical Skill Performance in Infant Urine Collection: A Randomized Controlled Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-03-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-03-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-05-13",
+     "studyFirstPostDateStruct": {
+      "date": "2026-07-01"
+     },
+     "lastUpdateSubmitDate": "2026-06-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Şeyda BİNAY YAZ",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Bakırçay University"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Education Nursing",
+      "Urine Contamination",
+      "Nursing Skills",
+      "Technology in Health"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 69,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Intervention"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06685861",
+     "briefTitle": "Effectiveness of Digital Cognitive Behavioral Therapy for the Treatment of Depression",
+     "officialTitle": "Effectiveness of Digital Cognitive Behavioral Therapy for the Treatment of Depression"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-11-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-03-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-11-04",
+     "studyFirstPostDateStruct": {
+      "date": "2024-11-13"
+     },
+     "lastUpdateSubmitDate": "2026-06-04",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-05"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Peking University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Shantou University Mental Health Center"
+      },
+      {
+       "name": "Hebei Provincial Mental Health Center"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Depression"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 146,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "a digital product based on CBT"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06740500",
+     "briefTitle": "Effect of Bifidobacterium Animalis Subsp. Lactis Bi66 Supplementation on Gut Function in Healthy Adults",
+     "officialTitle": "Effect of Bifidobacterium Animalis Subsp. Lactis Bi66 Supplementation on Gut Function in Healthy Adults: a Double-blind Randomized Controlled Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-17"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-01-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-12-15",
+     "studyFirstPostDateStruct": {
+      "date": "2024-12-18"
+     },
+     "lastUpdateSubmitDate": "2026-03-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-03-30"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Huazhong University of Science and Technology",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adult"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 117,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Probiotic"
+      },
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06005051",
+     "briefTitle": "Prediabetes Stratification by Multi-omics Profile After Food Intake",
+     "officialTitle": "Prediabetes Stratification by Multi-omics Profile After Food Intake"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-05",
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "Study design changed and we are submitting a new entry under a different study.",
+     "startDateStruct": {
+      "date": "2025-02-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2026-12-30",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2023-08-02",
+     "studyFirstPostDateStruct": {
+      "date": "2023-08-22"
+     },
+     "lastUpdateSubmitDate": "2025-05-12",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-05-15"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Stanford University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "PreDiabetes"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 0,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Dietary intervention"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05030272",
+     "briefTitle": "Comparing Two Behavioral Approaches to Quitting Smoking in Mental Health Settings",
+     "officialTitle": "Comparing Two Behavioral Approaches to Quitting Smoking in Mental Health Settings",
+     "acronym": "MTQT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-09-21"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-08-26",
+     "studyFirstPostDateStruct": {
+      "date": "2021-09-01"
+     },
+     "lastUpdateSubmitDate": "2026-11-13",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-18"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Wake Forest University Health Sciences",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Institute on Drug Abuse (NIDA)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Tobacco Use Disorder",
+      "Mental Illness",
+      "Recurring Major Depressive Disorder",
+      "Bipolar Disorder",
+      "Schizophrenia",
+      "Schizoaffective Disorder",
+      "Persistent Depressive Disorder"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 343,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "Quit on the Go App (formerly \"Learn to Quit \" App)"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Brief advice"
+      },
+      {
+       "type": "DRUG",
+       "name": "Nicotine patch"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Smartphone coaching"
+      },
+      {
+       "type": "DRUG",
+       "name": "Nicotine gum"
+      },
+      {
+       "type": "DRUG",
+       "name": "Nicotine Lozenges"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07085481",
+     "briefTitle": "Effect of Warm Bupivacaine on Subtenon Block.",
+     "officialTitle": "The Influence Of Bupivacaine Temperature On Subtenon Block Characteristics: A Prospective, Randomized, Controlled Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-01-20",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-07-18",
+     "studyFirstPostDateStruct": {
+      "date": "2025-07-25"
+     },
+     "lastUpdateSubmitDate": "2026-01-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-01-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Mansoura University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Cataract"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 120,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "room temperature Bupivacaine"
+      },
+      {
+       "type": "DRUG",
+       "name": "warm Bupivacaine"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07912866",
+     "briefTitle": "Efficacy Of Supplemental L-Arginine in Preventing Preeclampsia in Pregnant Women",
+     "officialTitle": "Efficacy Of Supplemental L-Arginine in Preventing Preeclampsia in Pregnant Women"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-07-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-10-28",
+     "studyFirstPostDateStruct": {
+      "date": "2026-11-03"
+     },
+     "lastUpdateSubmitDate": "2026-10-28",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-03"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Quaid-e-Azam Medical College",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Pre-eclampsia"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 108,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "L-Arginine"
+      },
+      {
+       "type": "DRUG",
+       "name": "placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06145802",
+     "briefTitle": "Clinical Study of Autologous Tumor Infiltrating Lymphocyte Injection (GT316) in the Treatment of Advanced Solid Tumors (Gynecological Tumors)",
+     "officialTitle": "Single Arm Clinical Study of Autologous Tumor Infiltrating Lymphocyte Injection (GT316) in the Treatment of Advanced Solid Tumors (Gynecological Tumors)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-04",
+     "overallStatus": "WITHDRAWN",
+     "whyStopped": "The study was terminated from a business perspective.",
+     "startDateStruct": {
+      "date": "2023-03-09"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-11-17",
+     "studyFirstPostDateStruct": {
+      "date": "2023-11-24"
+     },
+     "lastUpdateSubmitDate": "2026-04-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-04-29"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Grit Biotechnology",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Solid Tumor",
+      "Gynecological Tumors"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 0,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "GT316"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04978168",
+     "briefTitle": "Opioid Treatment and Peer Recovery Support",
+     "officialTitle": "Using Implementation Interventions and Peer Recovery Support to Improve Opioid Treatment Outcomes in Community Supervision",
+     "acronym": "JCOIN"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-03-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-04-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-05-25",
+     "studyFirstPostDateStruct": {
+      "date": "2021-07-27"
+     },
+     "lastUpdateSubmitDate": "2026-10-14",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-19"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Brown University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "University of North Carolina, Chapel Hill"
+      },
+      {
+       "name": "Temple University"
+      },
+      {
+       "name": "University of Rhode Island"
+      },
+      {
+       "name": "The Miriam Hospital"
+      },
+      {
+       "name": "National Institute on Drug Abuse (NIDA)"
+      },
+      {
+       "name": "CODAC Behavioral Healthcare"
+      },
+      {
+       "name": "Duke University"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Opioid-use Disorder"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 164,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Core Intervention"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Peer Support Specialists (PSS)"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Treatment as Usual (TAU)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "totalCount": 4045
+}

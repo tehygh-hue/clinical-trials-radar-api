@@ -1,0 +1,1113 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04857359",
+     "briefTitle": "Dipraglurant (ADX48621) for the Treatment of Patients With Parkinson's Disease Receiving Levodopa-based Therapy",
+     "officialTitle": "Phase 2b/3, Randomized, Double-blind, Placebo-controlled Study to Evaluate the Safety and Efficacy of Dipraglurant (ADX48621) for the Treatment of Dyskinesia in Patients With Parkinson's Disease Receiving Levodopa-based Therapy"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-08",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Terminated prior to completing enrollment goals due to COVID-related difficulties in recruiting patients",
+     "startDateStruct": {
+      "date": "2021-08-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2022-06-17",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2022-08-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-04-21",
+     "studyFirstPostDateStruct": {
+      "date": "2021-04-23"
+     },
+     "lastUpdateSubmitDate": "2025-08-01",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-08-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Addex Pharma S.A.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Parkinson Disease",
+      "Dyskinesia, Drug-Induced",
+      "Dyskinesias"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 25,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Dipraglurant"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2026-10-26",
+        "issuedDate": "2026-10-07",
+        "releaseDate": "2025-08-01",
+        "postedDate": "2026-10-27"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05116813",
+     "briefTitle": "Open-label Safety Study of Dipraglurant (ADX48621) in Patients With Parkinson's Disease Receiving Levodopa-based Therapy",
+     "officialTitle": "An Open-label Safety Study of Dipraglurant (ADX48621) in Patients With Parkinson's Disease Receiving Levodopa-based Therapy With or Without Concomitant Dopaminergic Medications"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-08",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Terminated prior to completing enrollment goals due to COVID-related difficulties in recruiting patients",
+     "startDateStruct": {
+      "date": "2021-10-25"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2022-06-17",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2022-08-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-11-01",
+     "studyFirstPostDateStruct": {
+      "date": "2021-11-11"
+     },
+     "lastUpdateSubmitDate": "2025-08-01",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-08-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Addex Pharma S.A.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Parkinson Disease",
+      "Dyskinesia, Drug-Induced",
+      "Dyskinesias"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2",
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 17,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Dipraglurant"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2026-10-26",
+        "issuedDate": "2026-10-07",
+        "releaseDate": "2025-08-01",
+        "postedDate": "2026-10-27"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03099499",
+     "briefTitle": "Single Agent ONC201 in Recurrent or Metastatic Endometrial Cancer",
+     "officialTitle": "A Phase 2 Study of Single Agent ONC201 in Recurrent or Metastatic Endometrial Cancer"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Slow accrual",
+     "startDateStruct": {
+      "date": "2017-06-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-09-09",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-09-09",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-03-23",
+     "studyFirstPostDateStruct": {
+      "date": "2017-04-04"
+     },
+     "resultsFirstSubmitDate": "2026-03-19",
+     "resultsFirstPostDateStruct": {
+      "date": "2026-10-14"
+     },
+     "lastUpdateSubmitDate": "2026-10-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-03"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Fox Chase Cancer Center",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Oncoceutics, Inc."
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Endometrial Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 19,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "ONC201"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2025-09-02",
+        "issuedDate": "2025-08-04",
+        "releaseDate": "2024-12-20",
+        "postedDate": "2025-09-03"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03013751",
+     "briefTitle": "A Extension Study of Udenafil in Adolescents",
+     "officialTitle": "A Phase III Extension Study of Udenafil in Adolescents With Single Ventricle Physiology After Fontan Palliation",
+     "acronym": "FUELExten"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-02-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-12-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2022-12-20",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-01-05",
+     "studyFirstPostDateStruct": {
+      "date": "2017-01-06"
+     },
+     "resultsFirstSubmitDate": "2025-10-29",
+     "resultsFirstPostDateStruct": {
+      "date": "2025-12-09"
+     },
+     "lastUpdateSubmitDate": "2025-11-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-12-09"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Mezzion Pharma Co. Ltd",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "National Heart, Lung, and Blood Institute (NHLBI)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Functional Single Ventricle Heart Disease"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 301,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Udenafil"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "ISSUES_IN_LETTER_ADDRESSED_CONFIRMED",
+        "description": "The responsible party has responded, and this matter was resolved administratively.",
+        "creationDate": "2026-02-06",
+        "issuedDate": "2026-01-28",
+        "releaseDate": "2025-11-25",
+        "postedDate": "2026-02-09"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2025-04-14",
+        "issuedDate": "2025-03-14",
+        "releaseDate": "2020-11-22",
+        "postedDate": "2025-04-15"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03045406",
+     "briefTitle": "Apixaban for the Treatment of Venous Thromboembolism in Patients With Cancer",
+     "officialTitle": "Apixaban for the Treatment of Venous Thromboembolism in Patients With Cancer: A Prospective Randomized Open Blinded End-Point (Probe) Study",
+     "acronym": "CARAVAGGIO"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-04-13"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-06-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-12-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-01-17",
+     "studyFirstPostDateStruct": {
+      "date": "2017-02-07"
+     },
+     "resultsFirstSubmitDate": "2025-02-06",
+     "resultsFirstPostDateStruct": {
+      "date": "2025-06-18"
+     },
+     "lastUpdateSubmitDate": "2025-06-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-06-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Fadoi Foundation, Italy",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "University Of Perugia"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Venous Thromboembolism"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 1170,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Apixaban"
+      },
+      {
+       "type": "DRUG",
+       "name": "Dalteparin"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "CORRECTION_CONFIRMED",
+        "description": "The responsible party has responded, and this matter was resolved administratively.",
+        "creationDate": "2026-01-16",
+        "issuedDate": "2025-09-30",
+        "releaseDate": "2025-06-20",
+        "postedDate": "2026-01-19"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2025-01-07",
+        "issuedDate": "2024-12-19",
+        "releaseDate": "2019-11-13",
+        "postedDate": "2025-01-08"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03785340",
+     "briefTitle": "Study of Brimonidine Tartrate Nanoemulsion Eye Drop Solution in the Treatment of Dry Eye Disease (DED)",
+     "officialTitle": "A Phase 3 Randomized, Placebo-Controlled, Double-Masked, Multicenter, Safety and Efficacy Study of Brimonidine Tartrate 0.2% Nanoemulsion Eye Drops in Patients With Dry Eye Disease (DED)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2022-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2018-12-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-02-25",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-02-25",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2018-12-20",
+     "studyFirstPostDateStruct": {
+      "date": "2018-12-24"
+     },
+     "resultsFirstSubmitDate": "2022-04-25",
+     "resultsFirstPostDateStruct": {
+      "date": "2022-06-06"
+     },
+     "lastUpdateSubmitDate": "2022-06-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2022-07-18"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Ocugen",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Dry Eye"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 252,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Brimonidine Tartrate"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebos"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "CORRECTION_CONFIRMED",
+        "description": "The responsible party has corrected the violation.",
+        "creationDate": "2022-08-03",
+        "issuedDate": "2022-08-01",
+        "releaseDate": "2022-06-29",
+        "postedDate": "2022-08-04"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2022-04-19",
+        "issuedDate": "2022-04-15",
+        "releaseDate": "2020-07-15",
+        "postedDate": "2022-04-20"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03064438",
+     "briefTitle": "Safety and Efficacy of ACU-D1 in the Treatment of Acne Rosacea",
+     "officialTitle": "A RANDOMIZED, DOUBLE-BLIND, VEHICLE CONTROLLED, PROOF-OF CONCEPT STUDY OF THE SAFETY AND EFFICACY OF ACU-D1 OINTMENT IN SUBJECTS WITH ACNE ROSACEA"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-11-28"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2018-06-05",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-06-18",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-02-22",
+     "studyFirstPostDateStruct": {
+      "date": "2017-02-27"
+     },
+     "resultsFirstSubmitDate": "2021-08-17",
+     "resultsFirstPostDateStruct": {
+      "date": "2021-08-23"
+     },
+     "lastUpdateSubmitDate": "2021-08-17",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-08-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Accuitis, Inc.",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Acne Rosacea"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 40,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "ACCU-D1"
+      },
+      {
+       "type": "DRUG",
+       "name": "Vehicle"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "CORRECTION_CONFIRMED",
+        "description": "The responsible party has corrected the violation.",
+        "creationDate": "2022-06-06",
+        "issuedDate": "2022-05-26",
+        "releaseDate": "2021-08-17",
+        "postedDate": "2022-06-07"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2021-07-28",
+        "issuedDate": "2021-07-26",
+        "releaseDate": "2018-04-12",
+        "postedDate": "2021-07-29"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03052816",
+     "briefTitle": "Ice T Postoperative Multimodal Pain Regimen in FPMRS Surgery",
+     "officialTitle": "ICE-T Postoperative Multimodal Pain Regimen Compared to the Standard Regimen in Same Day Vaginal Pelvic Reconstructive Surgery: a Randomized Controlled Trial",
+     "acronym": "ICET"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-04-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2018-06-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-06-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-01-31",
+     "studyFirstPostDateStruct": {
+      "date": "2017-02-14"
+     },
+     "resultsFirstSubmitDate": "2021-09-01",
+     "resultsFirstPostDateStruct": {
+      "date": "2021-10-06"
+     },
+     "lastUpdateSubmitDate": "2023-05-17",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-05-19"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University Hospitals Cleveland Medical Center",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Pain, Postoperative",
+      "Pelvic Organ Prolapse"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ],
+     "enrollmentInfo": {
+      "count": 66,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Ice T"
+      },
+      {
+       "type": "DRUG",
+       "name": "Motrin/Percocet/Dilaudid for breakthrough"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "CORRECTION_CONFIRMED",
+        "description": "The responsible party has corrected the violation.",
+        "creationDate": "2022-01-05",
+        "issuedDate": "2021-12-20",
+        "releaseDate": "2021-10-03",
+        "postedDate": "2022-01-06"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2021-09-02",
+        "issuedDate": "2021-08-31",
+        "releaseDate": "2018-12-15",
+        "postedDate": "2021-09-03"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01727336",
+     "briefTitle": "Study of Dalantercept and Axitinib in Patients With Advanced Renal Cell Carcinoma",
+     "officialTitle": "A Phase 2 Randomized, Double-Blind Study of Dalantercept and Axitinib Compared to Placebo and Axitinib in Patients With Advanced Renal Cell Carcinoma"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-09",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The study was terminated by the sponsor following unblinding of the Progression Free Survival endpoint.",
+     "startDateStruct": {
+      "date": "2012-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-06",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-11",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2012-11-08",
+     "studyFirstPostDateStruct": {
+      "date": "2012-11-16"
+     },
+     "resultsFirstSubmitDate": "2021-04-28",
+     "resultsFirstPostDateStruct": {
+      "date": "2021-05-24"
+     },
+     "lastUpdateSubmitDate": "2022-09-12",
+     "lastUpdatePostDateStruct": {
+      "date": "2022-10-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Acceleron Pharma, Inc., a wholly-owned subsidiary of Merck & Co., Inc., Rahway, NJ USA",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Advanced Renal Cell Carcinoma"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 160,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Dalantercept and axitinib"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo and axitinib"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "CORRECTION_CONFIRMED",
+        "description": "The responsible party has corrected the violation.",
+        "creationDate": "2021-12-13",
+        "issuedDate": "2021-12-13",
+        "releaseDate": "2021-09-14",
+        "postedDate": "2021-12-14"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2021-04-28",
+        "issuedDate": "2021-04-27",
+        "releaseDate": "2019-01-09",
+        "postedDate": "2021-04-29"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": true
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02045901",
+     "briefTitle": "A Multicenter Trial of the Efficacy and Safety of Diclegis® for Nausea and Vomiting of Pregnancy in Pregnant Adolescents",
+     "officialTitle": "A Multicenter Trial of the Efficacy and Safety of Diclegis® for Nausea and Vomiting of Pregnancy in Pregnant Adolescents",
+     "acronym": "PED-301"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-11",
+     "overallStatus": "TERMINATED",
+     "startDateStruct": {
+      "date": "2014-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-03-31",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2014-01-22",
+     "studyFirstPostDateStruct": {
+      "date": "2014-01-27"
+     },
+     "lastUpdateSubmitDate": "2021-11-22",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-11-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Duchesnay Inc.",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Premier Research"
+      }
+     ]
+    },
+    "oversightModule": {
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Morning Sickness"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ],
+     "enrollmentInfo": {
+      "count": 131,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Diclegis"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo (Sugar Pill)"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit. The entry for this clinical trial was not complete at the time of submission, as required by law. This may or may not have any bearing on the accuracy of the information in the entry.",
+        "creationDate": "2026-10-30",
+        "issuedDate": "2026-10-19",
+        "releaseDate": "2021-11-22",
+        "postedDate": "2026-11-02"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02326454",
+     "briefTitle": "A Placebo Controlled Study of MR901 (Talaporfin Sodium Sodium + a Drug-activating Device) for the Relief of Lower Urinary Tract Symptoms Due to Benign Prostatic Hyperplasia",
+     "officialTitle": "A Phase 2 Randomised, Double-blind, Placebo Controlled, Study of MR901 in Patients With Moderate to Severe Lower Urinary Tract Symptoms (LUTS) Due to Benign Prostatic Hyperplasia (BPH)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2018-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2014-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-03-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-03-29",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2014-12-16",
+     "studyFirstPostDateStruct": {
+      "date": "2014-12-29"
+     },
+     "dispFirstSubmitDate": "2018-04-19",
+     "dispFirstPostDateStruct": {
+      "date": "2018-04-24"
+     },
+     "lastUpdateSubmitDate": "2018-08-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2018-08-08"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Light Sciences Oncology",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Mundipharma Research Limited"
+      }
+     ]
+    },
+    "oversightModule": {
+     "fdaaa801Violation": true
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Benign Prostatic Hyperplasia"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 225,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "talaporfin sodium"
+      },
+      {
+       "type": "DRUG",
+       "name": "Saline"
+      },
+      {
+       "type": "DEVICE",
+       "name": "Drug Activator 100 J/cm"
+      },
+      {
+       "type": "DEVICE",
+       "name": "Drug Activator 200 J/cm"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {
+     "violationAnnotation": {
+      "violationEvents": [
+       {
+        "type": "ISSUES_IN_LETTER_ADDRESSED_CONFIRMED",
+        "description": "The responsible party has responded, and this matter was resolved administratively.",
+        "creationDate": "2023-12-06",
+        "issuedDate": "2023-11-22",
+        "releaseDate": "2023-08-02",
+        "postedDate": "2023-12-07"
+       },
+       {
+        "type": "VIOLATION_IDENTIFIED",
+        "description": "Failure to Submit",
+        "creationDate": "2023-07-28",
+        "issuedDate": "2023-07-19",
+        "releaseDate": "2018-08-06",
+        "postedDate": "2023-07-31"
+       }
+      ]
+     }
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "totalCount": 11
+}

@@ -1,0 +1,834 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API",
+    "description": "\n**Find clinical trials whose results are overdue on ClinicalTrials.gov and score sponsor-level\ncompliance risk — one call for an AI agent, biotech BD/investor or pharma compliance team.**\n\nClinicalTrials.gov Sponsor Compliance & Delay Radar API sits on top of the **official, keyless\nClinicalTrials.gov API v2** (U.S. National Library of Medicine, public domain). It turns raw study\nregistry records into a **decision layer**:\n\n- **FDAAA 801 results-deadline radar** — completed / terminated / withdrawn interventional studies that\n  have `hasResults = false` and are past the standard \"results due 1 year after primary completion date\"\n  window, with `overdue_days`, `days_until_results_due` and D-day (`days_to_primary_completion`).\n- **Certification / extension aware** — when a study carries a certification/extension\n  (`dispFirstSubmitDate` / `dispFirstPostDate`) the later of the standard deadline and the\n  certification date + 2 years is used as the effective deadline (`effective_results_due_date`).\n- **Sponsor-level `compliance_risk_score` (0–100)** — a deterministic, auditable aggregate across a\n  sponsor's closed trials: overdue exposure + missing-results ratio + overdue severity + FDAAA 801\n  violation signal, with `components`, `reasons` and `action_required` steps.\n- **Per-study `delay_risk_score` (0–100)** — deadline position + phase + FDAAA 801 violation + sponsor\n  class + enrollment, with an auditable `delay_risk.components` breakdown.\n- **Upcoming completion & filing calendar** — active studies whose `primaryCompletionDate` lands within\n  the next N days (D-day countdown) and closed studies whose 1-year results deadline lands within the\n  next N days.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/overdue-results` | `overdue_results_radar` | Closed interventional studies with missing / overdue results, ranked by delay risk |\n| GET | `/v1/sponsor-risk` | `sponsor_compliance_risk` | Sponsor-level `compliance_risk_score` (0–100) and overdue study list |\n| GET | `/v1/upcoming-completions` | `upcoming_completion_radar` | D-day calendar of upcoming primary completions and results deadlines |\n\n### How the upstream query works\n\n1. `GET https://clinicaltrials.gov/api/v2/studies` with an Essie `filter.advanced` expression such as\n   `AREA[StudyType]INTERVENTIONAL AND AREA[HasResults]false AND AREA[PrimaryCompletionDate]RANGE[MIN,2025-12-23]`\n   plus `filter.overallStatus` and optional `query.lead` / `query.cond` text queries.\n2. Only the needed pieces are requested via `fields=` (about 38 fields), with cursor paging\n   (`pageToken`) up to `max_studies_scan` (default 300, max 1000).\n3. Every study is normalized, its partial dates (month-precision like `2024-12`) are evaluated at the\n   END of the period so deadlines are never overstated, and scored with the fixed rules published at `/`.\n4. No state is stored between calls; upstream responses are cached in-process for 5 minutes.\n\n### Honest limits\n\n- **Informational only — not legal advice.** A missing results record is a *risk signal*, not proof of\n  an FDAAA 801 violation: applicability (U.S. sites, drug/device/biologic, interventional), waivers and\n  extensions all matter. Verify the study record (`nct_url`) before acting.\n- `overdue_candidates_total` is an exact upstream count of closed, no-results studies past the 1-year\n  window; it is adjusted locally only for studies in the scanned sample (waiver / extension), so the\n  sponsor score is based on the best available aggregate count.\n- Severity components (max overdue days, violation flags) are computed from the scanned sample\n  (`max_studies_scan`, default 300 most recently completed studies). Raise `max_studies_scan` for a\n  deeper, slower scan — the response reports `truncated` and the exact `upstream_total_count`.\n- The ClinicalTrials.gov API is free and public; no login or API key is needed upstream.\n  Independent tool, not affiliated with the U.S. National Library of Medicine or NIH.\n",
+    "contact": {
+      "name": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API"
+    },
+    "license": {
+      "name": "Commercial API - RapidAPI / API.market listing"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Service index",
+        "description": "Service metadata, version, endpoint list, scoring model and usage notes.",
+        "operationId": "service_index",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Service Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health check",
+        "description": "Liveness probe. Returns status, service name, version and the live source list.",
+        "operationId": "health_check",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/overdue-results": {
+      "get": {
+        "tags": [
+          "overdue-results"
+        ],
+        "summary": "Overdue clinical-trial results ranked by delay risk (FDAAA 801 signal)",
+        "description": "Scan completed / terminated / withdrawn interventional studies with `hasResults = false` whose primary completion date is older than the FDAAA 801 1-year results window (optionally narrowed with `min_overdue_days` / `max_overdue_days`). Each record carries `primary_completion_date`, D-day (`days_to_primary_completion`), `results_due_date`, `effective_results_due_date` (certification/extension aware), `days_until_results_due`, `overdue_days`, `results_status` (`not_submitted`, `certification_or_extension`, `waived`), FDAAA 801 violation annotations and a deterministic `delay_risk_score` (0-100) with an auditable `delay_risk.components` breakdown. Results are sorted by `delay_risk_score` descending.",
+        "operationId": "overdue_results_radar",
+        "parameters": [
+          {
+            "name": "sponsor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Lead-sponsor text search (or any sponsor/collaborator when `sponsor_scope=any`), e.g. `Pfizer`.",
+              "examples": [
+                "Pfizer"
+              ],
+              "title": "Sponsor"
+            },
+            "description": "Lead-sponsor text search (or any sponsor/collaborator when `sponsor_scope=any`), e.g. `Pfizer`."
+          },
+          {
+            "name": "sponsor_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Sponsor search scope: `lead` (default) searches the lead sponsor; `any` searches sponsors and collaborators.",
+              "default": "lead",
+              "title": "Sponsor Scope"
+            },
+            "description": "Sponsor search scope: `lead` (default) searches the lead sponsor; `any` searches sponsors and collaborators."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Condition / disease text search, e.g. `glioblastoma`.",
+              "examples": [
+                "glioblastoma"
+              ],
+              "title": "Condition"
+            },
+            "description": "Condition / disease text search, e.g. `glioblastoma`."
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated phases: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA.",
+              "examples": [
+                "PHASE3,PHASE4"
+              ],
+              "title": "Phase"
+            },
+            "description": "Comma-separated phases: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA."
+          },
+          {
+            "name": "sponsor_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated lead-sponsor classes: INDUSTRY, NIH, FED, OTHER_GOV, NETWORK, OTHER, AMBIG, UNKNOWN, INDIV.",
+              "examples": [
+                "INDUSTRY"
+              ],
+              "title": "Sponsor Class"
+            },
+            "description": "Comma-separated lead-sponsor classes: INDUSTRY, NIH, FED, OTHER_GOV, NETWORK, OTHER, AMBIG, UNKNOWN, INDIV."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED,WITHDRAWN).",
+              "default": "COMPLETED,TERMINATED,WITHDRAWN",
+              "title": "Status"
+            },
+            "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED,WITHDRAWN)."
+          },
+          {
+            "name": "min_overdue_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3650,
+              "minimum": 0,
+              "description": "Only return studies overdue by at least this many days past the results deadline (default 0 = any overdue).",
+              "default": 0,
+              "title": "Min Overdue Days"
+            },
+            "description": "Only return studies overdue by at least this many days past the results deadline (default 0 = any overdue)."
+          },
+          {
+            "name": "max_overdue_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 7300,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only return studies overdue by at most this many days (optional window upper bound).",
+              "title": "Max Overdue Days"
+            },
+            "description": "Only return studies overdue by at most this many days (optional window upper bound)."
+          },
+          {
+            "name": "include_waived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include studies whose results were waived (`resultsWaived=true`) — excluded by default because no results are due.",
+              "default": false,
+              "title": "Include Waived"
+            },
+            "description": "Include studies whose results were waived (`resultsWaived=true`) — excluded by default because no results are due."
+          },
+          {
+            "name": "violation_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only studies carrying an FDAAA 801 violation annotation (`fdaaa801Violation=true`).",
+              "default": false,
+              "title": "Violation Only"
+            },
+            "description": "Only studies carrying an FDAAA 801 violation annotation (`fdaaa801Violation=true`)."
+          },
+          {
+            "name": "scan_sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Upstream scan order before scoring: `enrollment` (default — largest trials first, most material overdue studies), `recent` (most recently completed first) or `oldest` (longest-overdue first).",
+              "default": "enrollment",
+              "title": "Scan Sort"
+            },
+            "description": "Upstream scan order before scoring: `enrollment` (default — largest trials first, most material overdue studies), `recent` (most recently completed first) or `oldest` (longest-overdue first)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum study records returned (default 25).",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Maximum study records returned (default 25)."
+          },
+          {
+            "name": "max_studies_scan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Maximum upstream study records scanned (default 300).",
+              "default": 300,
+              "title": "Max Studies Scan"
+            },
+            "description": "Maximum upstream study records scanned (default 300)."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for D-day and overdue math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for D-day and overdue math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summary counts, top sponsors in the scanned set, delay-risk-ranked study records and evidence (upstream query, pages, truncation).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Overdue Results Radar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sponsor-risk": {
+      "get": {
+        "tags": [
+          "sponsor-risk"
+        ],
+        "summary": "Sponsor-level compliance_risk_score (0-100) and overdue study list",
+        "description": "Aggregate a sponsor's closed interventional studies on ClinicalTrials.gov: exact upstream counts of closed studies, studies without posted results and studies past the 1-year results deadline, plus a scanned sample of missing-results studies. Returns a deterministic `compliance_risk_score` (0-100) built from `overdue_exposure` (55 max) + `missing_results_ratio` (25 max) + `overdue_severity` (20 max) + `violation_signal` (10 max), with auditable components, reasons, `action_required` steps, and the top overdue studies ranked by per-study `delay_risk_score`.",
+        "operationId": "sponsor_compliance_risk",
+        "parameters": [
+          {
+            "name": "sponsor",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200,
+              "description": "Sponsor name to evaluate, e.g. `Pfizer` or `Mayo Clinic`.",
+              "examples": [
+                "Pfizer"
+              ],
+              "title": "Sponsor"
+            },
+            "description": "Sponsor name to evaluate, e.g. `Pfizer` or `Mayo Clinic`."
+          },
+          {
+            "name": "sponsor_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Sponsor search scope: `lead` (default) searches the lead sponsor; `any` searches sponsors and collaborators.",
+              "default": "lead",
+              "title": "Sponsor Scope"
+            },
+            "description": "Sponsor search scope: `lead` (default) searches the lead sponsor; `any` searches sponsors and collaborators."
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated phases filter: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA.",
+              "title": "Phase"
+            },
+            "description": "Comma-separated phases filter: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA."
+          },
+          {
+            "name": "sponsor_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated lead-sponsor classes filter.",
+              "title": "Sponsor Class"
+            },
+            "description": "Comma-separated lead-sponsor classes filter."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED,WITHDRAWN).",
+              "default": "COMPLETED,TERMINATED,WITHDRAWN",
+              "title": "Status"
+            },
+            "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED,WITHDRAWN)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum overdue study records returned (default 25).",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Maximum overdue study records returned (default 25)."
+          },
+          {
+            "name": "max_studies_scan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Maximum upstream missing-results study records scanned for detail (default 300).",
+              "default": 300,
+              "title": "Max Studies Scan"
+            },
+            "description": "Maximum upstream missing-results study records scanned for detail (default 300)."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for overdue math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for overdue math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sponsor identity, compliance_risk_score with components and action steps, exact upstream counts, overdue study records and evidence (three upstream queries).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Sponsor Compliance Risk"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/upcoming-completions": {
+      "get": {
+        "tags": [
+          "upcoming-completions"
+        ],
+        "summary": "D-day calendar: upcoming primary completions and results deadlines",
+        "description": "Two lists for the next `days_ahead` days. `upcoming_completions[]`: active interventional studies whose `primaryCompletionDate` falls inside the window, with D-day (`days_to_primary_completion`), `results_due_date` and `days_until_results_due` — sorted by D-day ascending. `results_deadlines_due[]`: closed studies with `hasResults=false` whose 1-year FDAAA 801 results deadline falls inside the window (certification/extension aware), each with `days_until_results_due` and `delay_risk_score`, sorted by delay risk. Every record is the same decision-ready shape as `/v1/overdue-results`.",
+        "operationId": "upcoming_completion_radar",
+        "parameters": [
+          {
+            "name": "days_ahead",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 1,
+              "description": "Look-ahead window in days (default 90).",
+              "default": 90,
+              "title": "Days Ahead"
+            },
+            "description": "Look-ahead window in days (default 90)."
+          },
+          {
+            "name": "sponsor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Lead-sponsor text search (or any sponsor/collaborator with `sponsor_scope=any`).",
+              "title": "Sponsor"
+            },
+            "description": "Lead-sponsor text search (or any sponsor/collaborator with `sponsor_scope=any`)."
+          },
+          {
+            "name": "sponsor_scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Sponsor search scope: `lead` (default) or `any`.",
+              "default": "lead",
+              "title": "Sponsor Scope"
+            },
+            "description": "Sponsor search scope: `lead` (default) or `any`."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Condition / disease text search.",
+              "title": "Condition"
+            },
+            "description": "Condition / disease text search."
+          },
+          {
+            "name": "phase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated phases: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA.",
+              "title": "Phase"
+            },
+            "description": "Comma-separated phases: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA."
+          },
+          {
+            "name": "sponsor_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated lead-sponsor classes filter.",
+              "title": "Sponsor Class"
+            },
+            "description": "Comma-separated lead-sponsor classes filter."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated overall statuses for the upcoming-completions list (default: active statuses).",
+              "default": "RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION,NOT_YET_RECRUITING",
+              "title": "Status"
+            },
+            "description": "Comma-separated overall statuses for the upcoming-completions list (default: active statuses)."
+          },
+          {
+            "name": "include_completions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include the upcoming primary-completion list.",
+              "default": true,
+              "title": "Include Completions"
+            },
+            "description": "Include the upcoming primary-completion list."
+          },
+          {
+            "name": "include_results_deadlines",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include the results-deadline list (closed studies, no results).",
+              "default": true,
+              "title": "Include Results Deadlines"
+            },
+            "description": "Include the results-deadline list (closed studies, no results)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum records returned per list (default 25).",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Maximum records returned per list (default 25)."
+          },
+          {
+            "name": "max_studies_scan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Maximum upstream study records scanned per list (default 300).",
+              "default": 300,
+              "title": "Max Studies Scan"
+            },
+            "description": "Maximum upstream study records scanned per list (default 300)."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for D-day math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for D-day math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summary counts, D-day completion calendar, results-deadline list and evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Upcoming Completion Radar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and service info"
+    },
+    {
+      "name": "overdue-results",
+      "description": "Closed interventional studies with missing / overdue results (FDAAA 801 risk signal)"
+    },
+    {
+      "name": "sponsor-risk",
+      "description": "Sponsor-level compliance risk score (0-100) and overdue study list"
+    },
+    {
+      "name": "upcoming-completions",
+      "description": "D-day calendar of upcoming primary completions and results deadlines"
+    }
+  ]
+}

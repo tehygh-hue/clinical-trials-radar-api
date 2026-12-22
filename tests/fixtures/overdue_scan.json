@@ -1,0 +1,3101 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02361008",
+     "briefTitle": "A Randomized Controlled Trial:Treatments on Infundibular Ventricular Septal Defect",
+     "officialTitle": "TEE-guided Perventricular Device Closure Through Minithoracotomy vs Traditional Surgery Repair Via CBP in Treatment of Infundibular Ventricular Septal Defect：A Two-center Clinical Randomized Controlled Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2015-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2012-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2014-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2014-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2015-01-29",
+     "studyFirstPostDateStruct": {
+      "date": "2015-02-11"
+     },
+     "lastUpdateSubmitDate": "2015-02-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2015-02-11"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Bentong Yu",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "The Third Affiliated Hospital of Nanchang University"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Heart Septal Defects, Ventricular",
+      "Double Outlet Right Ventricle, Noncommitted VSD",
+      "Double Outlet Right Ventricle, Subaortic VSD",
+      "Double Outlet Right Ventricle, Subpulmonary VSD",
+      "Supracristal Ventricular Septal Defect"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 20121212,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "TEE-guided perventricular device closure without CBP"
+      },
+      {
+       "type": "PROCEDURE",
+       "name": "Surgery repair with CBP"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05438901",
+     "briefTitle": "Investigation of Oxidant-antioxidant Status in Patients Treated With Hirudotherapy",
+     "officialTitle": "Investigation of Oxidant-antioxidant Status in Patients Treated With Hirudotherapy"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2022-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-03-29"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2021-06-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2021-09-29",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-03-26",
+     "studyFirstPostDateStruct": {
+      "date": "2022-06-30"
+     },
+     "lastUpdateSubmitDate": "2022-06-28",
+     "lastUpdatePostDateStruct": {
+      "date": "2022-06-30"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Alanya Alaaddin Keykubat University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Leeches"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 12317546,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "leech therapy"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05607082",
+     "briefTitle": "COVID-19 Bivalent Booster Megastudy",
+     "officialTitle": "COVID-19 Bivalent Booster Megastudy"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-11-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2022-12-08",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-02-06",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-11-03",
+     "studyFirstPostDateStruct": {
+      "date": "2022-11-07"
+     },
+     "lastUpdateSubmitDate": "2023-03-01",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-03-03"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of Pennsylvania",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "COVID-19"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 2600000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "COVID Booster text messages"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03439553",
+     "briefTitle": "Estimating the Short-term Effectiveness of Online Advertisements for Improving Health",
+     "officialTitle": "Estimating the Short-term Effectiveness of Online Advertisements for Improving Health"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2018-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2015-04-16"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-05-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-07-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2018-01-31",
+     "studyFirstPostDateStruct": {
+      "date": "2018-02-20"
+     },
+     "lastUpdateSubmitDate": "2018-02-13",
+     "lastUpdatePostDateStruct": {
+      "date": "2018-02-20"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Microsoft Research",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Schneider Children's Medical Center, Israel"
+      },
+      {
+       "name": "Interdisciplinary Center Herzliya"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Anorexia",
+      "Obesity",
+      "Smoking Cessation"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 2000000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Ads display with target websites"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Ads display with control websites"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00737165",
+     "briefTitle": "A Community Intervention Trial of Multimodal Suicide Prevention Program in Japan (NOCOMIT-J)",
+     "officialTitle": "A Community Intervention Trial of Multimodal Suicide Prevention Program in Japan (NOCOMIT-J)",
+     "acronym": "NOCOMIT-J"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2013-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2006-07"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2009-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2011-03",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2008-08-15",
+     "studyFirstPostDateStruct": {
+      "date": "2008-08-18"
+     },
+     "lastUpdateSubmitDate": "2013-10-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2013-10-31"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Japan Foundation for Neuroscience and Mental Health",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Center of Neurology and Psychiatry, Japan"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Suicide"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 1951060,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Multimodal suicide prevention program"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Suicide prevention program as usual"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05993260",
+     "briefTitle": "Using Text Messages to Boost COVID-19 Vaccine Booking Rate",
+     "officialTitle": "Using Text Messages to Boost COVID-19 Vaccination Appointment Booking and Vaccination Rates: A Randomised Controlled Field Trial."
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-04-26"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2021-04-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2021-05-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-08-11",
+     "studyFirstPostDateStruct": {
+      "date": "2023-08-15"
+     },
+     "lastUpdateSubmitDate": "2023-08-11",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-08-15"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "The Behavioural Insights Team",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Public Health England"
+      },
+      {
+       "name": "Department of Health and Social Care, UK"
+      },
+      {
+       "name": "NHS England"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Vaccination Hesitancy",
+      "COVID-19"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 1825937,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Behavioural science-informed text messages"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Control"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06486766",
+     "briefTitle": "Effectiveness of SMS Nudging to Increase Coverage of Influenza Vaccination Among the Elderly",
+     "officialTitle": "InfluSMS: Effectiveness of SMS Nudging to Increase Coverage of Influenza Vaccination Among Elderly From the Majority Population, and Among Elderly From Immigrant Groups With Low Vaccination Coverage",
+     "acronym": "InfluSMS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-14"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-11-11",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-01-14",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-06-27",
+     "studyFirstPostDateStruct": {
+      "date": "2024-07-05"
+     },
+     "lastUpdateSubmitDate": "2026-11-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-05"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Norwegian Institute of Public Health",
+      "class": "OTHER_GOV"
+     },
+     "collaborators": [
+      {
+       "name": "University of Oslo"
+      },
+      {
+       "name": "Finnish Institute for Health and Welfare"
+      },
+      {
+       "name": "University of Turku"
+      },
+      {
+       "name": "University Hospital, Akershus"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Influenza"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 1000000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Norwegian SMS"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Polish/Ukrainian SMS"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05542004",
+     "briefTitle": "Nationwide Utilization of Danish Government Electronic Letter System for Increasing InFLUenza Vaccine Uptake",
+     "officialTitle": "Nationwide Utilization of Danish Government Electronic Letter System for Increasing InFLUenza Vaccine Uptake",
+     "acronym": "NUDGE-FLU"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-09-16"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2023-01-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-05-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-08-31",
+     "studyFirstPostDateStruct": {
+      "date": "2022-09-15"
+     },
+     "lastUpdateSubmitDate": "2024-10-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-10-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Tor Biering-Sørensen",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Statens Serum Institut"
+      },
+      {
+       "name": "Sanofi Pasteur, a Sanofi Company"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Influenza",
+      "Behavior and Behavior Mechanisms"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 964870,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Behavioral Economic Principles"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00727116",
+     "briefTitle": "Pennsylvania Abusive Head Trauma Prevention Program",
+     "officialTitle": "Pennsylvania Abusive Head Trauma Prevention Program"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2015-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2008-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2012-09",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2012-09",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2008-07-30",
+     "studyFirstPostDateStruct": {
+      "date": "2008-08-01"
+     },
+     "lastUpdateSubmitDate": "2015-02-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2015-02-09"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Centers for Disease Control and Prevention",
+      "class": "FED"
+     },
+     "collaborators": [
+      {
+       "name": "Pennsylvania Department of Health"
+      },
+      {
+       "name": "American Academy of Pediatrics"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Injury",
+      "Traumatic Brain Injury",
+      "Child Abuse"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 949609,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "PA Abusive Head Trauma Prevention Program: State-wide"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "PA Abusive Head Trauma Prevention Program Booster: Central PA"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01411865",
+     "briefTitle": "Evaluation of a Toolkit to Improve Cardiovascular Disease Screening and Treatment for People With Diabetes",
+     "officialTitle": "Evaluation of a Toolkit to Improve Cardiovascular Disease Screening and Treatment for People With Diabetes"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2014-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2011-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2011-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2011-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2011-08-03",
+     "studyFirstPostDateStruct": {
+      "date": "2011-08-08"
+     },
+     "lastUpdateSubmitDate": "2014-11-21",
+     "lastUpdatePostDateStruct": {
+      "date": "2014-11-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Sunnybrook Health Sciences Centre",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Institute for Clinical Evaluative Sciences"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Diabetes Mellitus",
+      "Cardiovascular Disease"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 933789,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Toolkit"
+      },
+      {
+       "type": "OTHER",
+       "name": "Control"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02527915",
+     "briefTitle": "Mental Health eConsults",
+     "officialTitle": "The Effects of Mental Health eConsults: A Clinic-level Randomized Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2019-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2015-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-03",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2015-08-14",
+     "studyFirstPostDateStruct": {
+      "date": "2015-08-19"
+     },
+     "lastUpdateSubmitDate": "2019-10-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2019-11-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of Minnesota",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Allina Health System"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Mental Disorders"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 900000,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Mental Health eConsults"
+      },
+      {
+       "type": "OTHER",
+       "name": "Care as usual"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06030726",
+     "briefTitle": "Nationwide Utilization of Danish Government Electronic Letter System for Confirming the Effectiveness of Behavioral Nudges in Increasing InFLUenza Vaccine Uptake Among Older Adults",
+     "officialTitle": "Nationwide Utilization of Danish Government Electronic Letter System for Confirming the Effectiveness of Behavioral Nudges in Increasing InFLUenza Vaccine Uptake Among Older Adults",
+     "acronym": "NUDGE-FLU-2"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-09-14"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-01-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-05-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-08-31",
+     "studyFirstPostDateStruct": {
+      "date": "2023-09-11"
+     },
+     "lastUpdateSubmitDate": "2024-10-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-10-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Tor Biering-Sørensen",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Influenza",
+      "Behavior and Behavior Mechanisms"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 881373,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Behavioral Economic Principles"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05010395",
+     "briefTitle": "Increasing Health Insurance Enrollment Among Uninsured Americans",
+     "officialTitle": "Increasing Health Insurance Enrollment Among Uninsured Americans"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2015-01-15"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2015-02-15",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2015-06-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-07-09",
+     "studyFirstPostDateStruct": {
+      "date": "2021-08-18"
+     },
+     "lastUpdateSubmitDate": "2021-08-10",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-08-18"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Office of Evaluation Sciences",
+      "class": "FED"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Health Behavior"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 811795,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Letter intervention"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05016895",
+     "briefTitle": "REACH2: Implementation Research on Bi-Annual Mass Distribution of Azithromycin to Children 1-11 Months in Côte d'Ivoire",
+     "officialTitle": "The Resiliency Through Azithromycin for Children Project: Implementation Research on Bi-Annual Mass Distribution of Azithromycin to Children 1-11 Months in Côte d'Ivoire",
+     "acronym": "REACH"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-08-27"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-06-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-07-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-08-03",
+     "studyFirstPostDateStruct": {
+      "date": "2021-08-23"
+     },
+     "lastUpdateSubmitDate": "2025-02-27",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-03-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "FHI 360",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Ministry of Health, Ivory Coast"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Child Mortality"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 767535,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Single-dose azithromycin"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04590066",
+     "briefTitle": "Testing Multiple Behavioral Science Strategies to Increase Flu-Shot Rates at a Large Retail Pharmacy",
+     "officialTitle": "Testing Multiple Behavioral Science Strategies to Increase Flu-Shot Rates at a Large Retail Pharmacy"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-09-25"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-12-31",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-12-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-10-02",
+     "studyFirstPostDateStruct": {
+      "date": "2020-10-19"
+     },
+     "lastUpdateSubmitDate": "2021-01-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-02-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of Pennsylvania",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Influenza, Human"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 734383,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Flu shot text messages"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05348603",
+     "briefTitle": "Electronic Health Record Strategies to Promote Diverse Participation in Research",
+     "officialTitle": "Leveraging Community Engagement and Electronic Health Record Strategies to Promote Diverse Participation in Clinical Research"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-09-13"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2023-05-15",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-11-14",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-04-19",
+     "studyFirstPostDateStruct": {
+      "date": "2022-04-27"
+     },
+     "lastUpdateSubmitDate": "2023-12-07",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-12-11"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Yale University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Food and Drug Administration (FDA)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Patient Participation"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 726199,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Traditional Letter"
+      },
+      {
+       "type": "OTHER",
+       "name": "Direct to Patient Message"
+      },
+      {
+       "type": "OTHER",
+       "name": "Chatbot"
+      },
+      {
+       "type": "OTHER",
+       "name": "Banner"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05505682",
+     "briefTitle": "Impact of Project Wolbachia - Singapore on Dengue Incidence",
+     "officialTitle": "Assessing the Efficacy of Male Wolbachia-infected Mosquito Deployments to Reduce Dengue Incidence in Singapore: a Cluster Randomized Controlled Trial"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-07-28"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-09-13",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-09-13",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-07-19",
+     "studyFirstPostDateStruct": {
+      "date": "2022-08-18"
+     },
+     "lastUpdateSubmitDate": "2025-05-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-05-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "National Environment Agency, Singapore",
+      "class": "OTHER_GOV"
+     },
+     "collaborators": [
+      {
+       "name": "Ministry of Health, Singapore"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Dengue"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 724428,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "Biological (Male Wolbachia-infected Aedes aegypti)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01660646",
+     "briefTitle": "Determining the Impact of Enhanced Case Finding on Tuberculosis Notification in The Gambia",
+     "officialTitle": "A Cluster Randomised Trial to Assess the Impact of an Enhanced Case Finding Strategy on Tuberculosis Notification in The Gambia",
+     "acronym": "ECF"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2018-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2012-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2014-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2015-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2012-07-26",
+     "studyFirstPostDateStruct": {
+      "date": "2012-08-09"
+     },
+     "lastUpdateSubmitDate": "2018-03-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2018-03-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "London School of Hygiene and Tropical Medicine",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Tuberculosis"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 650000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Behavioral: community sensitization"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01135654",
+     "briefTitle": "Alcohol Drinking as a Vital Sign",
+     "officialTitle": "Alcohol SBIRT Implementation in an HMO: Non-Physician Providers Vs Physicians",
+     "acronym": "ADVISE"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2019-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2010-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2012-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2010-06-01",
+     "studyFirstPostDateStruct": {
+      "date": "2010-06-03"
+     },
+     "lastUpdateSubmitDate": "2019-04-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2019-04-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Kaiser Permanente",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Institute on Alcohol Abuse and Alcoholism (NIAAA)"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Unhealthy Drinking",
+      "Alcohol Dependence"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 639613,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Training & Tech Support for Delivery of Alcohol Screening, Brief Intervention, and Referral To Treatment"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01606267",
+     "briefTitle": "Evaluation of Integrated Community Case Management in Ethiopia",
+     "officialTitle": "Independent Prospective Evaluation of Integrated Community Case Management and Development and Implementation of a Method for Real-time Mortality Monitoring in the Oromia Region, Ethiopia"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2018-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2010-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2013-05",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2013-05",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2012-05-18",
+     "studyFirstPostDateStruct": {
+      "date": "2012-05-25"
+     },
+     "lastUpdateSubmitDate": "2018-04-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2018-04-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Johns Hopkins Bloomberg School of Public Health",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Canadian International Development Agency"
+      },
+      {
+       "name": "UNICEF"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Pneumonia"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 607770,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "health systems intervention: HEP+ICCM"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04415515",
+     "briefTitle": "Standard Care Coordination Expansion Pilot",
+     "officialTitle": "Standard Care Coordination Expansion Pilot - A Quality Improvement Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-11",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Academic partnership between UHC and UCLA was terminated effective December 31, 2023",
+     "startDateStruct": {
+      "date": "2015-10"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2023-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-01-28",
+     "studyFirstPostDateStruct": {
+      "date": "2020-06-04"
+     },
+     "lastUpdateSubmitDate": "2025-11-10",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-11-12"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "UnitedHealthcare",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "University of California, Los Angeles"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Superutilizers, Health Care Utilization"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 592023,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "RN case management"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Community Health Worker Case Management"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "RN Standard care coordination and disease management"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02831439",
+     "briefTitle": "A Statewide Intervention to Reduce Use of Unproven or Ineffective Breast Cancer Care",
+     "officialTitle": "A Statewide Intervention to Reduce Use of Unproven or Ineffective Breast Cancer Care"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2014-09"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2016-06-21",
+     "studyFirstPostDateStruct": {
+      "date": "2016-07-13"
+     },
+     "lastUpdateSubmitDate": "2020-01-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-01-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Medical College of Wisconsin",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Wisconsin Collaborative for Healthcare Quality"
+      },
+      {
+       "name": "National Cancer Institute (NCI)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Breast Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 400415,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Basic public reporting"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Enhanced intervention"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Control group - observational"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04458350",
+     "briefTitle": "SNAP Fruit and Vegetable Incentive Program Digital Promotions for Farmers' Markets",
+     "officialTitle": "Impact of Randomized Digital Promotions of SNAP Fruit and Vegetable Incentive Program on Farmers' Market Patronage and Sales"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-07-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-09-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-09-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-06-30",
+     "studyFirstPostDateStruct": {
+      "date": "2020-07-07"
+     },
+     "lastUpdateSubmitDate": "2020-10-27",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-10-28"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Tufts University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "United States Department of Agriculture (USDA)"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Fruit and Vegetable Intake",
+      "Healthy Diet",
+      "Food Insecurity"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 251966,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Digital Promotions Group"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01942278",
+     "briefTitle": "Better Health Outcomes Through Mentoring and Assessment (BHOMA)",
+     "officialTitle": "CIDRZ 1229- Better Health Outcomes Through Mentoring and Assessment (BHOMA)",
+     "acronym": "BHOMA"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2017-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2011-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2016-08",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2016-08",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2013-09-10",
+     "studyFirstPostDateStruct": {
+      "date": "2013-09-13"
+     },
+     "lastUpdateSubmitDate": "2017-04-12",
+     "lastUpdatePostDateStruct": {
+      "date": "2017-04-14"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of North Carolina, Chapel Hill",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Doris Duke Charitable Foundation"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Patient Care"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 207517,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "BHOMA"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01971710",
+     "briefTitle": "Advancing Community Level Action for Improving MCH/PMTCT",
+     "officialTitle": "Advancing Community Level Action for Improving MCH/PMTCT (ACCLAIM): A Multi-Country Randomized Trial to Evaluate the Effectiveness of Selected Community-Level Interventions on Key MCH/PMTCT Outcomes",
+     "acronym": "ACCLAIM"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2013-04"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2015-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2016-04",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2013-08-13",
+     "studyFirstPostDateStruct": {
+      "date": "2013-10-29"
+     },
+     "lastUpdateSubmitDate": "2021-02-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-02-08"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Elizabeth Glaser Pediatric AIDS Foundation",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Canadian International Development Agency"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "HIV"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 187335,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Community leader engagement"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Community days"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Community Peer Groups"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01260831",
+     "briefTitle": "Evaluating Processes of Care & the Outcomes of Children in Hospital (EPOCH)",
+     "officialTitle": "Evaluating Processes of Care & the Outcomes of Children in Hospital (EPOCH): a Cluster Randomized Trial of the Bedside Paediatric Early Warning System",
+     "acronym": "EPOCH"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2017-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2011-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2015-06",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2015-06",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2010-12-14",
+     "studyFirstPostDateStruct": {
+      "date": "2010-12-15"
+     },
+     "lastUpdateSubmitDate": "2017-06-20",
+     "lastUpdatePostDateStruct": {
+      "date": "2017-06-21"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "The Hospital for Sick Children",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Critically Ill Children"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 144539,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Implementation of Bedside Paediatric Early Warning System"
+      },
+      {
+       "type": "OTHER",
+       "name": "Hospital Standard of Care"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04182126",
+     "briefTitle": "Adaptive Interventions for Optimizing Malaria Control: a Cluster-Randomized SMART Trial",
+     "officialTitle": "Environmental Modifications in Sub-Saharan Africa: Changing Epidemiology, Transmission and Pathogenesis of Plasmodium Falciparum and P. Vivax Malaria"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-12-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-08-31",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-08-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-11-25",
+     "studyFirstPostDateStruct": {
+      "date": "2019-12-02"
+     },
+     "lastUpdateSubmitDate": "2024-10-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-10-15"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "University of California, Irvine",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "LLIN, PBO LLIN, IRS, Larviciding"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 122872,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Regular long-lasting insecticidal nets"
+      },
+      {
+       "type": "OTHER",
+       "name": "LLIN plus Piperonyl butoxide-treated LLIN"
+      },
+      {
+       "type": "OTHER",
+       "name": "Long-lasting microbial larvicide"
+      },
+      {
+       "type": "OTHER",
+       "name": "Indoor residual spraying with micro-encapsulated pirimiphos-methyl or other insecticides"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01014845",
+     "briefTitle": "Clinical Trial of Recombinant Hepatitis E Vaccine",
+     "officialTitle": "A Phase 3, Randomized, Double-blind, Placebo (Hepatitis B Vaccine) Controlled Clinical Trial of Recombinant (E. Coli) Hepatitis E Vaccine"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2007-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2009-11-13",
+     "studyFirstPostDateStruct": {
+      "date": "2009-11-17"
+     },
+     "lastUpdateSubmitDate": "2020-07-09",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-07-13"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Xiamen University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Xiamen Innovax Biotech Co., Ltd"
+      },
+      {
+       "name": "Beijing Wantai Biological Pharmacy Enterprise Co., Ltd."
+      },
+      {
+       "name": "National Institute of Diagnostics and Vaccine Development in infectious disease"
+      },
+      {
+       "name": "Jiangsu Province Centers for Disease Control and Prevention"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Hepatitis E"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 112604,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "hepatitis E vaccine"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Hepatitis B vaccine"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02924467",
+     "briefTitle": "Centralized IIS-based Reminder/Recall to Increase Childhood Influenza Vaccination Rates in New York State",
+     "officialTitle": "Centralized IIS-based Reminder/Recall to Increase Childhood Influenza Vaccination Rates in New York State"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2016-11-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-05-02",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-05-02",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2016-09-23",
+     "studyFirstPostDateStruct": {
+      "date": "2016-10-05"
+     },
+     "lastUpdateSubmitDate": "2020-04-24",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-04-28"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "University of California, Los Angeles",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "National Institute of Allergy and Infectious Diseases (NIAID)"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Reminder System for Influenza Vaccines"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 100000,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "1 Notice"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "2 Notices"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "3 Notices"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02987270",
+     "briefTitle": "Evaluation of Community-based Mass Screening and Treatment for Malaria in Western Kenya",
+     "officialTitle": "Evaluation of Community-based Screening and Treatment for Malaria in the KEMRI/CDC Health and Demographic Surveillance System (HDSS) in Western Kenya",
+     "acronym": "MSaT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2016-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2013-04"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2015-08",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2015-08",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2016-12-06",
+     "studyFirstPostDateStruct": {
+      "date": "2016-12-08"
+     },
+     "lastUpdateSubmitDate": "2016-12-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2016-12-09"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Simon Kariuki",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Centers for Disease Control and Prevention"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Malaria,Falciparum"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 90000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Dihydroartemisinin-piperaquine"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02133391",
+     "briefTitle": "Accountable Care Organizations/ Public Health Collaborative",
+     "officialTitle": "Agency for Healthcare Research and Quality R18: Accountable Care Organizations (ACO)/ Public Health Collaborative Preventive Care Delivery to Priority Populations",
+     "acronym": "ACO/PH"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2017-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2015-02-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-07-14",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-07-14",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2013-12-16",
+     "studyFirstPostDateStruct": {
+      "date": "2014-05-08"
+     },
+     "lastUpdateSubmitDate": "2017-09-27",
+     "lastUpdatePostDateStruct": {
+      "date": "2017-09-29"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of Colorado, Denver",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Agency for Healthcare Research and Quality (AHRQ)"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Immunization Reminder System"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 78354,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Centralized Reminder/Recall (R/R)"
+      },
+      {
+       "type": "OTHER",
+       "name": "Practice-based Reminder/Recall"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02048007",
+     "briefTitle": "Mortality Reduction After Oral Azithromycin: Morbidity Study",
+     "officialTitle": "Evaluating Impact of Azithromycin Mass Drug Administrations on All-cause Mortality and Antibiotic Resistance: Morbidity Study",
+     "acronym": "MORDORMorb"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2014-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-08-27",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-08-27",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2014-01-24",
+     "studyFirstPostDateStruct": {
+      "date": "2014-01-29"
+     },
+     "lastUpdateSubmitDate": "2021-03-15",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-03-17"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of California, San Francisco",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Bill and Melinda Gates Foundation"
+      },
+      {
+       "name": "Johns Hopkins University"
+      },
+      {
+       "name": "London School of Hygiene and Tropical Medicine"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Childhood Mortality"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ],
+     "enrollmentInfo": {
+      "count": 72000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Azithromycin"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "annotationSection": {
+    "annotationModule": {}
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05276999",
+     "briefTitle": "Rheumatic Heart Disease Community Streptococcal Treatment Program \"RESET\"",
+     "officialTitle": "Rheumatic Heart Disease Community Streptococcal Treatment Program \"RESET\""
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-01-31"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-03-30",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-03-30",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-01-14",
+     "studyFirstPostDateStruct": {
+      "date": "2022-03-14"
+     },
+     "lastUpdateSubmitDate": "2024-06-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-06-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Children's Hospital Medical Center, Cincinnati",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Uganda Heart Institute"
+      },
+      {
+       "name": "Children's National Research Institute"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Rheumatic Heart Disease"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 66123,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Healthcare provider education"
+      },
+      {
+       "type": "OTHER",
+       "name": "Community Awareness campaign"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05376059",
+     "briefTitle": "How v. How and Why Nudges and Rewards",
+     "officialTitle": "The Impact of How v. How and Why Nudges and Rewards on Seeking Out Mental Health Treatment"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2022-04-24"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2023-05-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-05-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-05-02",
+     "studyFirstPostDateStruct": {
+      "date": "2022-05-17"
+     },
+     "lastUpdateSubmitDate": "2023-06-05",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-06-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University of Pennsylvania",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Control Condition",
+      "How Incentive Receive",
+      "How Incentive Holdout",
+      "How Incentive Ineligible",
+      "How and Why Incentive Receive",
+      "How and Why Incentive Holdout",
+      "How and Why Incentive Ineligible"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 60000,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "How Nudge"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "How and Why Nudge"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Incentive"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02651064",
+     "briefTitle": "USDA Healthy Incentives Pilot",
+     "officialTitle": "USDA Healthy Incentives Pilot (HIP)",
+     "acronym": "HIP"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2016-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2010-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2012-11",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2012-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2016-01-04",
+     "studyFirstPostDateStruct": {
+      "date": "2016-01-08"
+     },
+     "lastUpdateSubmitDate": "2016-01-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2016-01-08"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Abt Associates",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Tufts University"
+      },
+      {
+       "name": "MAXIMUS"
+      },
+      {
+       "name": "USDA Food and Nutrition Service"
+      },
+      {
+       "name": "Massachusetts Department of Transitional Assistance"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Dietary Modification"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 55095,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "HIP"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04092946",
+     "briefTitle": "Digital Home-based Rehabilitation for Musculoskeletal Disorders",
+     "officialTitle": "Home-based Digital Program for Musculoskeletal Disorders: a Large-scale, Multi-disorder, Prospective, Single-arm, Interventional Study"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-06-16"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2022-08-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-02-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-09-06",
+     "studyFirstPostDateStruct": {
+      "date": "2019-09-17"
+     },
+     "lastUpdateSubmitDate": "2023-04-10",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-04-11"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Sword Health, SA",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Musculoskeletal Diseases"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 48774,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "Digital intervention"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04020965",
+     "briefTitle": "Drinking Water Chlorination and Child Survival in Rural Kenya",
+     "officialTitle": "Effect of Drinking Water Chlorination on Child Survival in Rural Kenya"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2022-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-07-26"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2021-05-26",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2021-05-26",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-07-12",
+     "studyFirstPostDateStruct": {
+      "date": "2019-07-16"
+     },
+     "lastUpdateSubmitDate": "2022-09-12",
+     "lastUpdatePostDateStruct": {
+      "date": "2022-09-15"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Tufts University",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "University of Chicago"
+      },
+      {
+       "name": "University of California, Berkeley"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Death",
+      "Diarrhea",
+      "Child Development"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 46212,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Water Treatment"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Sanitation"
+      },
+      {
+       "type": "BEHAVIORAL",
+       "name": "Handwashing"
+      },
+      {
+       "type": "DIETARY_SUPPLEMENT",
+       "name": "Nutrition"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03078218",
+     "briefTitle": "Health-economic Impact of Pulse Oximetry Systematic Screening of Critical Congenital Heart Disease in Asymptomatic Newborns",
+     "officialTitle": "Health-economic Impact of Pulse Oximetry Systematic Screening of Critical Congenital Heart Disease in Asymptomatic Newborns",
+     "acronym": "OXYNAT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2022-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-03-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-01-07",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-01-07",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-02-06",
+     "studyFirstPostDateStruct": {
+      "date": "2017-03-13"
+     },
+     "lastUpdateSubmitDate": "2026-05-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-06-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "University Hospital, Bordeaux",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Critical Congenital Heart Disease"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 44140,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DIAGNOSTIC_TEST",
+       "name": "Pulse oximetry"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01739608",
+     "briefTitle": "Participation and Detection Rate of Screening CT Colonography and Screening Sigmoidoscopy",
+     "officialTitle": "Assessment of the Participation Rate and the Diagnostic Accuracy of a Colorectal Cancer Screening Program: CT Colonography Versus Flexible Sigmoidoscopy. Evaluation of a New Model Based on Telediagnosis",
+     "acronym": "Proteus"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2013-12"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2014-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2012-05-23",
+     "studyFirstPostDateStruct": {
+      "date": "2012-12-03"
+     },
+     "lastUpdateSubmitDate": "2020-01-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-01-31"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Centro di Riferimento per l'Epidemiologia e la Prev. Oncologica Piemonte",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "im3D S.p.A."
+      },
+      {
+       "name": "Regione Piemonte"
+      },
+      {
+       "name": "Candiolo Cancer Institute - IRCCS"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Colorectal Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 40945,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Invitation to screening"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01900912",
+     "briefTitle": "Evaluating the Impact of Community Led Total Sanitation Programs in Mali",
+     "officialTitle": "Evaluating the Impact of Community Led Total Sanitation in Mali. A Randomized Controlled Trial",
+     "acronym": "CLTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2015-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2011-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2013-06",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2013-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2013-03-12",
+     "studyFirstPostDateStruct": {
+      "date": "2013-07-17"
+     },
+     "lastUpdateSubmitDate": "2015-02-17",
+     "lastUpdatePostDateStruct": {
+      "date": "2015-02-19"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Universidad Nacional de La Plata",
+      "class": "OTHER"
+     },
+     "collaborators": [
+      {
+       "name": "Bill and Melinda Gates Foundation"
+      },
+      {
+       "name": "UNICEF"
+      },
+      {
+       "name": "Stanford University"
+      }
+     ]
+    },
+    "oversightModule": {},
+    "conditionsModule": {
+     "conditions": [
+      "Diarrhea",
+      "Respiratory Infection"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 39246,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "CLTS"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "totalCount": 209326
+}

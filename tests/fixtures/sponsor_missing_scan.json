@@ -1,0 +1,3056 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07431853",
+     "briefTitle": "A Study to Learn About mRNA Vaccines Against Influenza in Adults",
+     "officialTitle": "A PHASE 2, RANDOMIZED, DOUBLE-BLIND, CLINICAL STUDY TO EVALUATE THE SAFETY, TOLERABILITY, AND IMMUNOGENICITY OF MRNA VACCINES AGAINST INFLUENZA IN ADULTS 18 YEARS OF AGE AND OLDER"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-02-23"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-10-27",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-11-19",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-02-19",
+     "studyFirstPostDateStruct": {
+      "date": "2026-02-25"
+     },
+     "lastUpdateSubmitDate": "2026-12-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adults"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 776,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #1"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #2"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #3"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #4"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #5"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Vaccine Candidate #6"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "TIV1 or TIV2"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06447662",
+     "briefTitle": "A Study to Learn About the Study Medicine PF-07934040 When Given Alone or With Other Anti-cancer Therapies in People With Advanced Solid Tumors That Have a Genetic Mutation.",
+     "officialTitle": "A Phase 1 Open-Label Study of PF-07934040 as a Single Agent and in Combination With Other Targeted Agents in Participants With Advanced Solid Tumors Harboring Mutations in the KRAS Gene"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-11",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The study was terminated for business reason. The decision was not due to any safety concerns or regulatory authority requests",
+     "startDateStruct": {
+      "date": "2024-06-27"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-10-12",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-10-12",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-05-29",
+     "studyFirstPostDateStruct": {
+      "date": "2024-06-07"
+     },
+     "lastUpdateSubmitDate": "2026-11-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Carcinoma, Pancreatic Ductal",
+      "Colorectal Neoplasms",
+      "Carcinoma, Non-Small-Cell Lung"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 63,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07934040"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Gemcitabine"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Nab-paclitaxel"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Cetuximab"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Fluorouracil"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Oxaliplatin"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Leucovorin"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Bevacizumab"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Pembrolizumab"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "pemetrexed"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Cisplatin"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Paclitaxel"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Carboplatin"
+      },
+      {
+       "type": "COMBINATION_PRODUCT",
+       "name": "Sasanlimab"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07073820",
+     "briefTitle": "A Study to Learn About the Study Medicine (Called PF-07868489) in People With Pulmonary Arterial Hypertension Who Have Previously Participated in a Clinical Study With PF-07868489",
+     "officialTitle": "A PHASE 2, OPEN-LABEL EXTENSION STUDY TO INVESTIGATE THE SAFETY AND EFFICACY OF PF-07868489 ADMINISTERED TO ADULT PARTICIPANTS WITH PULMONARY ARTERIAL HYPERTENSION"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The study terminated due to a business decision and was not based on any safety and/or efficacy concerns.",
+     "startDateStruct": {
+      "date": "2025-11-10"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-10-09",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-10-09",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-07-09",
+     "studyFirstPostDateStruct": {
+      "date": "2025-07-18"
+     },
+     "lastUpdateSubmitDate": "2026-10-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-02"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Pulmonary Hypertension"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 42,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07868489"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05573555",
+     "briefTitle": "TACTIVE-U: A Study to Learn About the Study Medicine (Vepdegestrant) When Given With Other Medicines in People With Advanced or Metastatic Breast Cancer (Sub-Study B)",
+     "officialTitle": "TACTIVE-U: AN INTERVENTIONAL SAFETY AND EFFICACY PHASE 1B/2, OPEN-LABEL UMBRELLA STUDY TO INVESTIGATE TOLERABILITY, PK, AND ANTITUMOR ACTIVITY OF VEPDEGESTRANT (ARV-471/PF-07850327), AN ORAL PROTEOLYSIS TARGETING CHIMERA, IN COMBINATION WITH OTHER ANTICANCER TREATMENTS IN PARTICIPANTS AGED 18 YEARS AND OVER WITH ER+ ADVANCED OR METASTATIC BREAST CANCER, SUB-STUDY B (ARV-471 IN COMBINATION WITH RIBOCICLIB)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Enrollment was permanently closed for strategic business reasons after 20 participants enrolled in Ph 1b. The decision was not related to safety, efficacy, benefit-risk, or participant welfare. The planned Ph 2 and DDI components were not initiated.",
+     "startDateStruct": {
+      "date": "2023-03-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-10-06",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-10-06",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-10-05",
+     "studyFirstPostDateStruct": {
+      "date": "2022-10-10"
+     },
+     "lastUpdateSubmitDate": "2026-10-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Arvinas Estrogen Receptor, Inc."
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Breast Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 20,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "ARV-471"
+      },
+      {
+       "type": "DRUG",
+       "name": "Ribociclib"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06924320",
+     "briefTitle": "A Study of MET233 in Combination With MET097 in Individuals With Obesity or Overweight With or Without Diabetes",
+     "officialTitle": "A PHASE 1/2A RANDOMIZED, DOUBLE-BLIND, PLACEBO CONTROLLED, SINGLE AND MULTIPLE ASCENDING DOSE STUDY TO INVESTIGATE THE SAFETY, TOLERABILITY, PHARMACOKINETICS, AND PHARMACODYNAMICS OF MET233 CO-ADMINISTERED WITH MET097 IN ADULT PARTICIPANTS WITH OBESITY OR OVERWEIGHT INCLUDING PARTICIPANTS WITH TYPE 2 DIABETES MELLITUS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-03-06"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-29",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-09-29",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-04-03",
+     "studyFirstPostDateStruct": {
+      "date": "2025-04-11"
+     },
+     "lastUpdateSubmitDate": "2026-10-29",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-02"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Obesity and Obesity-related Medical Conditions"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 201,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "MET233 and MET097"
+      },
+      {
+       "type": "OTHER",
+       "name": "Placebo"
+      },
+      {
+       "type": "DRUG",
+       "name": "MET097"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05070845",
+     "briefTitle": "Safety and Efficacy Study of PF-06835375 in Primary Immune Thrombocytopenia",
+     "officialTitle": "AN INTERVENTIONAL PHASE 2, OPEN-LABEL, MULTI-CENTER STUDY TO EVALUATE SAFETY AND EFFICACY OF PF-06835375 IN ADULT PARTICIPANTS WITH MODERATE TO SEVERE PRIMARY IMMUNE THROMBOCYTOPENIA"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The study terminated due to a business decision. The decision to terminate the trial was not based on any safety concerns.",
+     "startDateStruct": {
+      "date": "2022-02-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-09-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2021-09-27",
+     "studyFirstPostDateStruct": {
+      "date": "2021-10-07"
+     },
+     "lastUpdateSubmitDate": "2026-10-13",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-16"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Primary Immune Thrombocytopenia"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 61,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "PF-06835375"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07153159",
+     "briefTitle": "A Study to Learn How the Study Medicine Called Etrasimod is Taken up Into Blood and Breastmilk of Healthy Breastfeeding Women",
+     "officialTitle": "A PHASE 1 MULTIPLE-DOSE, OPEN-LABEL PHARMACOKINETIC STUDY OF ETRASIMOD IN HEALTHY LACTATING WOMEN"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-08-07"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-18",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-10-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-08-05",
+     "studyFirstPostDateStruct": {
+      "date": "2025-09-03"
+     },
+     "lastUpdateSubmitDate": "2026-10-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-20"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Participant"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 8,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Etrasimod"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07731100",
+     "briefTitle": "A Study to Learn About How Food Affects the Uptake of Study Medicine Prifetrastat Into the Blood in Healthy Adults",
+     "officialTitle": "A PHASE 1, RANDOMIZED, OPEN-LABEL, 2-PERIOD, 2-SEQUENCE, SINGLE-DOSE, CROSSOVER STUDY IN HEALTHY PARTICIPANTS TO EVALUATE THE EFFECT OF FOOD ON THE RELATIVE BIOAVAILABILITY OF PRIFETRASTAT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-07-24"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-10-02",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-07-24",
+     "studyFirstPostDateStruct": {
+      "date": "2026-07-28"
+     },
+     "lastUpdateSubmitDate": "2026-12-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adults"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 12,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Prifetrastat"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06125522",
+     "briefTitle": "TACTIVE-U: A Study to Learn About the Study Medicine (Vepdegestrant) When Given With Other Medicines in People With Advanced or Metastatic Breast Cancer. (Sub-Study C)",
+     "officialTitle": "TACTIVE-U: AN INTERVENTIONAL SAFETY AND EFFICACY PHASE 1B/2, OPEN-LABEL UMBRELLA STUDY TO INVESTIGATE TOLERABILITY, PK, AND ANTITUMOR ACTIVITY OF VEPDEGESTRANT (ARV-471/PF-07850327), AN ORAL PROTEOLYSIS TARGETING CHIMERA, IN COMBINATION WITH OTHER ANTICANCER TREATMENTS IN PARTICIPANTS AGED 18 AND OLDER WITH ER+ ADVANCED OR METASTATIC BREAST CANCER, SUB-STUDY C (ARV-471 IN COMBINATION WITH SAMURACICLIB)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Enrollment was permanently closed for strategic business reasons after 11 participants enrolled in Ph1b. The decision was not related to safety, efficacy, benefit-risk, or participant welfare. The planned Ph2 and DDI components were not initiated.",
+     "startDateStruct": {
+      "date": "2024-01-10"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-09-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-10-16",
+     "studyFirstPostDateStruct": {
+      "date": "2023-11-09"
+     },
+     "lastUpdateSubmitDate": "2026-10-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Arvinas Estrogen Receptor, Inc."
+      },
+      {
+       "name": "Carrick Therapeutics Limited"
+      },
+      {
+       "name": "Rigel Pharmaceuticals,Inc."
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Breast Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 11,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "vepdegestrant"
+      },
+      {
+       "type": "DRUG",
+       "name": "Samuraciclib"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07594769",
+     "briefTitle": "A Study to Compare the Blood Levels of Two Dosage Formulations of the Study Medicine in Healthy Adults",
+     "officialTitle": "A PHASE 1, OPEN LABEL, SINGLE DOSE, RANDOMIZED, CROSSOVER STUDY TO EVALUATE THE BIOEQUIVALENCE OF TWO FORMULATIONS OF A CGRP RECEPTOR ANTAGONIST IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-05-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-09-01",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-09-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-05-12",
+     "studyFirstPostDateStruct": {
+      "date": "2026-05-19"
+     },
+     "lastUpdateSubmitDate": "2026-09-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-09-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Migraine"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 36,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "ODT2 Test formulation"
+      },
+      {
+       "type": "DRUG",
+       "name": "ODT Reference formulation"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07543380",
+     "briefTitle": "A Study to Learn Safety and Immune Response to Study Vaccine -RSVpreF in Adults at High Risk of Severe RSV Disease.",
+     "officialTitle": "A PHASE 3, MULTICENTER, SINGLE-ARM, OPEN-LABEL STUDY TO EVALUATE THE SAFETY, TOLERABILITY, AND IMMUNOGENICITY OF RESPIRATORY SYNCYTIAL VIRUS (RSV) PREFUSION F SUBUNIT VACCINE IN ADULTS CONSIDERED AT HIGH RISK OF SEVERE RSV DISEASE IN JAPAN"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-05-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-08-25",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-08-25",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-04-15",
+     "studyFirstPostDateStruct": {
+      "date": "2026-04-21"
+     },
+     "lastUpdateSubmitDate": "2026-09-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-09-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Respiratory Syncytial Virus (RSV)"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 130,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "RSVpreF"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06965465",
+     "briefTitle": "A Study to Learn How Different Amounts of the Study Medicine Called PF-07999415 Are Tolerated and Act in the Body in Healthy Adults",
+     "officialTitle": "A PHASE 1, RANDOMIZED, DOUBLE BLIND, SPONSOR-OPEN, PLACEBOCONTROLLED, SINGLE DOSE ESCALATION STUDY TO EVALUATE THE SAFETY, TOLERABILITY, AND PHARMACOKINETICS OF SUBCUTANEOUS ADMINISTRATION OF PF-07999415 IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-06-20"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-08-21",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-08-21",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-05-02",
+     "studyFirstPostDateStruct": {
+      "date": "2025-05-11"
+     },
+     "lastUpdateSubmitDate": "2026-10-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-22"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 32,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "PF-07999415"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07597928",
+     "briefTitle": "A Study to Learn How Different Forms of the Study Medicine Called PF-08049820 Are Absorbed and Eliminated in Healthy Adults",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, RANDOMIZED, 5-PERIOD, 6-SEQUENCE, CROSSOVER STUDY TO COMPARE THE SINGLE-DOSE PHARMACOKINETICS OF ONE IMMEDIATE RELEASE AND TWO MODIFIED-RELEASE FORMULATIONS OF PF-08049820 ADMINISTERED ORALLY UNDER FASTED AND FED CONDITIONS (PART A), AND A FIXED SEQUENCE STUDY TO ASSESS THE EFFECT OF RABEPRAZOLE ON THE PHARMACOKINETICS OF PF-08049820 (PART B), IN HEALTHY ADULTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-05-13"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-08-07",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-09-01",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-05-12",
+     "studyFirstPostDateStruct": {
+      "date": "2026-05-20"
+     },
+     "lastUpdateSubmitDate": "2026-09-28",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adults",
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 24,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-08049820"
+      },
+      {
+       "type": "DRUG",
+       "name": "Rabeprazole"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07587697",
+     "briefTitle": "A Study to Compare the Amount of Two Forms of Tafamidis in the Blood of Healthy Adults Under Fasting Conditions",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, RANDOMIZED, THREE-TREATMENT, THREE-PERIOD, CROSSOVER, SINGLE DOSE, PIVOTAL BIOEQUIVALENCE STUDY TO COMPARE TAFAMIDIS FREE ACID ORALLY DISINTEGRATING TABLET AND COMMERCIAL TAFAMIDIS FREE ACID CAPSULE ADMINISTERED UNDER FASTED CONDITIONS IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-05-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-08-03",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-08-03",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-05-08",
+     "studyFirstPostDateStruct": {
+      "date": "2026-05-14"
+     },
+     "lastUpdateSubmitDate": "2026-12-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Adults"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 30,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Tafamidis"
+      },
+      {
+       "type": "DRUG",
+       "name": "Tafamidis"
+      },
+      {
+       "type": "DRUG",
+       "name": "Tafamidis"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06137742",
+     "briefTitle": "A Study to Learn About the Study Medicine Called PF-07868489 in Healthy Adult People and in People With Pulmonary Arterial Hypertension",
+     "officialTitle": "A PHASE 1 / 2, RANDOMIZED, DOUBLE-BLIND, PLACEBO-CONTROLLED STUDY TO EVALUATE THE SAFETY, TOLERABILITY, PHARMACOKINETICS, AND PHARMACODYNAMICS OF SINGLE ESCALATING DOSES OF PF-07868489 IN HEALTHY ADULT PARTICIPANTS AND, ADDITIONALLY, CLINICAL ACTIVITY OF REPEAT DOSES IN PARTICIPANTS WITH PULMONARY ARTERIAL HYPERTENSION"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-11-17"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-31",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-31",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-11-14",
+     "studyFirstPostDateStruct": {
+      "date": "2023-11-18"
+     },
+     "lastUpdateSubmitDate": "2026-08-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-08-21"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Pulmonary Arterial Hypertension"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1",
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 97,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07868489"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo for PF-07868489"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03307980",
+     "briefTitle": "Long-term Safety and Efficacy Study and Dose-Escalation Substudy of PF 06838435 in Individuals With Hemophilia B",
+     "officialTitle": "A FACTOR IX (FIX) GENE TRANSFER, MULTI CENTER EVALUATION OF THE LONG TERM SAFETY AND EFFICACY STUDY OF PF 06838435 AND A DOSE ESCALATION SUBSTUDY IN INDIVIDUALS WITH HEMOPHILIA B"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-09",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The study was terminated early due to Sponsor and participants may transition into a long-term follow-up study. The decision to terminate the trial was not based on any safety and/or efficacy concerns.",
+     "startDateStruct": {
+      "date": "2017-06-22"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-09-29",
+     "studyFirstPostDateStruct": {
+      "date": "2017-10-12"
+     },
+     "lastUpdateSubmitDate": "2026-09-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-10-05"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Hemophilia B"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 21,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "PF-06838435 (formerly SPK-9001)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07215078",
+     "briefTitle": "Study About Whether Atirmociclib/PF-07220060 Proportionally Increases Exposure as Dose Increases in Healthy Participants",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, TWO-PERIOD, CROSS-OVER STUDY TO EVALUATE DOSE PROPORTIONALITY OF ATIRMOCICLIB (PF-07220060) PHARMACOKINETICS WHEN ADMINISTERED UNDER FED CONDITIONS TO HEALTHY PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-10-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-21",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-08-13",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-10-08",
+     "studyFirstPostDateStruct": {
+      "date": "2025-10-10"
+     },
+     "lastUpdateSubmitDate": "2026-08-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-08-21"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Volunteer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 72,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "atirmociclib (PF-07220060)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07235150",
+     "briefTitle": "A Study to Learn How Different Amounts of the Study Medicine Called PF-07985631 Are Tolerated and Act in the Body in Healthy Adults",
+     "officialTitle": "A PHASE 1, RANDOMIZED, MULTI-CENTER, DOUBLE-BLIND, SPONSOR OPEN, PLACEBO-CONTROLLED, SINGLE DOSE-ESCALATION STUDY TO EVALUATE THE SAFETY, TOLERABILITY, AND PHARMACOKINETICS OF PF-07985631 IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "The estimated benefit-risk profile of PF-07985631 is not anticipated to be favorable in the expected population to be treated",
+     "startDateStruct": {
+      "date": "2025-12-11"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-16",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-16",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-11-14",
+     "studyFirstPostDateStruct": {
+      "date": "2025-11-19"
+     },
+     "lastUpdateSubmitDate": "2026-08-14",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-08-18"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 9,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07985631"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07575906",
+     "briefTitle": "A Study to Learn How a Single Dose of the Study Medicine Called PF-08057418 is Tolerated in the Body of Healthy Adults.",
+     "officialTitle": "A PHASE 1, RANDOMIZED, DOUBLE-BLIND, SPONSOR-OPEN, PLACEBO-CONTROLLED STUDY TO EVALUATE THE PHARMACOKINETICS, SAFETY AND TOLERABILITY OF SINGLE ASCENDING ORAL DOSES OF PF-08057418 IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-05-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-16",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-16",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-05-04",
+     "studyFirstPostDateStruct": {
+      "date": "2026-05-08"
+     },
+     "lastUpdateSubmitDate": "2026-07-23",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 8,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-08057418"
+      },
+      {
+       "type": "OTHER",
+       "name": "Placebo (A placebo does not have any medicine in it but looks just like the medicine being studied.)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07508228",
+     "briefTitle": "A Study to Understand How a Study Medicine Called PF-07328948 is Absorbed and Processed in the Body of Healthy Male Adults",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, 4-PERIOD, FIXED-SEQUENCE STUDY TO INVESTIGATE THE ABSORPTION, DISTRIBUTION, METABOLISM, AND EXCRETION OF [14C]PF-07328948 AND TO ASSESS THE ABSOLUTE BIOAVAILABILITY AND FRACTION ABSORBED OF PF-07328948 IN HEALTHY MALE ADULT PARTICIPANTS USING A [14C]-MICROTRACER APPROACH"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-04-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-03-27",
+     "studyFirstPostDateStruct": {
+      "date": "2026-04-02"
+     },
+     "lastUpdateSubmitDate": "2026-08-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-08-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 8,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Oral [14C]PF-07328948"
+      },
+      {
+       "type": "DRUG",
+       "name": "Oral Unlabeled PF-07328948"
+      },
+      {
+       "type": "DRUG",
+       "name": "IV [14C]PF-07328948"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07400679",
+     "briefTitle": "A Study to Learn How the Study Medicine Called PF-08653944 is Taken up Into the Blood in Adults With Overweight or Obesity",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, RANDOMIZED, SINGLE DOSE, PARALLEL GROUP STUDY TO ASSESS RELATIVE BIOAVAILABILITY OF PF-08653944 WHEN ADMINISTERED ACROSS DIFFERENT INJECTION SITES IN ADULTS WITH OVERWEIGHT OR OBESITY"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-08",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2026-02-04"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-07-02",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-07-08",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2026-02-03",
+     "studyFirstPostDateStruct": {
+      "date": "2026-02-10"
+     },
+     "lastUpdateSubmitDate": "2026-08-14",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-08-17"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Overweight",
+      "Obesity",
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 48,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-08653944"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07261371",
+     "briefTitle": "A Study to Compare Blood Levels of Different Dosage Formulations of the Study Medicine That Is a CGRP Receptor Antagonist in Healthy Adults",
+     "officialTitle": "A PHASE 1, OPEN LABEL, SINGLE DOSE, RANDOMIZED, CROSSOVER STUDY TO EVALUATE THE BIOEQUIVALENCE OF DIFFERENT FORMULATIONS OF A CGRP RECEPTOR ANTAGONIST IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-04",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-11-24"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-04-22",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-04-22",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-11-21",
+     "studyFirstPostDateStruct": {
+      "date": "2025-12-03"
+     },
+     "lastUpdateSubmitDate": "2026-04-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-05-04"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Volunteer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 64,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Test formulation (Treatment A)"
+      },
+      {
+       "type": "DRUG",
+       "name": "Reference formulation (Treatment B)"
+      },
+      {
+       "type": "DRUG",
+       "name": "Test formulation (Treatment C)"
+      },
+      {
+       "type": "DRUG",
+       "name": "Test formulation (Treatment D)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04609566",
+     "briefTitle": "Brentuximab Vedotin With Pembrolizumab in Metastatic Solid Tumors",
+     "officialTitle": "A Phase 2 Study of Brentuximab Vedotin in Combination With Pembrolizumab in Participants With Metastatic Solid Malignancies"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2021-01-26"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2026-02-03",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2026-02-03",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-10-23",
+     "studyFirstPostDateStruct": {
+      "date": "2020-10-30"
+     },
+     "lastUpdateSubmitDate": "2026-07-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Seagen, a wholly owned subsidiary of Pfizer",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Merck Sharp & Dohme LLC"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Melanoma",
+      "Non-small Cell Lung Cancer",
+      "Squamous Cell Carcinoma of the Head and Neck"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 161,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "brentuximab vedotin"
+      },
+      {
+       "type": "DRUG",
+       "name": "pembrolizumab"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06120504",
+     "briefTitle": "A Safety Study of PF-08046045/SGN-35T in Adults With Advanced Cancers",
+     "officialTitle": "An Open-label Phase 1 Study to Evaluate the Safety of PF-08046045/SGN-35T in Adults With Advanced Malignancies"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-07",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Study terminated as part of strategic considerations",
+     "startDateStruct": {
+      "date": "2024-02-29"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-12-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-12-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-11-02",
+     "studyFirstPostDateStruct": {
+      "date": "2023-11-07"
+     },
+     "lastUpdateSubmitDate": "2026-07-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-07-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Seagen, a wholly owned subsidiary of Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Lymphoma, T-Cell, Cutaneous",
+      "Hodgkin Disease",
+      "Lymphoma, T-Cell, Peripheral",
+      "Lymphoma, Large-Cell, Anaplastic",
+      "Lymphoma, Large B-Cell, Diffuse",
+      "Lymphoma, Non-Hodgkin"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 22,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-08046045"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06179446",
+     "briefTitle": "A Study to Learn How Safe, Tolerable and Capable of Producing an Immune Response is, a Modified RNA Vaccine Against Pandemic Influenza",
+     "officialTitle": "A PHASE 1, RANDOMIZED, OBSERVER-BLIND, DOSE-RANGING STUDY TO EVALUATE THE SAFETY, TOLERABILITY, AND IMMUNOGENICITY OF MODIFIED RNA VACCINE CANDIDATES AGAINST PANDEMIC INFLUENZA IN HEALTHY ADULTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-12-13"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-09-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-09-23",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-12-12",
+     "studyFirstPostDateStruct": {
+      "date": "2023-12-21"
+     },
+     "lastUpdateSubmitDate": "2026-02-19",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-23"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Grippe",
+      "Influenza",
+      "Vaccines"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 157,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "pdmFlu vaccine"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Placebo"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Licensed influenza vaccine"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06911788",
+     "briefTitle": "A Study to Learn How a Tablet Compared With an IV Infusion of the Study Medicine Called Vepdegestrant is Taken up Into the Blood in Healthy Adults",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, FIXED SEQUENCE, 2-PERIOD, SINGLE-DOSE, CROSS-OVER STUDY TO ESTIMATE THE ABSOLUTE BIOAVAILABILITY OF VEPDEGESTRANT (ARV-471, PF-07850327) FOLLOWING ORAL AND INTRAVENOUS DOSING OF THE DRUG TO HEALTHY PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-06",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2025-04-03"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-05-23",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-06-13",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2025-03-28",
+     "studyFirstPostDateStruct": {
+      "date": "2025-04-04"
+     },
+     "lastUpdateSubmitDate": "2025-06-26",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-06-29"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Arvinas Estrogen Receptor, Inc."
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Participants"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 10,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Vepdegestrant (Reference)"
+      },
+      {
+       "type": "DRUG",
+       "name": "Vepdegestrant (Test)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06693518",
+     "briefTitle": "A Study to Learn About if the Study Medicine Called Ibuzatrelvir Changes How the Body Process the Other Medicine Dabigatran Etexilate in Healthy Adults",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, RANDOMIZED, 2-PERIOD, 2-SEQUENCE, CROSSOVER STUDY TO ESTIMATE THE EFFECT OF IBUZATRELVIR ON THE PHARMACOKINETICS OF DABIGATRAN IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-11-22"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2025-01-15",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2025-01-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-11-05",
+     "studyFirstPostDateStruct": {
+      "date": "2024-11-18"
+     },
+     "lastUpdateSubmitDate": "2025-01-22",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-01-24"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "SARS-CoV-2 Infections"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 20,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Treatment B"
+      },
+      {
+       "type": "DRUG",
+       "name": "Treatment A"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06340347",
+     "briefTitle": "A Study to Learn How the Body Processes the Study Medicine Called Osivelotor (PF-07940367) in People With Loss of Liver Function",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, SINGLE-DOSE, NON-RANDOMIZED PARALLEL GROUP STUDY TO COMPARE THE PHARMACOKINETICS, SAFETY, AND TOLERABILITY OF OSIVELOTOR (PF-07940367) IN ADULT PARTICIPANTS WITH MILD AND MODERATE HEPATIC IMPAIRMENT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2025-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2024-04-30"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-09-18",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-09-18",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2024-03-25",
+     "studyFirstPostDateStruct": {
+      "date": "2024-04-01"
+     },
+     "lastUpdateSubmitDate": "2025-01-08",
+     "lastUpdatePostDateStruct": {
+      "date": "2025-01-10"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Liver Diseases"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 8,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Osivelotor"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05884554",
+     "briefTitle": "A Study to Learn About How Loss of Liver Function Affects the Blood Levels of the Study Medicine Called PF-07817883.",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, SINGLE-DOSE, PARALLEL GROUP STUDY TO ASSESS PHARMACOKINETICS, SAFETY AND TOLERABILITY OF PF-07817883 IN ADULT PARTICIPANTS WITH VARYING DEGREES OF HEPATIC IMPAIRMENT RELATIVE TO PARTICIPANTS WITHOUT HEPATIC IMPAIRMENT"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-12",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2023-06-15"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2024-06-27",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2024-06-27",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2023-05-23",
+     "studyFirstPostDateStruct": {
+      "date": "2023-06-01"
+     },
+     "lastUpdateSubmitDate": "2026-12-07",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-12-14"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "COVID-19"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 21,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07817883"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05233436",
+     "briefTitle": "PF-07265028 As Single Agent And In Combination With Sasanlimab in Advanced or Metastatic Solid Tumors",
+     "officialTitle": "A PHASE 1, OPEN-LABEL, DOSE ESCALATION AND EXPANSION STUDY OF PF-07265028 AS A SINGLE AGENT AND IN COMBINATION WITH SASANLIMAB EVALUATING THE SAFETY, TOLERABILITY, PHARMACOKINETICS, PHARMACODYNAMICS, AND ANTI-TUMOR ACTIVITY OF PF-07265028 IN PARTICIPANTS WITH ADVANCED OR METASTATIC SOLID TUMORS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-02",
+     "overallStatus": "TERMINATED",
+     "whyStopped": "Study terminated based on internal business considerations and was not based on safety reasons",
+     "startDateStruct": {
+      "date": "2022-02-24"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2023-10-16",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2023-10-16",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2022-01-06",
+     "studyFirstPostDateStruct": {
+      "date": "2022-02-10"
+     },
+     "lastUpdateSubmitDate": "2026-02-17",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-02-19"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Advanced Solid Tumors",
+      "Gastric Cancer",
+      "Gastroesophageal Junction Cancer",
+      "Urothelial Cancer",
+      "Non Small Cell Lung Cancer",
+      "Head and Neck Squamous Cell Carcinomas"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 21,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07265028"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "Sasanlimab"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04388878",
+     "briefTitle": "Study Of Single And Multiple Ascending Doses Of PF-07054894 In Healthy Adult Participants",
+     "officialTitle": "A PHASE 1, DOUBLE-BLIND, SPONSOR-OPEN, PLACEBO-CONTROLLED, STUDY TO ASSESS SAFETY, TOLERABILITY, AND PHARMACOKINETICS OF SINGLE AND MULTIPLE ASCENDING ORAL DOSES OF PF-07054894 IN HEALTHY ADULT PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2022-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-07-27"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2022-06-21",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2022-06-21",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-05-12",
+     "studyFirstPostDateStruct": {
+      "date": "2020-05-14"
+     },
+     "lastUpdateSubmitDate": "2022-07-10",
+     "lastUpdatePostDateStruct": {
+      "date": "2022-07-12"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 84,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-07054894"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04591262",
+     "briefTitle": "A Study To Asses Mass Balance And Absolute Bioavailability Of 14C PF-06826647 In Healthy Male Participants",
+     "officialTitle": "A PHASE 1, OPEN LABEL, 2-PERIOD, FIXED SEQUENCE, STUDY TO ASSESS THE MASS BALANCE, ABSOLUTE BIOAVAILABILITY OF 14C PF 06826647 IN HEALTHY MALE PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2021-02",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-11-10"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2021-01-28",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2021-01-28",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-09-09",
+     "studyFirstPostDateStruct": {
+      "date": "2020-10-19"
+     },
+     "lastUpdateSubmitDate": "2021-02-17",
+     "lastUpdatePostDateStruct": {
+      "date": "2021-02-21"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 6,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "14C-PF-06826647-LR 600 mg PO"
+      },
+      {
+       "type": "DRUG",
+       "name": "PF-06826647 600 mg PO"
+      },
+      {
+       "type": "DRUG",
+       "name": "14C-PF-06826647 100 ug IV"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04266509",
+     "briefTitle": "Study to Evaluate the Effect of Repeat-Dose Rifampin on the Pharmacokinetics (PK) of PF-06651600",
+     "officialTitle": "PHASE 1, OPEN-LABEL, FIXED-SEQUENCE STUDY TO EVALUATE THE EFFECT OF REPEAT-DOSE RIFAMPIN ON THE PHARMACOKINETICS OF PF-06651600 IN HEALTHY PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2020-06-25"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2020-09-10",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2020-09-10",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2020-02-10",
+     "studyFirstPostDateStruct": {
+      "date": "2020-02-12"
+     },
+     "lastUpdateSubmitDate": "2020-09-14",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-09-16"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Volunteers"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 12,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-06651600"
+      },
+      {
+       "type": "DRUG",
+       "name": "Rifampin"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT04065633",
+     "briefTitle": "Study of Commercial and Phase 3 of PF-04965842 Formulations, Estimation of Effect of Food on Commercial Formulation",
+     "officialTitle": "A PHASE 1, OPEN LABEL, SINGLE-DOSE, CROSSOVER STUDY TO EVALUATE THE BIOEQUIVALENCE OF A COMMERCIAL TABLET FORMULATION OF PF-04965842 RELATIVE TO THE PHASE III TABLET FORMULATION UNDER FASTING CONDITIONS AND THE EFFECT OF FOOD ON THE RELATIVE BIOAVAILABILITY OF THE COMMERCIAL TABLET FORMULATION IN HEALTHY PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2020-01",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-07-18"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-12-14",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-12-14",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-07-16",
+     "studyFirstPostDateStruct": {
+      "date": "2019-08-22"
+     },
+     "lastUpdateSubmitDate": "2020-01-06",
+     "lastUpdatePostDateStruct": {
+      "date": "2020-01-07"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Dermatitis, Atopic"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 46,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "P3-Fast"
+      },
+      {
+       "type": "DRUG",
+       "name": "Comm-Fast"
+      },
+      {
+       "type": "DRUG",
+       "name": "Vari-Fast"
+      },
+      {
+       "type": "DRUG",
+       "name": "Comm-Fed"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03803371",
+     "briefTitle": "Bioequivalence Study of Tramadol Hydrochloride /Paracetamol Tablets Versus Ultracet Tablets",
+     "officialTitle": "A PHASE IV, OPEN LABEL, RANDOMIZED, TWO TREATMENT, TWO PERIOD, TWO SEQUENCE, CROSSOVER BIOEQUIVALENCE STUDY TO COMPARE AN ORAL FORMULATION OF TRAMADOL HYDROCHLORIDE 37.5 MG/PARACETAMOL 325 MG TABLETS (TEST PRODUCT OF PFIZER) VERSUS ULTRACET(REGISTERED) (TRAMADOL HYDROCHLORIDE/PARACETAMOL 37.5 MG/325 MG OF JANSSEN CILAG FARMACÊUTICA LTDA, REFERENCE PRODUCT OF BRAZIL) IN HEALTHY ADULT RESEARCH SUBJECTS UNDER FASTING CONDITIONS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2019-07",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-03-26"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-06-28",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-06-28",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-01-02",
+     "studyFirstPostDateStruct": {
+      "date": "2019-01-14"
+     },
+     "lastUpdateSubmitDate": "2019-07-16",
+     "lastUpdatePostDateStruct": {
+      "date": "2019-07-17"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ],
+     "enrollmentInfo": {
+      "count": 60,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Ultracet Tablets"
+      },
+      {
+       "type": "DRUG",
+       "name": "Tramadol hydrochloride 37.5 mg/Paracetamol 325 mg tablets - tablet (Pfizer)"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03806101",
+     "briefTitle": "Study of PF-04965842 Effect on Rosuvastatin Pharmacokinetics in Healthy Participants",
+     "officialTitle": "A PHASE 1, RANDOMIZED, 2-WAY CROSSOVER, MULTIPLE-DOSE, OPEN-LABEL STUDY TO ESTIMATE THE EFFECT OF PF-04965842 ON ROSUVASTATIN PHARMACOKINETICS IN HEALTHY PARTICIPANTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2019-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2019-01-23"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2019-03-15",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-04-11",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2019-01-14",
+     "studyFirstPostDateStruct": {
+      "date": "2019-01-16"
+     },
+     "lastUpdateSubmitDate": "2019-05-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2019-05-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 12,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-04965842"
+      },
+      {
+       "type": "DRUG",
+       "name": "Rosuvastatin"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03597217",
+     "briefTitle": "A Single and Multiple Dose Study of PF-05221304 in Healthy Japanese Adults",
+     "officialTitle": "A Phase 1, 2-part Study Of Pf-05221304 In Healthy Japanese Adults: Part 1 - Randomized, Double-blind, Crossover, Single Dose Assessment Of Pharmacokinetics And Safety; Part 2- Randomized, Double-blind, Placebo-controlled, Multiple Dose Assessment Of Safety, Tolerability And Pharmacokinetics Of Pf-05221304"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2018-11",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2018-08-27"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2018-11-15",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-11-15",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2018-07-12",
+     "studyFirstPostDateStruct": {
+      "date": "2018-07-24"
+     },
+     "lastUpdateSubmitDate": "2018-11-26",
+     "lastUpdatePostDateStruct": {
+      "date": "2018-11-27"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 15,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "PF-05221304"
+      },
+      {
+       "type": "DRUG",
+       "name": "PF-05221304"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03351751",
+     "briefTitle": "A Study to Evaluate the Safety, Tolerability, and Pharmacokinetics of Repeat Doses of PF-06372865 in Healthy Subjects",
+     "officialTitle": "A PHASE 1, DOUBLE-BLIND (3RD PARTY OPEN), RANDOMIZED, PLACEBO-CONTROLLED, DOSE ESCALATION STUDY TO INVESTIGATE THE SAFETY, TOLERABILITY, AND PHARMACOKINETICS OF REPEAT ORAL DOSES OF PF-06372865 IN HEALTHY ADULT SUBJECTS"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2019-05",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-11-08"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2018-02-28",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2018-02-28",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-10-13",
+     "studyFirstPostDateStruct": {
+      "date": "2017-11-24"
+     },
+     "lastUpdateSubmitDate": "2019-05-30",
+     "lastUpdatePostDateStruct": {
+      "date": "2019-06-03"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Volunteers"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 19,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      },
+      {
+       "type": "DRUG",
+       "name": "PF-06372865"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03010228",
+     "briefTitle": "Study Assessing the Safety, Immunogenicity and Dose Response of VLA15, A New Vaccine Candidate Against Lyme Borreliosis",
+     "officialTitle": "Study Assessing the Safety, Immunogenicity and Dose Response of VLA15, A New Multivalent Recombinant OspA Vaccine Candidate Against Lyme Borreliosis, In Healthy Adults Aged Below 40 Years"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2023-03",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-01-31"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-09-28",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2019-01-16",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2016-12-21",
+     "studyFirstPostDateStruct": {
+      "date": "2017-01-04"
+     },
+     "lastUpdateSubmitDate": "2023-03-31",
+     "lastUpdatePostDateStruct": {
+      "date": "2023-04-05"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     },
+     "collaborators": [
+      {
+       "name": "Valneva Austria GmbH"
+      }
+     ]
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Lyme Borreliosis, Nervous System"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 179,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BIOLOGICAL",
+       "name": "VLA15 with Alum"
+      },
+      {
+       "type": "BIOLOGICAL",
+       "name": "VLA15 without Alum"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03031119",
+     "briefTitle": "Multiple Ascending Dose and DDI Study",
+     "officialTitle": "A Phase 1, Randomized, Double-blind, Placebo-controlled Study To Assess Safety, Tolerability, And Pharmacokinetics Of Multiple Oral Doses Of Pf-06835919 In Healthy Adult Subjects (Part A); And An Open-label Study To Assess Multiple Oral Doses Of Pf-06835919 On Atorvastatin Pharmacokinetics (Part B)"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2017-09",
+     "overallStatus": "COMPLETED",
+     "startDateStruct": {
+      "date": "2017-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2017-07",
+      "type": "ACTUAL"
+     },
+     "completionDateStruct": {
+      "date": "2017-07",
+      "type": "ACTUAL"
+     },
+     "studyFirstSubmitDate": "2017-01-23",
+     "studyFirstPostDateStruct": {
+      "date": "2017-01-25"
+     },
+     "lastUpdateSubmitDate": "2017-09-05",
+     "lastUpdatePostDateStruct": {
+      "date": "2017-09-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Pfizer",
+      "class": "INDUSTRY"
+     }
+    },
+    "oversightModule": {
+     "isFdaRegulatedDrug": false,
+     "isFdaRegulatedDevice": false
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Healthy Volunteers"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE1"
+     ],
+     "enrollmentInfo": {
+      "count": 62,
+      "type": "ACTUAL"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      },
+      {
+       "type": "DRUG",
+       "name": "PF-06835919"
+      },
+      {
+       "type": "DRUG",
+       "name": "atorvastatin"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "totalCount": 1204
+}
