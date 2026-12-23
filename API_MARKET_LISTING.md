@@ -11,7 +11,7 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | **Category** | Health / Clinical Trials Data (secondary: Compliance, Legal, Life Sciences, Finance) |
 | **Tags** | clinicaltrials.gov, clinical trials, fdaaa 801, results reporting, compliance, pharma, biotech, sponsor, overdue, due date, risk score, due diligence, cro, legal, regulatory, mcp, ai-agent |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
-| **Base URL for listing** | `https://clinical-trials-compliance-radar-api.onrender.com` (replace with your Render URL) |
+| **Base URL for listing** | `https://clinical-trials-radar-api.onrender.com` |
 | **Health check** | `GET /health` |
 | **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
 
@@ -100,42 +100,42 @@ Suggested rate limit: Free 1 req/s, Pro/Ultra 5 req/s. Upstream responses are ca
 ### Largest overdue trials, ranked by delay risk (top 10)
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 
 ### Overdue 1–2 years, most recently completed first
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?min_overdue_days=365&max_overdue_days=730&scan_sort=recent&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?min_overdue_days=365&max_overdue_days=730&scan_sort=recent&limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 
 ### Only studies with an FDAAA 801 violation annotation
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?violation_only=true&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?violation_only=true&limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 
 ### One sponsor's compliance risk score
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/sponsor-risk?sponsor=Pfizer&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/sponsor-risk?sponsor=Pfizer&limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 
 ### Sponsor + condition + phase filters
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?sponsor=Pfizer&phase=PHASE3&sponsor_class=INDUSTRY&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?sponsor=Pfizer&phase=PHASE3&sponsor_class=INDUSTRY&limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 
 ### D-day calendar: next 90 days of completions and results deadlines
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/upcoming-completions?days_ahead=90&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/upcoming-completions?days_ahead=90&limit=10" \
   -H "Authorization: Bearer $API_MARKET_KEY"
 ```
 

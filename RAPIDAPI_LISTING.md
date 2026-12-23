@@ -11,7 +11,7 @@ Copy-paste copy for the RapidAPI Hub listing form. Everything below is English (
 | **One-line summary** | Catch clinical trials with overdue results — FDAAA 801 signals, D-day / overdue days, 0–100 sponsor risk |
 | **Category** | Health → Clinical Trials Data (secondary: Legal, Analytics, Finance) |
 | **Tags / keywords** | clinicaltrials.gov, clinical trials, fdaaa 801, results reporting, compliance, pharma, biotech, sponsor, overdue, due date, risk score, due diligence, cro, legal, regulatory, mcp |
-| **Base URL** | `https://clinical-trials-compliance-radar-api.onrender.com` (replace with your Render URL) |
+| **Base URL** | `https://clinical-trials-radar-api.onrender.com` |
 | **OpenAPI import** | Upload `docs/openapi.json` (RapidAPI → Add API → Import OpenAPI) |
 | **Auth** | API Key (RapidAPI managed: `X-RapidAPI-Key` + `X-RapidAPI-Host`) |
 | **Proxy secret** | Optional `X-RapidAPI-Proxy-Secret` (set `RAPIDAPI_PROXY_SECRET` on the server and the same value in RapidAPI's Secret Headers) |
@@ -124,35 +124,35 @@ Suggested rate limit: Free 1 req/s, Pro/Ultra 5 req/s.
 ### 1) Overdue results — highest delay risk (default scan: largest trials first)
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?limit=10" \
   -H "X-RapidAPI-Key: $RAPIDAPI_KEY" -H "X-RapidAPI-Host: clinical-trials-compliance-radar-api.p.rapidapi.com"
 ```
 
 ### 2) Overdue 1–2 years, most recently completed first
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?min_overdue_days=365&max_overdue_days=730&scan_sort=recent&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?min_overdue_days=365&max_overdue_days=730&scan_sort=recent&limit=10" \
   -H "X-RapidAPI-Key: $RAPIDAPI_KEY" -H "X-RapidAPI-Host: clinical-trials-compliance-radar-api.p.rapidapi.com"
 ```
 
 ### 3) Only FDAAA 801 violation-annotated studies
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/overdue-results?violation_only=true&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/overdue-results?violation_only=true&limit=10" \
   -H "X-RapidAPI-Key: $RAPIDAPI_KEY" -H "X-RapidAPI-Host: clinical-trials-compliance-radar-api.p.rapidapi.com"
 ```
 
 ### 4) Sponsor compliance risk score
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/sponsor-risk?sponsor=Pfizer&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/sponsor-risk?sponsor=Pfizer&limit=10" \
   -H "X-RapidAPI-Key: $RAPIDAPI_KEY" -H "X-RapidAPI-Host: clinical-trials-compliance-radar-api.p.rapidapi.com"
 ```
 
 ### 5) D-day calendar for the next 90 days
 
 ```bash
-curl -s "https://clinical-trials-compliance-radar-api.onrender.com/v1/upcoming-completions?days_ahead=90&limit=10" \
+curl -s "https://clinical-trials-radar-api.onrender.com/v1/upcoming-completions?days_ahead=90&limit=10" \
   -H "X-RapidAPI-Key: $RAPIDAPI_KEY" -H "X-RapidAPI-Host: clinical-trials-compliance-radar-api.p.rapidapi.com"
 ```
 
