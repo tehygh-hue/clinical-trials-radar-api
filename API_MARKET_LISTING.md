@@ -1,5 +1,7 @@
 # API.market Listing — ClinicalTrials.gov Sponsor Compliance & Delay Radar API
 
+> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://clinical-trials-radar-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#clinical-trials-radar
+
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
 ## Listing fields
@@ -88,7 +90,7 @@ date used for D-day and overdue math (default: today in U.S. Eastern Time).
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free** | $0 / mo | 20 requests / month | Evaluation, single sponsor lookup |
+| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, single sponsor lookup |
 | **Pro** | $19 / mo | 1,000 requests / month | BD / investor diligence, weekly overdue sweeps, Slack bots |
 | **Ultra** | $49 / mo | 5,000 requests / month | Compliance automation, daily agent polling, portfolio monitoring |
 
