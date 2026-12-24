@@ -44,15 +44,21 @@ ClinicalTrials.gov Sponsor Compliance & Delay Radar API sits on top of the **off
 ClinicalTrials.gov API v2** (U.S. National Library of Medicine, public domain). It turns raw study
 registry records into a **decision layer**:
 
-- **FDAAA 801 results-deadline radar** — completed / terminated / withdrawn interventional studies that
-  have `hasResults = false` and are past the standard "results due 1 year after primary completion date"
+- **FDAAA 801 results-deadline radar** — completed / terminated interventional studies (WITHDRAWN excluded)
+  that have `hasResults = false` and are past the standard "results due 1 year after primary completion date"
   window, with `overdue_days`, `days_until_results_due` and D-day (`days_to_primary_completion`).
+- **FDAAA 801 applicability check** — reads `oversightModule.isFdaRegulatedDrug` / `isFdaRegulatedDevice`
+  and by default excludes studies where both are false, Phase 1 / Early Phase 1 drug studies, WITHDRAWN
+  studies and studies completed before 2008-01-18. Studies with unknown applicability are labelled
+  `fdaaa_applicability: unknown` and kept out of the sponsor compliance score. Counts prefixed
+  `no_results_past_one_year_deadline_` are timing indicators, not legal violation findings.
 - **Certification / extension aware** — when a study carries a certification/extension
   (`dispFirstSubmitDate` / `dispFirstPostDate`) the later of the standard deadline and the
   certification date + 2 years is used as the effective deadline (`effective_results_due_date`).
 - **Sponsor-level `compliance_risk_score` (0–100)** — a deterministic, auditable aggregate across a
-  sponsor's closed trials: overdue exposure + missing-results ratio + overdue severity + FDAAA 801
-  violation signal, with `components`, `reasons` and `action_required` steps.
+  sponsor's FDAAA-applicable closed trials: no-results-past-deadline exposure + missing-results ratio +
+  deadline severity + FDAAA 801 violation signal, with `components`, `reasons` and `action_required`
+  steps. Unknown sponsors return `sponsor_not_found: true` instead of a clean score.
 - **Per-study `delay_risk_score` (0–100)** — deadline position + phase + FDAAA 801 violation + sponsor
   class + enrollment, with an auditable `delay_risk.components` breakdown.
 - **Upcoming completion & filing calendar** — active studies whose `primaryCompletionDate` lands within
@@ -85,15 +91,166 @@ registry records into a **decision layer**:
 - **Informational only — not legal advice.** A missing results record is a *risk signal*, not proof of
   an FDAAA 801 violation: applicability (U.S. sites, drug/device/biologic, interventional), waivers and
   extensions all matter. Verify the study record (`nct_url`) before acting.
-- `overdue_candidates_total` is an exact upstream count of closed, no-results studies past the 1-year
-  window; it is adjusted locally only for studies in the scanned sample (waiver / extension), so the
-  sponsor score is based on the best available aggregate count.
+- `no_results_past_one_year_deadline_total` is an exact upstream count of FDAAA-applicable closed,
+  no-results studies past the 1-year window (upstream filter: FDA-regulated drug or device, NOT Phase 1 /
+  Early Phase 1, primary completion date on/after 2008-01-18); severity and violation components come
+  from the scanned sample (`max_studies_scan`).
 - Severity components (max overdue days, violation flags) are computed from the scanned sample
   (`max_studies_scan`, default 300 most recently completed studies). Raise `max_studies_scan` for a
   deeper, slower scan — the response reports `truncated` and the exact `upstream_total_count`.
 - The ClinicalTrials.gov API is free and public; no login or API key is needed upstream.
   Independent tool, not affiliated with the U.S. National Library of Medicine or NIH.
 """
+
+
+# OpenAPI media-type level response examples (reviewer note 2026-12-24)
+ROOT_RESPONSE_EXAMPLE = {
+    "service": API_NAME,
+    "name": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API",
+    "version": "1.0.0",
+    "endpoints": [
+        "GET /health",
+        "GET /v1/overdue-results",
+        "GET /v1/sponsor-risk",
+        "GET /v1/upcoming-completions",
+    ],
+    "sources": ["clinicaltrials.gov/api/v2/studies"],
+    "default_closed_statuses": ["COMPLETED", "TERMINATED"],
+}
+HEALTH_RESPONSE_EXAMPLE = {
+    "status": "ok",
+    "service": "clinical-trials-compliance-radar",
+    "version": "1.0.0",
+    "sources": ["clinicaltrials.gov/api/v2/studies"],
+}
+OVERDUE_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "clinical-trials-compliance-radar",
+    "endpoint": "overdue_results_radar",
+    "request_id": "a1b2c3d4e5f6",
+    "generated_at": "2026-12-24T00:00:00Z",
+    "as_of": "2026-12-24",
+    "query": {
+        "statuses": ["COMPLETED", "TERMINATED"],
+        "fdaaa_applicable_only": True,
+        "limit": 25,
+    },
+    "summary": {
+        "no_results_past_one_year_deadline_matched": 120,
+        "upstream_no_results_past_one_year_deadline_candidates": 312,
+        "excluded_not_fdaaa_applicable": 18,
+        "violation_flagged_studies": 4,
+    },
+    "overdue_results": [
+        {
+            "nct_id": "NCT02987270",
+            "brief_title": "Example Phase 3 Study",
+            "overall_status": "COMPLETED",
+            "phases": ["PHASE3"],
+            "primary_completion_date": "2015-08",
+            "results_due_date": "2016-08-31",
+            "effective_results_due_date": "2016-08-31",
+            "days_until_results_due": -3766,
+            "overdue_days": 3766,
+            "results_status": "not_submitted",
+            "has_results": False,
+            "is_fda_regulated_drug": True,
+            "is_fda_regulated_device": False,
+            "fdaaa_applicability": "applicable",
+            "fdaaa_applicability_reasons": ["isFdaRegulatedDrug=true", "primary completion date 2015-08-31 on/after 2008-01-18"],
+            "delay_risk_score": 93,
+            "delay_risk_band": "critical",
+            "recommended_action": {"code": "ESCALATE"},
+        }
+    ],
+}
+SPONSOR_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "clinical-trials-compliance-radar",
+    "endpoint": "sponsor_compliance_risk",
+    "request_id": "b2c3d4e5f6a1",
+    "generated_at": "2026-12-24T00:00:00Z",
+    "sponsor": {
+        "query": "Pfizer",
+        "resolved_name": "Pfizer",
+        "class": "INDUSTRY",
+        "matched_names": ["Pfizer"],
+        "sponsor_not_found": False,
+    },
+    "summary": {
+        "compliance_risk_score": 14,
+        "risk_band": "informational",
+        "sponsor_not_found": False,
+        "action_required": {"code": "INFORMATIONAL", "priority": "P4"},
+        "fdaaa_applicable_only": True,
+        "closed_studies_total": 268,
+        "missing_results_total": 15,
+        "no_results_past_one_year_deadline_total": 3,
+        "no_results_past_one_year_deadline_rate": 0.0112,
+        "fdaaa_applicable_studies_scanned": 15,
+        "unknown_fdaaa_applicability_scanned": 0,
+        "no_results_past_one_year_deadline_studies_scanned": 3,
+        "count_semantics": "no_results_past_one_year_deadline_* counts are timing indicators, not legal violation findings.",
+    },
+    "risk": {
+        "compliance_risk_score": 14,
+        "risk_band": "informational",
+        "components": {
+            "no_results_past_one_year_deadline_exposure": {"points": 1, "no_results_past_one_year_deadline_count": 3, "closed_studies_total": 268},
+            "missing_results_ratio": {"points": 1, "missing_results_total": 15},
+            "no_results_past_one_year_deadline_severity": {"points": 2},
+            "violation_signal": {"points": 10},
+            "raw_total": 14,
+            "capped": False,
+        },
+    },
+    "overdue_studies": [],
+}
+UPCOMING_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "clinical-trials-compliance-radar",
+    "endpoint": "upcoming_completion_radar",
+    "request_id": "c3d4e5f6a1b2",
+    "generated_at": "2026-12-24T00:00:00Z",
+    "summary": {
+        "upcoming_completion_count": 10353,
+        "upcoming_completions_returned": 25,
+        "results_deadline_count": 7,
+        "results_deadlines_returned": 5,
+        "next_primary_completion_date": "2026-12-24",
+        "next_primary_completion_days": 0,
+        "next_results_deadline": "2026-12-24",
+    },
+    "upcoming_completions": [
+        {
+            "nct_id": "NCT02838602",
+            "brief_title": "Example Recruiting Study",
+            "overall_status": "RECRUITING",
+            "phases": ["PHASE2"],
+            "primary_completion_date": "2026-12-24",
+            "days_to_primary_completion": 0,
+            "results_due_date": "2027-12-24",
+            "days_until_results_due": 365,
+            "fdaaa_applicability": "applicable",
+            "delay_risk_score": 12,
+            "delay_risk_band": "informational",
+        }
+    ],
+    "results_deadlines_due": [
+        {
+            "nct_id": "NCT03995108",
+            "brief_title": "Example Closed Study",
+            "overall_status": "COMPLETED",
+            "phases": ["PHASE3"],
+            "primary_completion_date": "2025-12-24",
+            "days_until_results_due": 0,
+            "effective_results_due_date": "2026-12-24",
+            "fdaaa_applicability": "applicable",
+            "delay_risk_score": 60,
+            "delay_risk_band": "high",
+        }
+    ],
+}
 
 app = FastAPI(
     title="ClinicalTrials.gov Sponsor Compliance & Delay Radar API",
@@ -183,6 +340,9 @@ def _split_csv(value: str | None) -> list[str]:
     summary="Service index",
     operation_id="service_index",
     description="Service metadata, version, endpoint list, scoring model and usage notes.",
+    responses={
+        200: {"description": "Service index", "content": {"application/json": {"example": ROOT_RESPONSE_EXAMPLE}}}
+    },
 )
 def root() -> dict[str, Any]:
     return {
@@ -220,6 +380,9 @@ def root() -> dict[str, Any]:
     summary="Health check",
     operation_id="health_check",
     description="Liveness probe. Returns status, service name, version and the live source list.",
+    responses={
+        200: {"description": "Liveness probe", "content": {"application/json": {"example": HEALTH_RESPONSE_EXAMPLE}}}
+    },
 )
 def health() -> dict[str, Any]:
     return {
@@ -250,6 +413,12 @@ def health() -> dict[str, Any]:
         "Summary counts, top sponsors in the scanned set, delay-risk-ranked study records and evidence "
         "(upstream query, pages, truncation)."
     ),
+    responses={
+        200: {
+            "description": "Summary counts, delay-risk-ranked study records and evidence.",
+            "content": {"application/json": {"example": OVERDUE_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def overdue_results(
     sponsor: str | None = Query(
@@ -276,8 +445,8 @@ def overdue_results(
         examples=["INDUSTRY"],
     ),
     status: str = Query(
-        "COMPLETED,TERMINATED,WITHDRAWN",
-        description="Comma-separated overall statuses to include (default COMPLETED,TERMINATED,WITHDRAWN).",
+        "COMPLETED,TERMINATED",
+        description="Comma-separated overall statuses to include (default COMPLETED,TERMINATED — WITHDRAWN studies have no results obligation and are excluded).",
     ),
     min_overdue_days: int = Query(
         0, ge=0, le=3650, description="Only return studies overdue by at least this many days past the results deadline (default 0 = any overdue)."
@@ -287,6 +456,15 @@ def overdue_results(
     ),
     include_waived: bool = Query(
         False, description="Include studies whose results were waived (`resultsWaived=true`) — excluded by default because no results are due."
+    ),
+    fdaaa_applicable_only: bool = Query(
+        True,
+        description=(
+            "When true (default), exclude studies where FDAAA 801 does not apply: isFdaRegulatedDrug=false AND "
+            "isFdaRegulatedDevice=false, Phase 1 / Early Phase 1 drug studies, WITHDRAWN studies and studies with "
+            "primary completion date before 2008-01-18. Studies with unknown applicability are labelled "
+            "`fdaaa_applicability: unknown`."
+        ),
     ),
     violation_only: bool = Query(
         False, description="Only studies carrying an FDAAA 801 violation annotation (`fdaaa801Violation=true`)."
@@ -322,6 +500,7 @@ def overdue_results(
         max_overdue_days=max_overdue_days,
         include_waived=include_waived,
         violation_only=violation_only,
+        fdaaa_applicable_only=fdaaa_applicable_only,
         scan_sort=scan_sort,
         limit=limit,
         max_studies_scan=max_studies_scan,
@@ -347,6 +526,12 @@ def overdue_results(
         "Sponsor identity, compliance_risk_score with components and action steps, exact upstream counts, "
         "overdue study records and evidence (three upstream queries)."
     ),
+    responses={
+        200: {
+            "description": "Sponsor identity, compliance_risk_score with components, counts, overdue study records and evidence.",
+            "content": {"application/json": {"example": SPONSOR_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def sponsor_risk(
     sponsor: str = Query(
@@ -363,8 +548,16 @@ def sponsor_risk(
     phase: str | None = Query(None, description="Comma-separated phases filter: EARLY_PHASE1, PHASE1, PHASE2, PHASE3, PHASE4, NA."),
     sponsor_class: str | None = Query(None, description="Comma-separated lead-sponsor classes filter."),
     status: str = Query(
-        "COMPLETED,TERMINATED,WITHDRAWN",
-        description="Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED,WITHDRAWN).",
+        "COMPLETED,TERMINATED",
+        description="Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED — WITHDRAWN excluded).",
+    ),
+    fdaaa_applicable_only: bool = Query(
+        True,
+        description=(
+            "When true (default), count only FDAAA 801 applicable closed studies (isFdaRegulatedDrug or "
+            "isFdaRegulatedDevice true, not Phase 1 drug-only, completed on/after 2008-01-18, not WITHDRAWN). "
+            "Studies with unknown applicability are labelled but kept out of the sponsor score."
+        ),
     ),
     limit: int = Query(25, ge=1, le=100, description="Maximum overdue study records returned (default 25)."),
     max_studies_scan: int = Query(
@@ -385,6 +578,7 @@ def sponsor_risk(
         phases=_split_csv(phase),
         sponsor_classes=_split_csv(sponsor_class),
         statuses=_split_csv(status),
+        fdaaa_applicable_only=fdaaa_applicable_only,
         limit=limit,
         max_studies_scan=max_studies_scan,
     )
@@ -406,6 +600,12 @@ def sponsor_risk(
     ),
     dependencies=[Depends(verify_proxy_secret)],
     response_description="Summary counts, D-day completion calendar, results-deadline list and evidence.",
+    responses={
+        200: {
+            "description": "Summary counts, D-day completion calendar, results-deadline list and evidence.",
+            "content": {"application/json": {"example": UPCOMING_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def upcoming_completions(
     days_ahead: int = Query(90, ge=1, le=365, description="Look-ahead window in days (default 90)."),
@@ -420,6 +620,10 @@ def upcoming_completions(
     ),
     include_completions: bool = Query(True, description="Include the upcoming primary-completion list."),
     include_results_deadlines: bool = Query(True, description="Include the results-deadline list (closed studies, no results)."),
+    fdaaa_applicable_only: bool = Query(
+        True,
+        description="When true (default), exclude studies where FDAAA 801 does not apply from the results-deadline list.",
+    ),
     limit: int = Query(25, ge=1, le=100, description="Maximum records returned per list (default 25)."),
     max_studies_scan: int = Query(300, ge=1, le=1000, description="Maximum upstream study records scanned per list (default 300)."),
     as_of: date | None = Query(
@@ -441,6 +645,7 @@ def upcoming_completions(
         statuses=_split_csv(status),
         include_completions=include_completions,
         include_results_deadlines=include_results_deadlines,
+        fdaaa_applicable_only=fdaaa_applicable_only,
         limit=limit,
         max_studies_scan=max_studies_scan,
     )

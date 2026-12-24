@@ -44,7 +44,9 @@ ALLOWED_STATUSES: tuple[str, ...] = (
     "SUSPENDED",
     "UNKNOWN",
 )
-CLOSED_STATUSES: tuple[str, ...] = ("COMPLETED", "TERMINATED", "WITHDRAWN")
+# WITHDRAWN studies have no results obligation, so they are NOT part of the default closed set
+# (reviewer note 2026-12-24: NCT01938144, WITHDRAWN with enrollment 0, was ranked as overdue).
+CLOSED_STATUSES: tuple[str, ...] = ("COMPLETED", "TERMINATED")
 ACTIVE_STATUSES: tuple[str, ...] = (
     "RECRUITING",
     "ACTIVE_NOT_RECRUITING",
@@ -118,6 +120,9 @@ STUDY_FIELDS: tuple[str, ...] = (
 # certification/extension first submitted date (we take the later of the two dates).
 RESULTS_DEADLINE_YEARS = 1
 CERTIFICATION_DEADLINE_YEARS = 2
+# FDAAA 801 applies to applicable clinical trials completed on or after 2008-01-18.
+FDAAA_EFFECTIVE_DATE = date(2008, 1, 18)
+PHASE1_PHASES = frozenset({"EARLY_PHASE1", "PHASE1"})
 
 PAGE_SIZE = 100
 
@@ -233,12 +238,12 @@ SCORING_MODEL: dict[str, Any] = {
     },
     "sponsor_compliance_risk_score": {
         "formula": (
-            "compliance_risk_score = min(100, overdue_exposure + missing_results_ratio "
-            "+ overdue_severity + violation_signal)"
+            "compliance_risk_score = min(100, no_results_past_one_year_deadline_exposure + missing_results_ratio "
+            "+ no_results_past_one_year_deadline_severity + violation_signal)"
         ),
-        "overdue_exposure": "round(55 * overdue_candidates / closed_studies_total)",
+        "no_results_past_one_year_deadline_exposure": "round(55 * no_results_past_one_year_deadline_total / closed_studies_total)",
         "missing_results_ratio": "round(25 * missing_results_total / closed_studies_total)",
-        "overdue_severity_from_max_overdue_days": {
+        "no_results_past_one_year_deadline_severity_from_max_overdue_days": {
             "730_plus": 20,
             "365_729": 15,
             "180_364": 10,
@@ -248,6 +253,20 @@ SCORING_MODEL: dict[str, Any] = {
         },
         "violation_signal": {"1_2_studies": 5, "3_plus_studies": 10},
         "cap": SPONSOR_SCORE_CAP,
+        "count_semantics": (
+            "Counts with the no_results_past_one_year_deadline_ prefix are timing indicators "
+            "(studies with no posted results more than 1 year after primary completion date), not legal "
+            "violation findings. Only violation_flagged_studies_* counts official FDAAA 801 violation annotations."
+        ),
+    },
+    "fdaaa_applicability": {
+        "effective_date": FDAAA_EFFECTIVE_DATE.isoformat(),
+        "default_filter": (
+            "By default studies with isFdaRegulatedDrug=false AND isFdaRegulatedDevice=false, Phase 1 / Early "
+            "Phase 1 drug studies, withdrawn studies and studies with primary completion date before 2008-01-18 "
+            "are excluded. Studies without oversightModule applicability flags are labelled applicability=unknown "
+            "and are kept out of the sponsor compliance score."
+        ),
     },
     "bands": "critical 85-100 · high 60-84 · medium 40-59 · low 20-39 · informational 0-19",
     "actions": "critical ACT_NOW · high REVIEW_NOW · medium PLAN_ACTION · low MONITOR · informational INFORMATIONAL",
@@ -359,6 +378,12 @@ def normalize_tokens(values: Iterable[str] | None, allowed: tuple[str, ...], lab
     return out
 
 
+def _as_optional_bool(value: Any) -> bool | None:
+    if isinstance(value, bool):
+        return value
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # normalization
 # --------------------------------------------------------------------------- #
@@ -453,8 +478,8 @@ def normalize_study(raw: dict[str, Any]) -> dict[str, Any] | None:
         "disp_first_post_date": (stm.get("dispFirstPostDateStruct") or {}).get("date"),
         "fdaaa801_violation": bool(ovm.get("fdaaa801Violation", False)),
         "violation_events": vio_events,
-        "fda_regulated_drug": ovm.get("isFdaRegulatedDrug"),
-        "fda_regulated_device": ovm.get("isFdaRegulatedDevice"),
+        "is_fda_regulated_drug": _as_optional_bool(ovm.get("isFdaRegulatedDrug")),
+        "is_fda_regulated_device": _as_optional_bool(ovm.get("isFdaRegulatedDevice")),
     }
     return rec
 
@@ -508,6 +533,83 @@ def annotate_timing(rec: dict[str, Any], today: date) -> dict[str, Any]:
     else:
         status = "not_submitted"
     rec["results_status"] = status
+    return rec
+
+
+# --------------------------------------------------------------------------- #
+# FDAAA 801 applicability check (reviewer note 2026-12-24)
+# --------------------------------------------------------------------------- #
+def fdaaa_applicability(rec: dict[str, Any]) -> dict[str, Any]:
+    """Decide whether FDAAA 801 results reporting applies to a study record.
+
+    Returns ``{"status": "applicable" | "not_applicable" | "unknown", "reasons": [...]}``.
+    Rules (default filter excludes not_applicable; unknown is labelled and kept out of the
+    sponsor compliance score):
+      * WITHDRAWN studies -> not_applicable (no results to post).
+      * isFdaRegulatedDrug=false AND isFdaRegulatedDevice=false -> not_applicable.
+      * Both flags missing (older records) -> unknown.
+      * Phase 1 / Early Phase 1 drug-only studies (device not regulated) -> not_applicable.
+      * Primary completion date before FDAAA effective date (2008-01-18) -> not_applicable.
+      * Missing primary completion date -> unknown.
+    """
+    reasons: list[str] = []
+    status = (rec.get("overall_status") or "").upper()
+    if status == "WITHDRAWN":
+        return {
+            "status": "not_applicable",
+            "reasons": ["study is WITHDRAWN — no results obligation"],
+        }
+
+    drug = rec.get("is_fda_regulated_drug")
+    device = rec.get("is_fda_regulated_device")
+    if drug is False and device is False:
+        return {
+            "status": "not_applicable",
+            "reasons": ["isFdaRegulatedDrug=false and isFdaRegulatedDevice=false"],
+        }
+    if drug is None and device is None:
+        return {
+            "status": "unknown",
+            "reasons": ["oversightModule.isFdaRegulatedDrug/isFdaRegulatedDevice not reported (older record)"],
+        }
+    if drug is not True and device is not True:
+        return {
+            "status": "unknown",
+            "reasons": ["FDAAA drug/device applicability flag is not reported as true"],
+        }
+
+    pcd_end, _ = parse_partial_date(rec.get("primary_completion_date"))
+    if pcd_end is None:
+        return {
+            "status": "unknown",
+            "reasons": ["primary completion date missing — cannot evaluate the FDAAA 801 effective date"],
+        }
+    if pcd_end < FDAAA_EFFECTIVE_DATE:
+        return {
+            "status": "not_applicable",
+            "reasons": [f"primary completion date {pcd_end.isoformat()} is before {FDAAA_EFFECTIVE_DATE.isoformat()} (FDAAA 801 effective date)"],
+        }
+
+    phases = set(rec.get("phases") or [])
+    if phases and phases <= PHASE1_PHASES and device is not True:
+        return {
+            "status": "not_applicable",
+            "reasons": [f"Phase 1 / Early Phase 1 drug study ({', '.join(sorted(phases))})"],
+        }
+
+    if device is True:
+        reasons.append("isFdaRegulatedDevice=true")
+    if drug is True:
+        reasons.append("isFdaRegulatedDrug=true")
+    reasons.append(f"primary completion date {pcd_end.isoformat()} on/after {FDAAA_EFFECTIVE_DATE.isoformat()}")
+    return {"status": "applicable", "reasons": reasons}
+
+
+def annotate_fdaaa(rec: dict[str, Any]) -> dict[str, Any]:
+    """Attach ``fdaaa_applicability`` (status + reasons + flags echoed) in place."""
+    result = fdaaa_applicability(rec)
+    rec["fdaaa_applicability"] = result["status"]
+    rec["fdaaa_applicability_reasons"] = result["reasons"]
     return rec
 
 
@@ -655,7 +757,21 @@ _SPONSOR_BAND_STEPS: dict[str, list[str]] = {
 }
 
 
-def build_sponsor_action(band: str, score: int) -> dict[str, Any]:
+def build_sponsor_action(band: str, score: int, sponsor_not_found: bool = False) -> dict[str, Any]:
+    if sponsor_not_found:
+        return {
+            "code": "VERIFY_SPONSOR",
+            "priority": "P3",
+            "summary": (
+                "sponsor_not_found=true: no closed interventional studies matched this sponsor name — check "
+                "the spelling or try sponsor_scope=any before treating the zero score as a clean record."
+            ),
+            "steps": [
+                "Verify the sponsor name spelling against ClinicalTrials.gov (sponsor_not_found=true).",
+                "Re-run with sponsor_scope=any to also search collaborators.",
+                "Confirm the sponsor has FDAAA-applicable closed interventional studies on ClinicalTrials.gov.",
+            ],
+        }
     code, priority = ACTION_BY_BAND[band]
     return {
         "code": code,
@@ -675,10 +791,10 @@ def score_sponsor(
 ) -> dict[str, Any]:
     """Compute the sponsor-level ``compliance_risk_score`` (0-100) with auditable components."""
     if closed_total > 0:
-        overdue_exposure = round(SPONSOR_OVERDUE_RATIO_MAX * overdue_candidates / closed_total)
+        deadline_past_exposure = round(SPONSOR_OVERDUE_RATIO_MAX * overdue_candidates / closed_total)
         missing_ratio = round(SPONSOR_MISSING_RATIO_MAX * missing_total / closed_total)
     else:
-        overdue_exposure = 0
+        deadline_past_exposure = 0
         missing_ratio = 0
 
     severity = sponsor_severity_points(max_overdue_days)
@@ -689,15 +805,15 @@ def score_sponsor(
     else:
         violation_pts = 0
 
-    raw_total = overdue_exposure + missing_ratio + severity + violation_pts
+    raw_total = deadline_past_exposure + missing_ratio + severity + violation_pts
     score = min(SPONSOR_SCORE_CAP, raw_total)
     band = band_for(score)
 
     reasons: list[str] = []
     if closed_total > 0:
         reasons.append(
-            f"{overdue_candidates} of {closed_total} closed interventional studies are past the 1-year results deadline "
-            f"({round(100 * overdue_candidates / closed_total, 1)}%)"
+            f"{overdue_candidates} of {closed_total} FDAAA-applicable closed interventional studies have no posted results "
+            f"1 year after primary completion date ({round(100 * overdue_candidates / closed_total, 1)}%)"
         )
         reasons.append(
             f"{missing_total} of {closed_total} closed studies have no posted results "
@@ -714,12 +830,13 @@ def score_sponsor(
         "compliance_risk_score": score,
         "risk_band": band,
         "components": {
-            "overdue_exposure": {
-                "points": overdue_exposure,
-                "overdue_candidates": overdue_candidates,
+            "no_results_past_one_year_deadline_exposure": {
+                "points": deadline_past_exposure,
+                "no_results_past_one_year_deadline_count": overdue_candidates,
                 "closed_studies_total": closed_total,
                 "ratio": round(overdue_candidates / closed_total, 4) if closed_total else 0.0,
                 "max_points": SPONSOR_OVERDUE_RATIO_MAX,
+                "basis": "timing indicator — no posted results 1 year after primary completion date, not a legal violation finding",
             },
             "missing_results_ratio": {
                 "points": missing_ratio,
@@ -728,10 +845,10 @@ def score_sponsor(
                 "ratio": round(missing_total / closed_total, 4) if closed_total else 0.0,
                 "max_points": SPONSOR_MISSING_RATIO_MAX,
             },
-            "overdue_severity": {
+            "no_results_past_one_year_deadline_severity": {
                 "points": severity,
-                "max_overdue_days_scanned": max_overdue_days,
-                "basis": "max overdue days among the scanned missing-results studies",
+                "max_days_past_results_deadline_scanned": max_overdue_days,
+                "basis": "max days past the results deadline among the scanned missing-results studies",
             },
             "violation_signal": {
                 "points": violation_pts,
@@ -802,8 +919,10 @@ def public_record(rec: dict[str, Any]) -> dict[str, Any]:
         "status_verified_date": rec["status_verified_date"],
         "fdaaa801_violation": rec["fdaaa801_violation"],
         "violation_events": rec["violation_events"],
-        "fda_regulated_drug": rec["fda_regulated_drug"],
-        "fda_regulated_device": rec["fda_regulated_device"],
+        "is_fda_regulated_drug": rec.get("is_fda_regulated_drug"),
+        "is_fda_regulated_device": rec.get("is_fda_regulated_device"),
+        "fdaaa_applicability": rec.get("fdaaa_applicability"),
+        "fdaaa_applicability_reasons": rec.get("fdaaa_applicability_reasons", []),
         "delay_risk_score": rec["delay_risk_score"],
         "delay_risk_band": rec["delay_risk_band"],
         "delay_risk": rec["delay_risk"],
@@ -822,6 +941,7 @@ def build_advanced_filter(
     phases: list[str] | None = None,
     sponsor_classes: list[str] | None = None,
     violation_only: bool = False,
+    fdaaa_applicable_only: bool = False,
 ) -> str:
     """Compose the Essie ``filter.advanced`` expression used against ClinicalTrials.gov v2."""
     clauses: list[str] = []
@@ -846,6 +966,12 @@ def build_advanced_filter(
     if pcd_range:
         lo, hi = pcd_range
         clauses.append(f"AREA[PrimaryCompletionDate]RANGE[{lo or 'MIN'},{hi or 'MAX'}]")
+    if fdaaa_applicable_only:
+        # Only studies where FDAAA 801 can plausibly apply: FDA-regulated drug or device,
+        # not a Phase 1 / Early Phase 1 study, and completed on/after the 2008-01-18 effective date.
+        clauses.append("(AREA[IsFDARegulatedDrug]true OR AREA[IsFDARegulatedDevice]true)")
+        clauses.append("NOT AREA[Phase](PHASE1 OR EARLY_PHASE1)")
+        clauses.append(f"AREA[PrimaryCompletionDate]RANGE[{FDAAA_EFFECTIVE_DATE.isoformat()},MAX]")
     return " AND ".join(clauses)
 
 
@@ -1084,6 +1210,7 @@ def overdue_results_core(
     max_overdue_days: int | None = None,
     include_waived: bool = False,
     violation_only: bool = False,
+    fdaaa_applicable_only: bool = True,
     scan_sort: str = "enrollment",
     limit: int = 25,
     max_studies_scan: int = 300,
@@ -1118,6 +1245,7 @@ def overdue_results_core(
         phases=phase_list,
         sponsor_classes=class_list,
         violation_only=violation_only,
+        fdaaa_applicable_only=fdaaa_applicable_only,
     )
     params = build_query_params(
         advanced=advanced,
@@ -1134,17 +1262,24 @@ def overdue_results_core(
     matched: list[dict[str, Any]] = []
     waived_excluded = 0
     missing_in_scan = 0
+    excluded_not_fdaaa = 0
+    applicability_counts: dict[str, int] = {"applicable": 0, "unknown": 0, "not_applicable": 0}
     for raw in raw_studies:
         rec = normalize_study(raw)
         if rec is None:
             continue
         annotate_timing(rec, today)
+        annotate_fdaaa(rec)
+        applicability_counts[rec["fdaaa_applicability"]] = applicability_counts.get(rec["fdaaa_applicability"], 0) + 1
         if rec["has_results"]:
             continue  # safety: upstream already filters HasResults=false
         if rec["results_status"] == "waived":
             waived_excluded += 1
             if not include_waived:
                 continue
+        if fdaaa_applicable_only and rec["fdaaa_applicability"] == "not_applicable":
+            excluded_not_fdaaa += 1
+            continue
         missing_in_scan += 1
         overdue = rec.get("overdue_days")
         if overdue is None or overdue < threshold:
@@ -1164,9 +1299,9 @@ def overdue_results_core(
     summary = {
         "studies_scanned": meta["studies_scanned"],
         "missing_results_studies_in_scan": missing_in_scan,
-        "overdue_studies_matched": len(matched),
+        "no_results_past_one_year_deadline_matched": len(matched),
         "records_returned": len(records),
-        "upstream_overdue_candidates": meta["upstream_total"],
+        "upstream_no_results_past_one_year_deadline_candidates": meta["upstream_total"],
         "truncated": meta["truncated"],
         "highest_delay_risk_score": highest,
         "delay_risk_band_counts": band_counts,
@@ -1180,6 +1315,13 @@ def overdue_results_core(
             1 for r in matched if r.get("results_status") == "certification_or_extension"
         ),
         "waived_results_excluded": waived_excluded,
+        "excluded_not_fdaaa_applicable": excluded_not_fdaaa,
+        "fdaaa_applicability_counts": applicability_counts,
+        "count_semantics": (
+            "no_results_past_one_year_deadline_* counts are timing indicators (no posted results 1 year after "
+            "primary completion date), not legal violation findings. Only violation_flagged_studies counts "
+            "official FDAAA 801 violation annotations."
+        ),
         "phase_counts": _phase_counts(matched),
         "status_counts": _status_counts(matched),
         "top_sponsors": _top_sponsors(matched, 5),
@@ -1206,6 +1348,7 @@ def overdue_results_core(
             "max_overdue_days": max_overdue_days,
             "include_waived": include_waived,
             "violation_only": violation_only,
+            "fdaaa_applicable_only": fdaaa_applicable_only,
             "scan_sort": scan_sort_key,
             "limit": limit,
             "max_studies_scan": max_studies_scan,
@@ -1221,6 +1364,11 @@ def overdue_results_core(
 # --------------------------------------------------------------------------- #
 # /v1/sponsor-risk
 # --------------------------------------------------------------------------- #
+def matched_names_preview(closed_total: int, raw_studies: list[dict[str, Any]]) -> bool:
+    """True when the upstream query returned any study for the sponsor."""
+    return bool(raw_studies) or closed_total > 0
+
+
 def sponsor_risk_core(
     sc: SourceClient,
     today: date,
@@ -1230,6 +1378,7 @@ def sponsor_risk_core(
     phases: list[str] | None = None,
     sponsor_classes: list[str] | None = None,
     statuses: list[str] | None = None,
+    fdaaa_applicable_only: bool = True,
     limit: int = 25,
     max_studies_scan: int = 300,
 ) -> dict[str, Any]:
@@ -1244,8 +1393,14 @@ def sponsor_risk_core(
     )
     scope = _validated_scope(sponsor_scope)
 
-    # 1) total closed interventional studies for the sponsor (exact upstream count)
-    closed_adv = build_advanced_filter(study_type="INTERVENTIONAL", phases=phase_list, sponsor_classes=class_list)
+    # 1) total closed interventional studies for the sponsor (exact upstream count;
+    #    filtered to FDAAA-applicable studies by default so inapplicable studies do not dilute or inflate the score)
+    closed_adv = build_advanced_filter(
+        study_type="INTERVENTIONAL",
+        phases=phase_list,
+        sponsor_classes=class_list,
+        fdaaa_applicable_only=fdaaa_applicable_only,
+    )
     closed_params = build_query_params(
         advanced=closed_adv, statuses=status_list, sort="PrimaryCompletionDate:desc",
         sponsor=sponsor_clean, sponsor_scope=scope,
@@ -1259,6 +1414,7 @@ def sponsor_risk_core(
         pcd_range=("MIN", today.isoformat()),
         phases=phase_list,
         sponsor_classes=class_list,
+        fdaaa_applicable_only=fdaaa_applicable_only,
     )
     sort = "PrimaryCompletionDate:desc"
     missing_params = build_query_params(
@@ -1275,6 +1431,7 @@ def sponsor_risk_core(
         pcd_range=("MIN", add_years(today, -RESULTS_DEADLINE_YEARS).isoformat()),
         phases=phase_list,
         sponsor_classes=class_list,
+        fdaaa_applicable_only=fdaaa_applicable_only,
     )
     overdue_params = build_query_params(
         advanced=overdue_adv, statuses=status_list, sort="PrimaryCompletionDate:desc",
@@ -1282,25 +1439,57 @@ def sponsor_risk_core(
     )
     overdue_candidates = _count_only(sc, overdue_params) or 0
 
-    # normalize + timing + scoring on the scan sample
+    # normalize + timing + FDAAA applicability + scoring on the scan sample
     scanned: list[dict[str, Any]] = []
+    applicability_counts: dict[str, int] = {"applicable": 0, "unknown": 0, "not_applicable": 0}
     for raw in raw_studies:
         rec = normalize_study(raw)
         if rec is None:
             continue
         annotate_timing(rec, today)
+        annotate_fdaaa(rec)
+        applicability_counts[rec["fdaaa_applicability"]] = applicability_counts.get(rec["fdaaa_applicability"], 0) + 1
         if rec["has_results"]:
             continue
         score_delay_risk(rec)
         scanned.append(rec)
 
-    overdue_recs = [
-        r for r in scanned if r.get("results_status") != "waived" and (r.get("overdue_days") or 0) >= 1
-    ]
+    # Studies with unknown applicability (older records) are labelled but kept out of the sponsor score.
+    applicable_scanned = [r for r in scanned if r.get("fdaaa_applicability") == "applicable"]
+    unknown_applicability_scanned = [r for r in scanned if r.get("fdaaa_applicability") == "unknown"]
+    not_applicable_scanned = [r for r in scanned if r.get("fdaaa_applicability") == "not_applicable"]
+
+    score_pool = applicable_scanned
+    if fdaaa_applicable_only:
+        # inapplicable studies are dropped; unknown-applicability studies stay in the list (labelled)
+        # but are excluded from the sponsor compliance score below
+        overdue_recs = [
+            r
+            for r in scanned
+            if r.get("fdaaa_applicability") != "not_applicable"
+            and r.get("results_status") != "waived"
+            and (r.get("overdue_days") or 0) >= 1
+        ]
+    else:
+        # explicit opt-out: show all non-waived past-deadline studies, but the score still uses applicable only
+        overdue_recs = [
+            r for r in scanned if r.get("results_status") != "waived" and (r.get("overdue_days") or 0) >= 1
+        ]
     overdue_recs.sort(key=lambda r: (-r["delay_risk_score"], -(r["overdue_days"] or 0), r["nct_id"]))
 
-    max_overdue_days = max((r["overdue_days"] or 0 for r in overdue_recs), default=0)
-    violation_scanned = sum(1 for r in scanned if r.get("fdaaa801_violation"))
+    score_overdue = [
+        r for r in score_pool if r.get("results_status") != "waived" and (r.get("overdue_days") or 0) >= 1
+    ]
+    max_overdue_days = max((r["overdue_days"] or 0 for r in score_overdue), default=0)
+    violation_scanned = sum(1 for r in score_pool if r.get("fdaaa801_violation"))
+
+    sponsor_not_found = bool(
+        closed_total == 0
+        and missing_total == 0
+        and overdue_candidates == 0
+        and not scanned
+        and not matched_names_preview(closed_total, raw_studies)
+    )
 
     risk = score_sponsor(
         closed_total=closed_total,
@@ -1331,26 +1520,37 @@ def sponsor_risk_core(
     summary = {
         "compliance_risk_score": risk["compliance_risk_score"],
         "risk_band": band,
-        "action_required": build_sponsor_action(band, risk["compliance_risk_score"]),
+        "sponsor_not_found": sponsor_not_found,
+        "action_required": build_sponsor_action(band, risk["compliance_risk_score"], sponsor_not_found=sponsor_not_found),
+        "fdaaa_applicable_only": fdaaa_applicable_only,
         "closed_studies_total": closed_total,
         "results_posted_count": max(0, closed_total - missing_total),
         "missing_results_total": missing_total,
-        "overdue_candidates_total": overdue_candidates,
+        "no_results_past_one_year_deadline_total": overdue_candidates,
         "not_yet_due_total": max(0, missing_total - overdue_candidates),
         "results_posting_rate": round((closed_total - missing_total) / closed_total, 4) if closed_total else None,
-        "overdue_rate": round(overdue_candidates / closed_total, 4) if closed_total else None,
+        "no_results_past_one_year_deadline_rate": round(overdue_candidates / closed_total, 4) if closed_total else None,
         "scanned_studies": len(scanned),
-        "overdue_studies_scanned": len(overdue_recs),
-        "overdue_studies_returned": len(records),
+        "fdaaa_applicable_studies_scanned": len(applicable_scanned),
+        "unknown_fdaaa_applicability_scanned": len(unknown_applicability_scanned),
+        "not_fdaaa_applicable_scanned": len(not_applicable_scanned),
+        "fdaaa_applicability_counts": applicability_counts,
+        "no_results_past_one_year_deadline_studies_scanned": len(overdue_recs),
+        "no_results_past_one_year_deadline_studies_returned": len(records),
         "results_waived_scanned": sum(1 for r in scanned if r.get("results_status") == "waived"),
         "certification_or_extension_scanned": sum(
             1 for r in scanned if r.get("results_status") == "certification_or_extension"
         ),
         "violation_flagged_studies_scanned": violation_scanned,
-        "max_overdue_days_scanned": max_overdue_days,
+        "max_days_past_results_deadline_scanned": max_overdue_days,
         "delay_risk_band_counts": band_counts,
         "highest_delay_risk_score": max((r["delay_risk_score"] for r in overdue_recs), default=0),
         "top_overdue_sponsor_names": matched_names,
+        "count_semantics": (
+            "no_results_past_one_year_deadline_* counts are timing indicators (no posted results 1 year after "
+            "primary completion date), not legal violation findings. violation_flagged_studies_scanned counts "
+            "official FDAAA 801 violation annotations."
+        ),
     }
 
     evidence = {
@@ -1370,7 +1570,7 @@ def sponsor_risk_core(
                 "studies_scanned": meta["studies_scanned"],
                 "truncated": meta["truncated"],
             },
-            "overdue_candidates_count": {
+            "no_results_past_one_year_deadline_count": {
                 "filter_advanced": overdue_adv,
                 "status_filter": status_list,
                 "total_count": overdue_candidates,
@@ -1386,6 +1586,7 @@ def sponsor_risk_core(
             "phases": phase_list,
             "sponsor_classes": class_list,
             "statuses": status_list,
+            "fdaaa_applicable_only": fdaaa_applicable_only,
             "limit": limit,
             "max_studies_scan": max_studies_scan,
         },
@@ -1395,6 +1596,7 @@ def sponsor_risk_core(
             "resolved_name": resolved_name,
             "class": resolved_class,
             "matched_names": matched_names,
+            "sponsor_not_found": sponsor_not_found,
         },
         "summary": summary,
         "risk": risk,
@@ -1420,6 +1622,7 @@ def upcoming_completions_core(
     statuses: list[str] | None = None,
     include_completions: bool = True,
     include_results_deadlines: bool = True,
+    fdaaa_applicable_only: bool = True,
     limit: int = 25,
     max_studies_scan: int = 300,
 ) -> dict[str, Any]:
@@ -1457,6 +1660,7 @@ def upcoming_completions_core(
             if rec is None:
                 continue
             annotate_timing(rec, today)
+            annotate_fdaaa(rec)
             d_day = rec.get("days_to_primary_completion")
             if d_day is None or d_day < 0 or d_day > days_ahead:
                 continue
@@ -1478,6 +1682,7 @@ def upcoming_completions_core(
             pcd_range=(pcd_lo.isoformat(), pcd_hi.isoformat()),
             phases=phase_list,
             sponsor_classes=class_list,
+            fdaaa_applicable_only=fdaaa_applicable_only,
         )
         dl_params = build_query_params(
             advanced=dl_adv, statuses=list(CLOSED_STATUSES), sort="PrimaryCompletionDate:asc",
@@ -1489,7 +1694,10 @@ def upcoming_completions_core(
             if rec is None:
                 continue
             annotate_timing(rec, today)
+            annotate_fdaaa(rec)
             if rec.get("has_results") or rec.get("results_status") == "waived":
+                continue
+            if fdaaa_applicable_only and rec.get("fdaaa_applicability") == "not_applicable":
                 continue
             days_until = rec.get("days_until_results_due")
             if days_until is None or days_until < 0 or days_until > days_ahead:
@@ -1563,6 +1771,7 @@ def upcoming_completions_core(
             "statuses": status_list,
             "include_completions": include_completions,
             "include_results_deadlines": include_results_deadlines,
+            "fdaaa_applicable_only": fdaaa_applicable_only,
             "limit": limit,
             "max_studies_scan": max_studies_scan,
         },

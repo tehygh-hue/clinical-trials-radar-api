@@ -330,11 +330,116 @@ def _base_rec(**overrides: Any) -> dict[str, Any]:
         "disp_first_post_date": None,
         "fdaaa801_violation": False,
         "violation_events": [],
-        "fda_regulated_drug": True,
-        "fda_regulated_device": False,
+        "is_fda_regulated_drug": True,
+        "is_fda_regulated_device": False,
     }
     rec.update(overrides)
     return rec
+
+
+def test_fdaaa_applicability_rules():
+    # both flags false -> not applicable
+    r = R.fdaaa_applicability(_base_rec(is_fda_regulated_drug=False, is_fda_regulated_device=False))
+    assert r["status"] == "not_applicable"
+    # missing both flags (older records) -> unknown
+    r = R.fdaaa_applicability(_base_rec(is_fda_regulated_drug=None, is_fda_regulated_device=None))
+    assert r["status"] == "unknown"
+    # Phase 1 / Early Phase 1 drug-only studies -> not applicable
+    assert R.fdaaa_applicability(_base_rec(phases=["PHASE1"]))["status"] == "not_applicable"
+    assert R.fdaaa_applicability(_base_rec(phases=["EARLY_PHASE1"]))["status"] == "not_applicable"
+    # Phase 1/2 mixed and Phase 2+ drug studies stay applicable
+    assert R.fdaaa_applicability(_base_rec(phases=["PHASE1", "PHASE2"]))["status"] == "applicable"
+    assert R.fdaaa_applicability(_base_rec(phases=["PHASE2"]))["status"] == "applicable"
+    # completed before the FDAAA effective date -> not applicable
+    assert R.fdaaa_applicability(_base_rec(primary_completion_date="2008-01-17"))["status"] == "not_applicable"
+    assert R.fdaaa_applicability(_base_rec(primary_completion_date="2008-01-18"))["status"] == "applicable"
+    # device-regulated study (phase NA) -> applicable
+    dev = _base_rec(is_fda_regulated_drug=False, is_fda_regulated_device=True, phases=["NA"])
+    assert R.fdaaa_applicability(dev)["status"] == "applicable"
+    # Phase 1 but device-regulated -> applicable (device trials are not the Phase 1 drug exclusion)
+    devp1 = _base_rec(is_fda_regulated_drug=True, is_fda_regulated_device=True, phases=["PHASE1"])
+    assert R.fdaaa_applicability(devp1)["status"] == "applicable"
+    # WITHDRAWN -> not applicable regardless of flags
+    wd = _base_rec(overall_status="WITHDRAWN")
+    assert R.fdaaa_applicability(wd)["status"] == "not_applicable"
+    # missing primary completion date -> unknown
+    unk = _base_rec(primary_completion_date=None)
+    assert R.fdaaa_applicability(unk)["status"] == "unknown"
+    # annotate_fdaaa fills the label + reasons
+    rec = R.annotate_fdaaa(_base_rec())
+    assert rec["fdaaa_applicability"] == "applicable"
+    assert rec["fdaaa_applicability_reasons"]
+
+
+def test_normalize_study_reads_fdaa_flags():
+    raw = raw_study("overdue_scan.json", "NCT05438901")  # isFdaRegulatedDrug=false, isFdaRegulatedDevice=false
+    rec = R.normalize_study(raw)
+    assert rec["is_fda_regulated_drug"] is False
+    assert rec["is_fda_regulated_device"] is False
+    raw2 = raw_study("overdue_scan.json", "NCT02048007")  # drug=true
+    rec2 = R.normalize_study(raw2)
+    assert rec2["is_fda_regulated_drug"] is True
+    assert rec2["is_fda_regulated_device"] is False
+    raw3 = raw_study("overdue_scan.json", "NCT02361008")  # oversightModule empty
+    rec3 = R.normalize_study(raw3)
+    assert rec3["is_fda_regulated_drug"] is None
+    assert rec3["is_fda_regulated_device"] is None
+
+
+def test_overdue_excludes_withdrawn_by_default(client_factory):
+    scan = copy.deepcopy(fixture("overdue_scan.json"))
+    # NCT02361008 (first study, unknown applicability, overdue) -> WITHDRAWN
+    scan["studies"][0]["protocolSection"]["statusModule"]["overallStatus"] = "WITHDRAWN"
+    rec = Recorder(overrides=[(lambda p: "RANGE[MIN,2025-12-23]" in (p.get("filter.advanced") or ""), httpx.Response(200, json=scan))])
+    api = client_factory(rec)
+
+    body = api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 40}).json()
+    call = rec.calls[0]
+    assert "WITHDRAWN" not in call["filter.overallStatus"]
+    assert call["filter.overallStatus"] == "COMPLETED,TERMINATED"
+    assert "NCT02361008" not in {r["nct_id"] for r in body["overdue_results"]}
+    assert body["summary"]["no_results_past_one_year_deadline_matched"] == 18
+    # default FDAAA filter is sent to the upstream query
+    adv = call["filter.advanced"]
+    assert "(AREA[IsFDARegulatedDrug]true OR AREA[IsFDARegulatedDevice]true)" in adv
+    assert "NOT AREA[Phase](PHASE1 OR EARLY_PHASE1)" in adv
+    assert "AREA[PrimaryCompletionDate]RANGE[2008-01-18,MAX]" in adv
+
+    # explicit status=WITHDRAWN: still excluded by the FDAAA applicability filter unless opted out
+    body_w = api.get("/v1/overdue-results", params={"as_of": AS_OF, "status": "WITHDRAWN", "limit": 40}).json()
+    assert "NCT02361008" not in {r["nct_id"] for r in body_w["overdue_results"]}
+    body_off = api.get(
+        "/v1/overdue-results",
+        params={"as_of": AS_OF, "status": "COMPLETED,TERMINATED,WITHDRAWN", "fdaaa_applicable_only": "false", "limit": 40},
+    ).json()
+    recs_off = {r["nct_id"]: r for r in body_off["overdue_results"]}
+    assert body_off["summary"]["no_results_past_one_year_deadline_matched"] == 40
+    assert recs_off["NCT02361008"]["fdaaa_applicability"] == "not_applicable"
+    assert "WITHDRAWN" in recs_off["NCT02361008"]["fdaaa_applicability_reasons"][0]
+
+
+def test_openapi_response_examples(api):
+    spec = api.get("/openapi.json").json()
+    for path, methods in spec["paths"].items():
+        for method, info in methods.items():
+            if method not in ("get", "post"):
+                continue
+            content = info["responses"]["200"]["content"]["application/json"]
+            assert "example" in content, (path, method)
+            assert isinstance(content["example"], dict)
+    health = spec["paths"]["/health"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert health == {
+        "status": "ok",
+        "service": "clinical-trials-compliance-radar",
+        "version": "1.0.0",
+        "sources": ["clinicaltrials.gov/api/v2/studies"],
+    }
+    ex = spec["paths"]["/v1/overdue-results"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert ex["overdue_results"][0]["nct_id"]
+    assert ex["overdue_results"][0]["fdaaa_applicability"] == "applicable"
+    sp = spec["paths"]["/v1/sponsor-risk"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert sp["summary"]["count_semantics"]
+    assert "sponsor_not_found" in sp["summary"]
 
 
 def test_annotate_timing_overdue_day_precision():
@@ -559,9 +664,9 @@ def test_score_sponsor_components():
         closed_total=100, missing_total=24, overdue_candidates=12, max_overdue_days=400, violation_scanned=1
     )
     c = risk["components"]
-    assert c["overdue_exposure"]["points"] == round(55 * 12 / 100)  # 7
+    assert c["no_results_past_one_year_deadline_exposure"]["points"] == round(55 * 12 / 100)  # 7
     assert c["missing_results_ratio"]["points"] == round(25 * 24 / 100)  # 6
-    assert c["overdue_severity"]["points"] == 15  # 400 days -> 365-729 band
+    assert c["no_results_past_one_year_deadline_severity"]["points"] == 15  # 400 days -> 365-729 band
     assert c["violation_signal"]["points"] == 5
     assert c["raw_total"] == 7 + 6 + 15 + 5
     assert risk["compliance_risk_score"] == 33
@@ -573,7 +678,7 @@ def test_score_sponsor_zero_closed():
     risk = R.score_sponsor(closed_total=0, missing_total=0, overdue_candidates=0, max_overdue_days=0, violation_scanned=0)
     assert risk["compliance_risk_score"] == 0
     assert risk["risk_band"] == "informational"
-    assert risk["components"]["overdue_exposure"]["points"] == 0
+    assert risk["components"]["no_results_past_one_year_deadline_exposure"]["points"] == 0
     assert risk["reasons"] == ["no closed interventional studies matched the sponsor query"]
 
 
@@ -672,28 +777,34 @@ def test_overdue_envelope_and_summary(api):
 
     s = body["summary"]
     assert s["studies_scanned"] == 40
-    assert s["missing_results_studies_in_scan"] == 40
-    assert s["overdue_studies_matched"] == 40
+    # 21 studies are not FDAAA-applicable (isFdaRegulatedDrug=false AND isFdaRegulatedDevice=false) -> excluded
+    assert s["missing_results_studies_in_scan"] == 19
+    assert s["no_results_past_one_year_deadline_matched"] == 19
     assert s["records_returned"] == 5
-    assert s["upstream_overdue_candidates"] == 209326
+    assert s["upstream_no_results_past_one_year_deadline_candidates"] == 209326
     assert s["truncated"] is True
     assert s["highest_delay_risk_score"] == 93
-    assert s["delay_risk_band_counts"] == {"critical": 7, "high": 32, "medium": 1, "low": 0, "informational": 0}
-    assert s["critical_count"] == 7
-    assert s["high_or_above_count"] == 39
+    assert s["delay_risk_band_counts"] == {"critical": 5, "high": 14, "medium": 0, "low": 0, "informational": 0}
+    assert s["critical_count"] == 5
+    assert s["high_or_above_count"] == 19
     assert s["max_overdue_days"] == 5836
-    assert s["median_overdue_days"] == 2579.0
-    assert s["mean_overdue_days"] == 2620.0
+    assert s["median_overdue_days"] == 4010
+    assert s["mean_overdue_days"] == 3980.6
     assert s["violation_flagged_studies"] == 0
     assert s["certification_or_extension_studies"] == 0
     assert s["waived_results_excluded"] == 0
-    assert s["status_counts"] == {"COMPLETED": 39, "TERMINATED": 1}
-    assert s["phase_counts"]["NA"] == 36
-    assert s["top_sponsors"][0]["sponsor_name"] == "University of Pennsylvania"
-    assert s["top_sponsors"][0]["overdue_studies"] == 3
+    assert s["excluded_not_fdaaa_applicable"] == 21
+    assert s["fdaaa_applicability_counts"] == {"applicable": 1, "unknown": 18, "not_applicable": 21}
+    assert "not legal violation" in s["count_semantics"]
+    assert s["status_counts"] == {"COMPLETED": 19}
+    assert s["phase_counts"]["NA"] == 15
+    assert s["top_sponsors"][0]["sponsor_name"] == "Simon Kariuki"
+    assert s["top_sponsors"][0]["overdue_studies"] == 1
 
     assert body["query"]["sponsor"] is None
-    assert body["query"]["statuses"] == ["COMPLETED", "TERMINATED", "WITHDRAWN"]
+    # WITHDRAWN is no longer part of the default closed status filter
+    assert body["query"]["statuses"] == ["COMPLETED", "TERMINATED"]
+    assert body["query"]["fdaaa_applicable_only"] is True
     assert body["query"]["limit"] == 5
     assert body["query"]["scan_sort"] == "enrollment"
     assert body["evidence"]["api_requests"] == 1
@@ -717,6 +828,9 @@ def test_overdue_top_record_scoring_and_timing(api):
     assert top["days_to_primary_completion"] == (date(2015, 8, 31) - TODAY).days
     assert top["results_status"] == "not_submitted"
     assert top["has_results"] is False
+    assert top["is_fda_regulated_drug"] is None and top["is_fda_regulated_device"] is None
+    assert top["fdaaa_applicability"] == "unknown"
+    assert top["fdaaa_applicability_reasons"]
     assert top["delay_risk_score"] == 93
     assert top["delay_risk_band"] == "critical"
     c = top["delay_risk"]["components"]
@@ -736,7 +850,7 @@ def test_overdue_top_record_scoring_and_timing(api):
 def test_overdue_sorted_by_delay_risk_desc(api):
     body = api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 40}).json()
     recs = body["overdue_results"]
-    assert len(recs) == 40
+    assert len(recs) == 19
     keys = [(r["delay_risk_score"], r["overdue_days"]) for r in recs]
     assert keys == sorted(keys, key=lambda k: (-k[0], -k[1]))
     assert recs[0]["delay_risk_score"] == 93
@@ -745,7 +859,8 @@ def test_overdue_sorted_by_delay_risk_desc(api):
 
 def test_overdue_limit_and_default_limit(api):
     assert len(api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 3}).json()["overdue_results"]) == 3
-    assert len(api.get("/v1/overdue-results", params={"as_of": AS_OF}).json()["overdue_results"]) == 25
+    # default limit 25, but only 19 FDAAA-applicable overdue studies remain in the fixture
+    assert len(api.get("/v1/overdue-results", params={"as_of": AS_OF}).json()["overdue_results"]) == 19
 
 
 def test_overdue_query_parameters_are_forwarded(client_factory):
@@ -814,7 +929,7 @@ def test_overdue_scan_sort_options(api, scan_sort):
 def test_overdue_scan_choice_changes_cutoff_and_range(api):
     body = api.get("/v1/overdue-results", params={"as_of": AS_OF, "min_overdue_days": 365}).json()
     assert body["evidence"]["upstream_pcd_range"] == ["MIN", "2024-12-23"]
-    assert body["summary"]["overdue_studies_matched"] == 0  # mock route returns EMPTY for this range
+    assert body["summary"]["no_results_past_one_year_deadline_matched"] == 0  # mock route returns EMPTY for this range
     body2 = api.get("/v1/overdue-results", params={"as_of": AS_OF, "max_overdue_days": 365}).json()
     assert body2["evidence"]["upstream_pcd_range"] == ["2024-12-23", "2025-12-23"]
 
@@ -875,11 +990,11 @@ def test_overdue_include_waived(client_factory):
 
     body = api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 40}).json()
     assert body["summary"]["waived_results_excluded"] == 1
-    assert body["summary"]["overdue_studies_matched"] == 39
+    assert body["summary"]["no_results_past_one_year_deadline_matched"] == 18
     assert all(not r["results_waived"] for r in body["overdue_results"])
 
     body2 = api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 40, "include_waived": "true"}).json()
-    assert body2["summary"]["overdue_studies_matched"] == 40
+    assert body2["summary"]["no_results_past_one_year_deadline_matched"] == 19
     waived_recs = [r for r in body2["overdue_results"] if r["results_waived"]]
     assert len(waived_recs) == 1
     assert waived_recs[0]["results_status"] == "waived"
@@ -895,8 +1010,8 @@ def test_overdue_certification_extension_defers_overdue(client_factory):
     rec = Recorder(overrides=[(lambda p: "RANGE[MIN,2025-12-23]" in (p.get("filter.advanced") or ""), httpx.Response(200, json=ext))])
     api = client_factory(rec)
     body = api.get("/v1/overdue-results", params={"as_of": AS_OF, "limit": 40}).json()
-    # the modified study has an extended deadline 2027-12-10 -> not overdue -> excluded (39 of 40 remain)
-    assert body["summary"]["overdue_studies_matched"] == 39
+    # the modified study has an extended deadline 2027-12-10 -> not overdue -> excluded (18 of 19 remain)
+    assert body["summary"]["no_results_past_one_year_deadline_matched"] == 18
     modified_nct = ext["studies"][0]["protocolSection"]["identificationModule"]["nctId"]
     assert modified_nct not in {r["nct_id"] for r in body["overdue_results"]}
 
@@ -927,7 +1042,7 @@ def test_overdue_empty_result(client_factory):
     api = client_factory(Recorder(overrides=[(lambda p: True, httpx.Response(200, json=EMPTY))]))
     body = api.get("/v1/overdue-results", params={"as_of": AS_OF}).json()
     assert body["overdue_results"] == []
-    assert body["summary"]["overdue_studies_matched"] == 0
+    assert body["summary"]["no_results_past_one_year_deadline_matched"] == 0
     assert body["summary"]["highest_delay_risk_score"] == 0
     assert body["evidence"]["truncated"] is False
 
@@ -1003,65 +1118,105 @@ def test_sponsor_risk_summary_and_score(api):
         "resolved_name": "Pfizer",
         "class": "INDUSTRY",
         "matched_names": ["Pfizer", "Seagen, a wholly owned subsidiary of Pfizer"],
+        "sponsor_not_found": False,
     }
 
     s = body["summary"]
-    assert s["compliance_risk_score"] == 51
-    assert s["risk_band"] == "medium"
-    assert s["action_required"]["code"] == "PLAN_ACTION"
+    assert s["compliance_risk_score"] == 31
+    assert s["risk_band"] == "low"
+    assert s["sponsor_not_found"] is False
+    assert s["action_required"]["code"] == "MONITOR"
+    assert s["fdaaa_applicable_only"] is True
     assert s["closed_studies_total"] == 3050
     assert s["results_posted_count"] == 1846
     assert s["missing_results_total"] == 1204
-    assert s["overdue_candidates_total"] == 1148
+    assert s["no_results_past_one_year_deadline_total"] == 1148
     assert s["not_yet_due_total"] == 56
     assert s["results_posting_rate"] == 0.6052
-    assert s["overdue_rate"] == 0.3764
+    assert s["no_results_past_one_year_deadline_rate"] == 0.3764
     assert s["scanned_studies"] == 40
-    assert s["overdue_studies_scanned"] == 17
-    assert s["overdue_studies_returned"] == 5
-    assert s["max_overdue_days_scanned"] == 3067
-    assert s["delay_risk_band_counts"] == {"critical": 2, "high": 13, "medium": 2, "low": 0, "informational": 0}
-    assert s["highest_delay_risk_score"] == 92
+    # fixture has 30 studies that fail the FDAAA applicability filter (both flags false or Phase 1)
+    assert s["fdaaa_applicable_studies_scanned"] == 10
+    assert s["not_fdaaa_applicable_scanned"] == 30
+    assert s["unknown_fdaaa_applicability_scanned"] == 0
+    assert s["no_results_past_one_year_deadline_studies_scanned"] == 0
+    assert s["no_results_past_one_year_deadline_studies_returned"] == 0
+    assert s["max_days_past_results_deadline_scanned"] == 0
+    assert s["delay_risk_band_counts"] == {"critical": 0, "high": 0, "medium": 0, "low": 0, "informational": 0}
+    assert s["highest_delay_risk_score"] == 0
+    assert "not legal violation" in s["count_semantics"]
 
     risk = body["risk"]
-    assert risk["compliance_risk_score"] == 51
-    assert risk["risk_band"] == "medium"
+    assert risk["compliance_risk_score"] == 31
+    assert risk["risk_band"] == "low"
     c = risk["components"]
-    assert c["overdue_exposure"]["points"] == 21
-    assert c["overdue_exposure"]["ratio"] == 0.3764
+    assert c["no_results_past_one_year_deadline_exposure"]["points"] == 21
+    assert c["no_results_past_one_year_deadline_exposure"]["ratio"] == 0.3764
+    assert c["no_results_past_one_year_deadline_exposure"]["no_results_past_one_year_deadline_count"] == 1148
     assert c["missing_results_ratio"]["points"] == 10
-    assert c["overdue_severity"]["points"] == 20
-    assert c["overdue_severity"]["max_overdue_days_scanned"] == 3067
+    assert c["no_results_past_one_year_deadline_severity"]["points"] == 0
+    assert c["no_results_past_one_year_deadline_severity"]["max_days_past_results_deadline_scanned"] == 0
     assert c["violation_signal"]["points"] == 0
-    assert c["raw_total"] == 51
+    assert c["raw_total"] == 31
     assert c["capped"] is False
-    assert len(risk["reasons"]) >= 3
+    assert len(risk["reasons"]) >= 2
 
 
-def test_sponsor_risk_overdue_studies(api):
+def test_sponsor_risk_overdue_studies_and_unknown_excluded_from_score(client_factory):
+    # Build a scan with:
+    #  - NCT07431853: FDA-regulated PHASE2 drug study made overdue (applicable -> scored and returned)
+    #  - NCT02361008: oversight flags missing (unknown applicability) made overdue -> labelled, returned,
+    #    but kept out of the sponsor compliance score (reviewer note 2026-12-23)
+    scan = copy.deepcopy(fixture("sponsor_missing_scan.json"))
+    for st in scan["studies"]:
+        nct = st["protocolSection"]["identificationModule"]["nctId"]
+        if nct == "NCT07431853":
+            st["protocolSection"]["statusModule"]["primaryCompletionDateStruct"] = {"date": "2020-01-01", "type": "ACTUAL"}
+    unknown = copy.deepcopy(raw_study("overdue_scan.json", "NCT02361008"))
+    unknown["protocolSection"]["statusModule"]["primaryCompletionDateStruct"] = {"date": "2014-12", "type": "ACTUAL"}
+    scan["studies"].append(unknown)
+
+    def override_pred(p):
+        return "RANGE[MIN,2026-12-23]" in (p.get("filter.advanced") or "")
+
+    rec = Recorder(overrides=[(override_pred, httpx.Response(200, json=scan))])
+    api = client_factory(rec)
     body = api.get("/v1/sponsor-risk", params={"sponsor": "Pfizer", "as_of": AS_OF, "limit": 5}).json()
+    s = body["summary"]
+    assert s["unknown_fdaaa_applicability_scanned"] == 1
+    assert s["fdaaa_applicable_studies_scanned"] == 10
+    # overdue list keeps the labelled unknown-applicability study (2), but the score counts only 1 applicable
+    assert s["no_results_past_one_year_deadline_studies_scanned"] == 2
+    assert s["max_days_past_results_deadline_scanned"] > 365  # only the applicable study counts
     recs = body["overdue_studies"]
-    assert [r["nct_id"] for r in recs] == [
-        "NCT03803371",
-        "NCT03010228",
-        "NCT03031119",
-        "NCT03351751",
-        "NCT03597217",
-    ]
+    assert [r["nct_id"] for r in recs] == ["NCT07431853", "NCT02361008"]
+    assert recs[0]["fdaaa_applicability"] == "applicable"
+    assert recs[0]["is_fda_regulated_drug"] is True
+    assert recs[0]["is_fda_regulated_device"] is False
+    assert recs[1]["fdaaa_applicability"] == "unknown"
+    assert recs[1]["fdaaa_applicability_reasons"]
     top = recs[0]
-    assert top["overdue_days"] == 2369
-    assert top["delay_risk_score"] == 92
-    assert top["delay_risk_band"] == "critical"
+    assert top["overdue_days"] >= 1
+    assert top["delay_risk_band"] in {"high", "critical"}
     assert top["lead_sponsor"] == {"name": "Pfizer", "class": "INDUSTRY"}
-    # 70 (overdue 731+) + 12 (PHASE4) + 8 (INDUSTRY) + 2 (enrollment 60) = 92
-    c = top["delay_risk"]["components"]
-    assert c["deadline_points"]["points"] == 70
-    assert c["phase_boost"]["points"] == 12
-    assert c["enrollment_boost"]["points"] == 2
-    assert c["raw_total"] == 92
-    assert recs[1]["delay_risk_score"] == 87  # 70 + 4 (PHASE1) + 8 + 5 (enrollment 179)
-    assert all(r["overdue_days"] >= 1 for r in recs)
-    assert all(r["results_status"] != "waived" for r in recs)
+    # severity comes only from the applicable study, never the unknown one
+    max_days = s["max_days_past_results_deadline_scanned"]
+    assert max_days == top["overdue_days"]
+
+    # opt out of the applicability filter: unknown/inapplicable studies still never enter the score
+    body2 = api.get(
+        "/v1/sponsor-risk",
+        params={"sponsor": "Pfizer", "as_of": AS_OF, "limit": 3, "fdaaa_applicable_only": "false"},
+    ).json()
+    assert body2["summary"]["max_days_past_results_deadline_scanned"] == max_days
+
+    # applicability filter also excludes inapplicable studies sent by the upstream (e.g. both flags false)
+    assert body["query"]["fdaaa_applicable_only"] is True
+    adv_missing = rec.calls[1]["filter.advanced"]
+    assert "(AREA[IsFDARegulatedDrug]true OR AREA[IsFDARegulatedDevice]true)" in adv_missing
+    assert "NOT AREA[Phase](PHASE1 OR EARLY_PHASE1)" in adv_missing
+    assert "AREA[PrimaryCompletionDate]RANGE[2008-01-18,MAX]" in adv_missing
+    assert rec.calls[1]["filter.overallStatus"] == "COMPLETED,TERMINATED"
 
 
 def test_sponsor_risk_three_upstream_queries(client_factory):
@@ -1069,12 +1224,15 @@ def test_sponsor_risk_three_upstream_queries(client_factory):
     api = client_factory(rec)
     api.get("/v1/sponsor-risk", params={"sponsor": "Pfizer", "as_of": AS_OF, "limit": 3})
     assert len(rec.calls) == 3
-    # 1) closed total count
+    # 1) closed total count (FDAAA-applicable studies only, WITHDRAWN excluded)
     c1 = rec.calls[0]
-    assert c1["filter.advanced"] == "AREA[StudyType]INTERVENTIONAL"
+    assert c1["filter.advanced"].startswith("AREA[StudyType]INTERVENTIONAL")
+    assert "(AREA[IsFDARegulatedDrug]true OR AREA[IsFDARegulatedDevice]true)" in c1["filter.advanced"]
+    assert "NOT AREA[Phase](PHASE1 OR EARLY_PHASE1)" in c1["filter.advanced"]
+    assert "AREA[PrimaryCompletionDate]RANGE[2008-01-18,MAX]" in c1["filter.advanced"]
     assert c1["pageSize"] == "1" and c1["fields"] == "NCTId" and c1["countTotal"] == "true"
     assert c1["query.lead"] == "Pfizer"
-    assert c1["filter.overallStatus"] == "COMPLETED,TERMINATED,WITHDRAWN"
+    assert c1["filter.overallStatus"] == "COMPLETED,TERMINATED"
     # 2) missing-results scan
     c2 = rec.calls[1]
     assert "AREA[HasResults]false" in c2["filter.advanced"]
@@ -1126,13 +1284,16 @@ def test_sponsor_risk_no_closed_studies(client_factory):
     body = api.get("/v1/sponsor-risk", params={"sponsor": "Nowhere Bio", "as_of": AS_OF}).json()
     assert body["summary"]["compliance_risk_score"] == 0
     assert body["summary"]["risk_band"] == "informational"
-    assert body["summary"]["action_required"]["code"] == "INFORMATIONAL"
+    assert body["summary"]["sponsor_not_found"] is True
+    assert body["summary"]["action_required"]["code"] == "VERIFY_SPONSOR"
+    assert "sponsor_not_found" in body["summary"]["action_required"]["summary"]
     assert body["summary"]["closed_studies_total"] == 0
     assert body["summary"]["results_posting_rate"] is None
-    assert body["summary"]["overdue_rate"] is None
+    assert body["summary"]["no_results_past_one_year_deadline_rate"] is None
     assert body["overdue_studies"] == []
     assert body["sponsor"]["resolved_name"] == "Nowhere Bio"
     assert body["sponsor"]["class"] is None
+    assert body["sponsor"]["sponsor_not_found"] is True
 
 
 def test_sponsor_risk_as_of_shifts_cutoffs(client_factory):
@@ -1149,9 +1310,12 @@ def test_sponsor_risk_violation_signal_contributes(client_factory):
     rec = Recorder(overrides=[(lambda p: True, httpx.Response(200, json=fixture("violations.json")))]).__call__
     api = client_factory(rec)
     body = api.get("/v1/sponsor-risk", params={"sponsor": "Addex", "as_of": AS_OF}).json()
-    # of the 11 violation-annotated studies, 4 have hasResults=false and enter the missing-results scan
-    assert body["summary"]["violation_flagged_studies_scanned"] == 4
-    assert body["risk"]["components"]["violation_signal"]["points"] == 10
+    # 4 violation-annotated studies enter the missing-results scan; 2 of them have known FDAAA applicability
+    # (applicable) and 2 have missing oversight flags (unknown -> kept out of the sponsor score)
+    assert body["summary"]["fdaaa_applicable_studies_scanned"] == 2
+    assert body["summary"]["unknown_fdaaa_applicability_scanned"] == 2
+    assert body["summary"]["violation_flagged_studies_scanned"] == 2
+    assert body["risk"]["components"]["violation_signal"]["points"] == 5
 
 
 # --------------------------------------------------------------------------- #
@@ -1166,15 +1330,16 @@ def test_upcoming_envelope_and_summary(api):
     assert s["upcoming_completion_count"] == 40
     assert s["upcoming_completions_returned"] == 5
     assert s["upcoming_within_30_days"] == 40
-    assert s["results_deadline_count"] == 40
+    # results deadlines: 7 FDAAA-applicable studies remain after the applicability filter
+    assert s["results_deadline_count"] == 7
     assert s["results_deadlines_returned"] == 5
-    assert s["results_due_within_30_days"] == 40
+    assert s["results_due_within_30_days"] == 7
     assert s["next_primary_completion_date"] == "2026-12-23"
     assert s["next_primary_completion_days"] == 0
     assert s["next_results_deadline"] == "2026-12-23"
-    assert s["delay_risk_band_counts"] == {"critical": 0, "high": 3, "medium": 23, "low": 14, "informational": 0}
+    assert s["delay_risk_band_counts"] == {"critical": 0, "high": 2, "medium": 4, "low": 1, "informational": 0}
     assert s["critical_count"] == 0
-    assert s["high_or_above_count"] == 3
+    assert s["high_or_above_count"] == 2
     assert s["truncated"] is True
     assert body["evidence"]["window"] == {"from": "2026-12-23", "to": "2027-03-23", "days_ahead": 90}
 
@@ -1199,18 +1364,19 @@ def test_upcoming_results_deadline_records(api):
     body = api.get("/v1/upcoming-completions", params={"as_of": AS_OF, "limit": 5}).json()
     recs = body["results_deadlines_due"]
     assert len(recs) == 5
-    assert recs[0]["nct_id"] == "NCT06639295"
-    assert recs[0]["days_until_results_due"] == 2
-    assert recs[0]["effective_results_due_date"] == "2026-12-25"
+    assert recs[0]["nct_id"] == "NCT03995108"
+    assert recs[0]["days_until_results_due"] == 0
+    assert recs[0]["effective_results_due_date"] == "2026-12-23"
     assert recs[0]["overdue_days"] == 0
-    assert recs[0]["delay_risk_score"] == 63
+    assert recs[0]["delay_risk_score"] == 60
     assert recs[0]["delay_risk_band"] == "high"
+    assert recs[0]["fdaaa_applicability"] == "applicable"
     c = recs[0]["delay_risk"]["components"]
-    assert c["deadline_points"]["points"] == 35  # due in 2 days
+    assert c["deadline_points"]["points"] == 35  # due today (0 days)
     assert c["phase_boost"]["points"] == 15  # PHASE3
     assert c["sponsor_class_boost"]["points"] == 8  # INDUSTRY
-    assert c["enrollment_boost"]["points"] == 5  # 243
-    assert c["raw_total"] == 63
+    assert c["enrollment_boost"]["points"] == 2  # 31
+    assert c["raw_total"] == 60
     assert all(0 <= r["days_until_results_due"] <= 90 for r in recs)
     assert all(r["overdue_days"] == 0 for r in recs)
     assert all(r["has_results"] is False for r in recs)
@@ -1245,7 +1411,7 @@ def test_upcoming_query_parameters_forwarded(client_factory):
     # results deadline scan: closed statuses, HasResults=false, pcd window shifted back 1 year
     assert "AREA[HasResults]false" in c2["filter.advanced"]
     assert "AREA[PrimaryCompletionDate]RANGE[2025-12-23,2026-01-22]" in c2["filter.advanced"]
-    assert c2["filter.overallStatus"] == "COMPLETED,TERMINATED,WITHDRAWN"
+    assert c2["filter.overallStatus"] == "COMPLETED,TERMINATED"
     assert body.json()["evidence"]["window"]["to"] == "2027-01-22"
     assert body.json()["query"]["days_ahead"] == 30
 
@@ -1372,7 +1538,7 @@ def test_live_sponsor_risk_smoke(live_api):
     assert s["compliance_risk_score"] == min(100, body["risk"]["components"]["raw_total"])
     assert s["risk_band"] == R.band_for(s["compliance_risk_score"])
     assert body["evidence"]["queries"]["closed_total"]["total_count"] == s["closed_studies_total"]
-    assert s["closed_studies_total"] >= s["missing_results_total"] >= s["overdue_candidates_total"] >= 0
+    assert s["closed_studies_total"] >= s["missing_results_total"] >= s["no_results_past_one_year_deadline_total"] >= 0
     assert s["action_required"]["code"] in {v[0] for v in R.ACTION_BY_BAND.values()}
     for rec in body["overdue_studies"]:
         assert rec["overdue_days"] >= 1

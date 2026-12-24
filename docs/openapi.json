@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API",
-    "description": "\n**Find clinical trials whose results are overdue on ClinicalTrials.gov and score sponsor-level\ncompliance risk — one call for an AI agent, biotech BD/investor or pharma compliance team.**\n\nClinicalTrials.gov Sponsor Compliance & Delay Radar API sits on top of the **official, keyless\nClinicalTrials.gov API v2** (U.S. National Library of Medicine, public domain). It turns raw study\nregistry records into a **decision layer**:\n\n- **FDAAA 801 results-deadline radar** — completed / terminated / withdrawn interventional studies that\n  have `hasResults = false` and are past the standard \"results due 1 year after primary completion date\"\n  window, with `overdue_days`, `days_until_results_due` and D-day (`days_to_primary_completion`).\n- **Certification / extension aware** — when a study carries a certification/extension\n  (`dispFirstSubmitDate` / `dispFirstPostDate`) the later of the standard deadline and the\n  certification date + 2 years is used as the effective deadline (`effective_results_due_date`).\n- **Sponsor-level `compliance_risk_score` (0–100)** — a deterministic, auditable aggregate across a\n  sponsor's closed trials: overdue exposure + missing-results ratio + overdue severity + FDAAA 801\n  violation signal, with `components`, `reasons` and `action_required` steps.\n- **Per-study `delay_risk_score` (0–100)** — deadline position + phase + FDAAA 801 violation + sponsor\n  class + enrollment, with an auditable `delay_risk.components` breakdown.\n- **Upcoming completion & filing calendar** — active studies whose `primaryCompletionDate` lands within\n  the next N days (D-day countdown) and closed studies whose 1-year results deadline lands within the\n  next N days.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/overdue-results` | `overdue_results_radar` | Closed interventional studies with missing / overdue results, ranked by delay risk |\n| GET | `/v1/sponsor-risk` | `sponsor_compliance_risk` | Sponsor-level `compliance_risk_score` (0–100) and overdue study list |\n| GET | `/v1/upcoming-completions` | `upcoming_completion_radar` | D-day calendar of upcoming primary completions and results deadlines |\n\n### How the upstream query works\n\n1. `GET https://clinicaltrials.gov/api/v2/studies` with an Essie `filter.advanced` expression such as\n   `AREA[StudyType]INTERVENTIONAL AND AREA[HasResults]false AND AREA[PrimaryCompletionDate]RANGE[MIN,2025-12-23]`\n   plus `filter.overallStatus` and optional `query.lead` / `query.cond` text queries.\n2. Only the needed pieces are requested via `fields=` (about 38 fields), with cursor paging\n   (`pageToken`) up to `max_studies_scan` (default 300, max 1000).\n3. Every study is normalized, its partial dates (month-precision like `2024-12`) are evaluated at the\n   END of the period so deadlines are never overstated, and scored with the fixed rules published at `/`.\n4. No state is stored between calls; upstream responses are cached in-process for 5 minutes.\n\n### Honest limits\n\n- **Informational only — not legal advice.** A missing results record is a *risk signal*, not proof of\n  an FDAAA 801 violation: applicability (U.S. sites, drug/device/biologic, interventional), waivers and\n  extensions all matter. Verify the study record (`nct_url`) before acting.\n- `overdue_candidates_total` is an exact upstream count of closed, no-results studies past the 1-year\n  window; it is adjusted locally only for studies in the scanned sample (waiver / extension), so the\n  sponsor score is based on the best available aggregate count.\n- Severity components (max overdue days, violation flags) are computed from the scanned sample\n  (`max_studies_scan`, default 300 most recently completed studies). Raise `max_studies_scan` for a\n  deeper, slower scan — the response reports `truncated` and the exact `upstream_total_count`.\n- The ClinicalTrials.gov API is free and public; no login or API key is needed upstream.\n  Independent tool, not affiliated with the U.S. National Library of Medicine or NIH.\n",
+    "description": "\n**Find clinical trials whose results are overdue on ClinicalTrials.gov and score sponsor-level\ncompliance risk — one call for an AI agent, biotech BD/investor or pharma compliance team.**\n\nClinicalTrials.gov Sponsor Compliance & Delay Radar API sits on top of the **official, keyless\nClinicalTrials.gov API v2** (U.S. National Library of Medicine, public domain). It turns raw study\nregistry records into a **decision layer**:\n\n- **FDAAA 801 results-deadline radar** — completed / terminated interventional studies (WITHDRAWN excluded)\n  that have `hasResults = false` and are past the standard \"results due 1 year after primary completion date\"\n  window, with `overdue_days`, `days_until_results_due` and D-day (`days_to_primary_completion`).\n- **FDAAA 801 applicability check** — reads `oversightModule.isFdaRegulatedDrug` / `isFdaRegulatedDevice`\n  and by default excludes studies where both are false, Phase 1 / Early Phase 1 drug studies, WITHDRAWN\n  studies and studies completed before 2008-01-18. Studies with unknown applicability are labelled\n  `fdaaa_applicability: unknown` and kept out of the sponsor compliance score. Counts prefixed\n  `no_results_past_one_year_deadline_` are timing indicators, not legal violation findings.\n- **Certification / extension aware** — when a study carries a certification/extension\n  (`dispFirstSubmitDate` / `dispFirstPostDate`) the later of the standard deadline and the\n  certification date + 2 years is used as the effective deadline (`effective_results_due_date`).\n- **Sponsor-level `compliance_risk_score` (0–100)** — a deterministic, auditable aggregate across a\n  sponsor's FDAAA-applicable closed trials: no-results-past-deadline exposure + missing-results ratio +\n  deadline severity + FDAAA 801 violation signal, with `components`, `reasons` and `action_required`\n  steps. Unknown sponsors return `sponsor_not_found: true` instead of a clean score.\n- **Per-study `delay_risk_score` (0–100)** — deadline position + phase + FDAAA 801 violation + sponsor\n  class + enrollment, with an auditable `delay_risk.components` breakdown.\n- **Upcoming completion & filing calendar** — active studies whose `primaryCompletionDate` lands within\n  the next N days (D-day countdown) and closed studies whose 1-year results deadline lands within the\n  next N days.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/overdue-results` | `overdue_results_radar` | Closed interventional studies with missing / overdue results, ranked by delay risk |\n| GET | `/v1/sponsor-risk` | `sponsor_compliance_risk` | Sponsor-level `compliance_risk_score` (0–100) and overdue study list |\n| GET | `/v1/upcoming-completions` | `upcoming_completion_radar` | D-day calendar of upcoming primary completions and results deadlines |\n\n### How the upstream query works\n\n1. `GET https://clinicaltrials.gov/api/v2/studies` with an Essie `filter.advanced` expression such as\n   `AREA[StudyType]INTERVENTIONAL AND AREA[HasResults]false AND AREA[PrimaryCompletionDate]RANGE[MIN,2025-12-23]`\n   plus `filter.overallStatus` and optional `query.lead` / `query.cond` text queries.\n2. Only the needed pieces are requested via `fields=` (about 38 fields), with cursor paging\n   (`pageToken`) up to `max_studies_scan` (default 300, max 1000).\n3. Every study is normalized, its partial dates (month-precision like `2024-12`) are evaluated at the\n   END of the period so deadlines are never overstated, and scored with the fixed rules published at `/`.\n4. No state is stored between calls; upstream responses are cached in-process for 5 minutes.\n\n### Honest limits\n\n- **Informational only — not legal advice.** A missing results record is a *risk signal*, not proof of\n  an FDAAA 801 violation: applicability (U.S. sites, drug/device/biologic, interventional), waivers and\n  extensions all matter. Verify the study record (`nct_url`) before acting.\n- `no_results_past_one_year_deadline_total` is an exact upstream count of FDAAA-applicable closed,\n  no-results studies past the 1-year window (upstream filter: FDA-regulated drug or device, NOT Phase 1 /\n  Early Phase 1, primary completion date on/after 2008-01-18); severity and violation components come\n  from the scanned sample (`max_studies_scan`).\n- Severity components (max overdue days, violation flags) are computed from the scanned sample\n  (`max_studies_scan`, default 300 most recently completed studies). Raise `max_studies_scan` for a\n  deeper, slower scan — the response reports `truncated` and the exact `upstream_total_count`.\n- The ClinicalTrials.gov API is free and public; no login or API key is needed upstream.\n  Independent tool, not affiliated with the U.S. National Library of Medicine or NIH.\n",
     "contact": {
       "name": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API"
     },
@@ -28,13 +28,31 @@
         "operationId": "service_index",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Service index",
             "content": {
               "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Service Index"
+                },
+                "example": {
+                  "service": "clinical-trials-compliance-radar",
+                  "name": "ClinicalTrials.gov Sponsor Compliance & Delay Radar API",
+                  "version": "1.0.0",
+                  "endpoints": [
+                    "GET /health",
+                    "GET /v1/overdue-results",
+                    "GET /v1/sponsor-risk",
+                    "GET /v1/upcoming-completions"
+                  ],
+                  "sources": [
+                    "clinicaltrials.gov/api/v2/studies"
+                  ],
+                  "default_closed_statuses": [
+                    "COMPLETED",
+                    "TERMINATED"
+                  ]
                 }
               }
             }
@@ -52,13 +70,21 @@
         "operationId": "health_check",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Liveness probe",
             "content": {
               "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Health Check"
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "clinical-trials-compliance-radar",
+                  "version": "1.0.0",
+                  "sources": [
+                    "clinicaltrials.gov/api/v2/studies"
+                  ]
                 }
               }
             }
@@ -179,11 +205,11 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED,WITHDRAWN).",
-              "default": "COMPLETED,TERMINATED,WITHDRAWN",
+              "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED — WITHDRAWN studies have no results obligation and are excluded).",
+              "default": "COMPLETED,TERMINATED",
               "title": "Status"
             },
-            "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED,WITHDRAWN)."
+            "description": "Comma-separated overall statuses to include (default COMPLETED,TERMINATED — WITHDRAWN studies have no results obligation and are excluded)."
           },
           {
             "name": "min_overdue_days",
@@ -230,6 +256,18 @@
               "title": "Include Waived"
             },
             "description": "Include studies whose results were waived (`resultsWaived=true`) — excluded by default because no results are due."
+          },
+          {
+            "name": "fdaaa_applicable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), exclude studies where FDAAA 801 does not apply: isFdaRegulatedDrug=false AND isFdaRegulatedDevice=false, Phase 1 / Early Phase 1 drug studies, WITHDRAWN studies and studies with primary completion date before 2008-01-18. Studies with unknown applicability are labelled `fdaaa_applicability: unknown`.",
+              "default": true,
+              "title": "Fdaaa Applicable Only"
+            },
+            "description": "When true (default), exclude studies where FDAAA 801 does not apply: isFdaRegulatedDrug=false AND isFdaRegulatedDevice=false, Phase 1 / Early Phase 1 drug studies, WITHDRAWN studies and studies with primary completion date before 2008-01-18. Studies with unknown applicability are labelled `fdaaa_applicability: unknown`."
           },
           {
             "name": "violation_only",
@@ -321,13 +359,64 @@
         ],
         "responses": {
           "200": {
-            "description": "Summary counts, top sponsors in the scanned set, delay-risk-ranked study records and evidence (upstream query, pages, truncation).",
+            "description": "Summary counts, delay-risk-ranked study records and evidence.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Overdue Results Radar"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "clinical-trials-compliance-radar",
+                  "endpoint": "overdue_results_radar",
+                  "request_id": "a1b2c3d4e5f6",
+                  "generated_at": "2026-12-24T00:00:00Z",
+                  "as_of": "2026-12-24",
+                  "query": {
+                    "statuses": [
+                      "COMPLETED",
+                      "TERMINATED"
+                    ],
+                    "fdaaa_applicable_only": true,
+                    "limit": 25
+                  },
+                  "summary": {
+                    "no_results_past_one_year_deadline_matched": 120,
+                    "upstream_no_results_past_one_year_deadline_candidates": 312,
+                    "excluded_not_fdaaa_applicable": 18,
+                    "violation_flagged_studies": 4
+                  },
+                  "overdue_results": [
+                    {
+                      "nct_id": "NCT02987270",
+                      "brief_title": "Example Phase 3 Study",
+                      "overall_status": "COMPLETED",
+                      "phases": [
+                        "PHASE3"
+                      ],
+                      "primary_completion_date": "2015-08",
+                      "results_due_date": "2016-08-31",
+                      "effective_results_due_date": "2016-08-31",
+                      "days_until_results_due": -3766,
+                      "overdue_days": 3766,
+                      "results_status": "not_submitted",
+                      "has_results": false,
+                      "is_fda_regulated_drug": true,
+                      "is_fda_regulated_device": false,
+                      "fdaaa_applicability": "applicable",
+                      "fdaaa_applicability_reasons": [
+                        "isFdaRegulatedDrug=true",
+                        "primary completion date 2015-08-31 on/after 2008-01-18"
+                      ],
+                      "delay_risk_score": 93,
+                      "delay_risk_band": "critical",
+                      "recommended_action": {
+                        "code": "ESCALATE"
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -424,11 +513,23 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED,WITHDRAWN).",
-              "default": "COMPLETED,TERMINATED,WITHDRAWN",
+              "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED — WITHDRAWN excluded).",
+              "default": "COMPLETED,TERMINATED",
               "title": "Status"
             },
-            "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED,WITHDRAWN)."
+            "description": "Comma-separated overall statuses that count as closed studies (default COMPLETED,TERMINATED — WITHDRAWN excluded)."
+          },
+          {
+            "name": "fdaaa_applicable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), count only FDAAA 801 applicable closed studies (isFdaRegulatedDrug or isFdaRegulatedDevice true, not Phase 1 drug-only, completed on/after 2008-01-18, not WITHDRAWN). Studies with unknown applicability are labelled but kept out of the sponsor score.",
+              "default": true,
+              "title": "Fdaaa Applicable Only"
+            },
+            "description": "When true (default), count only FDAAA 801 applicable closed studies (isFdaRegulatedDrug or isFdaRegulatedDevice true, not Phase 1 drug-only, completed on/after 2008-01-18, not WITHDRAWN). Studies with unknown applicability are labelled but kept out of the sponsor score."
           },
           {
             "name": "limit",
@@ -496,13 +597,71 @@
         ],
         "responses": {
           "200": {
-            "description": "Sponsor identity, compliance_risk_score with components and action steps, exact upstream counts, overdue study records and evidence (three upstream queries).",
+            "description": "Sponsor identity, compliance_risk_score with components, counts, overdue study records and evidence.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Sponsor Compliance Risk"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "clinical-trials-compliance-radar",
+                  "endpoint": "sponsor_compliance_risk",
+                  "request_id": "b2c3d4e5f6a1",
+                  "generated_at": "2026-12-24T00:00:00Z",
+                  "sponsor": {
+                    "query": "Pfizer",
+                    "resolved_name": "Pfizer",
+                    "class": "INDUSTRY",
+                    "matched_names": [
+                      "Pfizer"
+                    ],
+                    "sponsor_not_found": false
+                  },
+                  "summary": {
+                    "compliance_risk_score": 14,
+                    "risk_band": "informational",
+                    "sponsor_not_found": false,
+                    "action_required": {
+                      "code": "INFORMATIONAL",
+                      "priority": "P4"
+                    },
+                    "fdaaa_applicable_only": true,
+                    "closed_studies_total": 268,
+                    "missing_results_total": 15,
+                    "no_results_past_one_year_deadline_total": 3,
+                    "no_results_past_one_year_deadline_rate": 0.0112,
+                    "fdaaa_applicable_studies_scanned": 15,
+                    "unknown_fdaaa_applicability_scanned": 0,
+                    "no_results_past_one_year_deadline_studies_scanned": 3,
+                    "count_semantics": "no_results_past_one_year_deadline_* counts are timing indicators, not legal violation findings."
+                  },
+                  "risk": {
+                    "compliance_risk_score": 14,
+                    "risk_band": "informational",
+                    "components": {
+                      "no_results_past_one_year_deadline_exposure": {
+                        "points": 1,
+                        "no_results_past_one_year_deadline_count": 3,
+                        "closed_studies_total": 268
+                      },
+                      "missing_results_ratio": {
+                        "points": 1,
+                        "missing_results_total": 15
+                      },
+                      "no_results_past_one_year_deadline_severity": {
+                        "points": 2
+                      },
+                      "violation_signal": {
+                        "points": 10
+                      },
+                      "raw_total": 14,
+                      "capped": false
+                    }
+                  },
+                  "overdue_studies": []
                 }
               }
             }
@@ -666,6 +825,18 @@
             "description": "Include the results-deadline list (closed studies, no results)."
           },
           {
+            "name": "fdaaa_applicable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), exclude studies where FDAAA 801 does not apply from the results-deadline list.",
+              "default": true,
+              "title": "Fdaaa Applicable Only"
+            },
+            "description": "When true (default), exclude studies where FDAAA 801 does not apply from the results-deadline list."
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -738,6 +909,55 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Upcoming Completion Radar"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "clinical-trials-compliance-radar",
+                  "endpoint": "upcoming_completion_radar",
+                  "request_id": "c3d4e5f6a1b2",
+                  "generated_at": "2026-12-24T00:00:00Z",
+                  "summary": {
+                    "upcoming_completion_count": 10353,
+                    "upcoming_completions_returned": 25,
+                    "results_deadline_count": 7,
+                    "results_deadlines_returned": 5,
+                    "next_primary_completion_date": "2026-12-24",
+                    "next_primary_completion_days": 0,
+                    "next_results_deadline": "2026-12-24"
+                  },
+                  "upcoming_completions": [
+                    {
+                      "nct_id": "NCT02838602",
+                      "brief_title": "Example Recruiting Study",
+                      "overall_status": "RECRUITING",
+                      "phases": [
+                        "PHASE2"
+                      ],
+                      "primary_completion_date": "2026-12-24",
+                      "days_to_primary_completion": 0,
+                      "results_due_date": "2027-12-24",
+                      "days_until_results_due": 365,
+                      "fdaaa_applicability": "applicable",
+                      "delay_risk_score": 12,
+                      "delay_risk_band": "informational"
+                    }
+                  ],
+                  "results_deadlines_due": [
+                    {
+                      "nct_id": "NCT03995108",
+                      "brief_title": "Example Closed Study",
+                      "overall_status": "COMPLETED",
+                      "phases": [
+                        "PHASE3"
+                      ],
+                      "primary_completion_date": "2025-12-24",
+                      "days_until_results_due": 0,
+                      "effective_results_due_date": "2026-12-24",
+                      "fdaaa_applicability": "applicable",
+                      "delay_risk_score": 60,
+                      "delay_risk_band": "high"
+                    }
+                  ]
                 }
               }
             }
